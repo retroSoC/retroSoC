@@ -184,6 +184,7 @@ def build_config(args: argparse.Namespace) -> dict[str, object]:
         "VERILOG_POWER_DEFINE": None,
         "SYNTH_SHARE_RESOURCES": False,
         "SYNTH_HIERARCHY_MODE": "deferred_flatten",
+        "SYNTH_WRITE_NOATTR": False,
         "SYNTH_KEEP_HIERARCHY_MODULES": [
             "sg13g2_IOPadVdd",
             "sg13g2_IOPadVss",

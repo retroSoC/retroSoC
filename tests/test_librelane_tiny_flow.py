@@ -65,6 +65,8 @@ def test_chip_config_places_every_signal_and_power_pad_once(tmp_path: Path) -> N
     assert "u_extclk_i_pad.u_sg13g2_IOPadIn" in sides["south"]
     assert "u_jtag_tck_i_pad.u_sg13g2_IOPadIn" in sides["south"]
     assert "u_uart0_tx_o_pad.u_sg13g2_IOPadOut4mA" in sides["south"]
+    assert "u_uart0_rx_i_pad.u_sg13g2_IOPadIn" in sides["south"]
+    assert "u_uart1_rx_i_pad.u_sg13g2_IOPadIn" in sides["south"]
     assert "u_xpi_sck_o_pad.u_sg13g2_IOPadOut4mA" in sides["north"]
     assert "u_gpio_0_io_pad.u_sg13g2_IOPadInOut4mA" in sides["east"]
     assert "u_gpio_15_io_pad.u_sg13g2_IOPadInOut4mA" in sides["east"]
@@ -80,6 +82,7 @@ def test_chip_config_places_every_signal_and_power_pad_once(tmp_path: Path) -> N
     assert config["USE_SLANG"] is True
     assert config["SLANG_ARGUMENTS"] == ["--keep-hierarchy"]
     assert config["SYNTH_HIERARCHY_MODE"] == "deferred_flatten"
+    assert config["SYNTH_WRITE_NOATTR"] is False
     assert config["SYNTH_KEEP_HIERARCHY_MODULES"] == [
         "sg13g2_IOPadVdd",
         "sg13g2_IOPadVss",
