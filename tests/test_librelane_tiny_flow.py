@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import re
 import subprocess
+import tarfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -234,3 +235,240 @@ def test_tiny_flow_exposes_chip_target_only() -> None:
     pdn = (FLOW_ROOT / "pdn_cfg.tcl").read_text(encoding="utf-8")
     assert "RM_IHPSG13_1P_1024x32_c2_bm_bist" in pdn
     assert "RM_IHPSG13_1P_4096x16_c3_bm_bist" not in pdn
+
+
+def test_netlist_attribute_filter_preserves_logic_and_required_pads(tmp_path: Path) -> None:
+    module = load_module(
+        "retrosoc_tiny_netlist_filter", FLOW_ROOT / "scripts/strip_netlist_attributes.py"
+    )
+    netlist = tmp_path / "retrosoc_tiny_asic.nl.v"
+    report = tmp_path / "netlist-noattr.json"
+    original = (
+        "  (* top = 1'b1 *)\n"
+        "module retrosoc_tiny_asic;\n"
+        "  (* keep = 1'b1 *)\n"
+        r"  sg13g2_IOPadIn \u_uart0_rx_i_pad.u_sg13g2_IOPadIn  (" + "\n"
+        "    .p2c(s_uart0_rx), .pad(uart0_rx_i_pad)\n"
+        "  );\n"
+        r"  sg13g2_IOPadIn \u_uart1_rx_i_pad.u_sg13g2_IOPadIn  (" + "\n"
+        "    .p2c(s_uart1_rx), .pad(uart1_rx_i_pad)\n"
+        "  );\n"
+        "endmodule\n"
+    )
+    netlist.write_text(original, encoding="utf-8")
+    expected = "".join(
+        line for line in original.splitlines(keepends=True)
+        if not line.lstrip().startswith("(*")
+    )
+
+    result = module.strip_netlist_attributes(netlist, report)
+
+    assert netlist.read_text(encoding="utf-8") == expected
+    assert result["status"] == "passed"
+    assert result["attributes_removed"] == 2
+    assert result["input_sha256"] != result["output_sha256"]
+    assert result["non_attribute_content"] == "preserved byte-for-byte"
+    assert set(result["required_instances"]) == set(module.UART_RX_INSTANCES)
+    assert report.is_file()
+
+
+def test_netlist_attribute_filter_rejects_missing_pad_without_overwrite(tmp_path: Path) -> None:
+    module = load_module(
+        "retrosoc_tiny_netlist_filter_missing", FLOW_ROOT / "scripts/strip_netlist_attributes.py"
+    )
+    netlist = tmp_path / "retrosoc_tiny_asic.nl.v"
+    original = (
+        "  (* keep = 1'b1 *)\n"
+        r"  sg13g2_IOPadIn \u_uart0_rx_i_pad.u_sg13g2_IOPadIn  (" + "\n"
+        "    .p2c(s_uart0_rx), .pad(uart0_rx_i_pad)\n"
+        "  );\n"
+    )
+    netlist.write_text(original, encoding="utf-8")
+
+    with pytest.raises(ValueError, match="u_uart1_rx_i_pad"):
+        module.strip_netlist_attributes(netlist, tmp_path / "report.json")
+
+    assert netlist.read_text(encoding="utf-8") == original
+    assert not (tmp_path / "report.json").exists()
+
+
+def test_netlist_attribute_filter_rejects_incomplete_attribute(tmp_path: Path) -> None:
+    module = load_module(
+        "retrosoc_tiny_netlist_filter_incomplete", FLOW_ROOT / "scripts/strip_netlist_attributes.py"
+    )
+    netlist = tmp_path / "retrosoc_tiny_asic.nl.v"
+    original = "  (* keep =\n    1'b1 *)\n"
+    netlist.write_text(original, encoding="utf-8")
+
+    with pytest.raises(ValueError, match="multiline or incomplete"):
+        module.strip_netlist_attributes(netlist, tmp_path / "report.json")
+
+    assert netlist.read_text(encoding="utf-8") == original
+
+
+def test_tiny_flow_filters_only_final_netlist_attributes() -> None:
+    makefile = (FLOW_ROOT / "Makefile").read_text(encoding="utf-8")
+    synthesis = makefile.index("--to Yosys.Synthesis")
+    filtering = makefile.index("strip_netlist_attributes.py")
+    resume = makefile.index("--from Checker.YosysUnmappedCells")
+    synthesis_recipe = makefile[makefile.index("librelane-chip:"):filtering]
+    resume_recipe = makefile[filtering:makefile.index("@mkdir -p $(META_DIR)", filtering)]
+
+    assert synthesis < filtering < resume
+    assert "--overwrite" in synthesis_recipe
+    assert "--overwrite" not in resume_recipe
+    assert "--run-tag $(LIBRELANE_RUN_TAG) --from Checker.YosysUnmappedCells" in makefile
+    assert "result-synthesis.json" in makefile
+    assert "netlist-noattr.json" in makefile
+
+
+@pytest.mark.parametrize("bad_line", [
+    "  (* keep *) wire a; // (* explanation *)",
+    "  (* keep *) wire a; (* dont_touch *)",
+    "  (* keep *) (* dont_touch *)",
+    "  wire a; (* keep *)",
+    "  /* comment */ (* keep *)",
+    "  wire a; (* keep *) (* dont_touch *)",
+])
+def test_netlist_attribute_filter_rejects_mixed_lines(tmp_path: Path, bad_line: str) -> None:
+    module = load_module(
+        "retrosoc_tiny_netlist_filter_mixed", FLOW_ROOT / "scripts/strip_netlist_attributes.py"
+    )
+    netlist = tmp_path / "retrosoc_tiny_asic.nl.v"
+    original = "  (* top *)\n" + bad_line + "\n"
+    netlist.write_text(original, encoding="utf-8")
+
+    with pytest.raises(ValueError, match="mixed, multiline or incomplete"):
+        module.strip_netlist_attributes(netlist, tmp_path / "report.json")
+
+    assert netlist.read_text(encoding="utf-8") == original
+    assert not (tmp_path / "report.json").exists()
+
+
+@pytest.mark.parametrize("impostor", [
+    r"// sg13g2_IOPadIn \u_uart1_rx_i_pad.u_sg13g2_IOPadIn  (",
+    r"  sg13g2_IOPadIn \u_uart1_rx_i_pad.u_sg13g2_IOPadIn_suffix  (",
+    r"  sg13g2_IOPadIn \u_uart1_rx_i_pad.u_sg13g2_IOPadIn(evil  (",
+    "/*\n" + r"  sg13g2_IOPadIn \u_uart1_rx_i_pad.u_sg13g2_IOPadIn  (" + "\n*/",
+])
+def test_netlist_attribute_filter_rejects_instance_impostors(tmp_path: Path, impostor: str) -> None:
+    module = load_module(
+        "retrosoc_tiny_netlist_filter_impostor", FLOW_ROOT / "scripts/strip_netlist_attributes.py"
+    )
+    netlist = tmp_path / "retrosoc_tiny_asic.nl.v"
+    original = (
+        "  (* keep = 1'b1 *)\n"
+        r"  sg13g2_IOPadIn \u_uart0_rx_i_pad.u_sg13g2_IOPadIn  (" + "\n"
+        "    .p2c(s_uart0_rx), .pad(uart0_rx_i_pad)\n"
+        "  );\n" + impostor + "\n"
+    )
+    netlist.write_text(original, encoding="utf-8")
+
+    with pytest.raises(ValueError, match="u_uart1_rx_i_pad"):
+        module.strip_netlist_attributes(netlist, tmp_path / "report.json")
+
+    assert netlist.read_text(encoding="utf-8") == original
+    assert not (tmp_path / "report.json").exists()
+
+
+def test_package_includes_synthesis_and_filter_evidence(tmp_path: Path, monkeypatch) -> None:
+    module = load_module("retrosoc_tiny_package", FLOW_ROOT / "scripts/package.py")
+    root = tmp_path / "root"
+    variant = root / "build/variant"
+    run_root = variant / "physical/librelane/tiny/chip"
+    output = variant / "physical/librelane/tiny/chip/delivery.tar.gz"
+    for path in (
+        root / "dependencies/dependencies.lock.json",
+        variant / "meta/manifest.json",
+        variant / "meta/librelane-chip-doctor.json",
+        variant / "meta/librelane-chip.json",
+        run_root / "config.json",
+        run_root / "result.json",
+        run_root / "result-synthesis.json",
+        run_root / "netlist-noattr.json",
+        run_root / "final/view.txt",
+        run_root / "runs/current/state.txt",
+    ):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr("sys.argv", [
+        "package.py", "--root", str(root), "--variant-root", str(variant),
+        "--run-root", str(run_root), "--output", str(output),
+    ])
+
+    assert module.main() == 0
+
+    with tarfile.open(output, "r:gz") as archive:
+        names = set(archive.getnames())
+    prefix = "retrosoc-tiny-ihp130-chip/evidence/"
+    assert prefix + "result-synthesis.json" in names
+    assert prefix + "netlist-noattr.json" in names
+
+
+def test_chip_make_filters_the_current_run_netlist() -> None:
+    result = subprocess.run([
+        "make", "--no-print-directory", "-n", "CONFIG=configs/ci/ihp130-tiny.mk",
+        "SOC=TINY", "BUILD_TIMESTAMP=2000-01-01-00-00", "librelane-chip",
+    ], cwd=ROOT, capture_output=True, text=True, check=False)
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "runs/current/06-yosys-synthesis/retrosoc_tiny_asic.nl.v" in result.stdout
+    assert "runs//06-yosys-synthesis" not in result.stdout
+    assert "--to Yosys.Synthesis" in result.stdout
+    assert "--from Checker.YosysUnmappedCells" in result.stdout
+
+
+@pytest.mark.parametrize("continued_line", [
+    "    (* keep *)\\\n",
+    "    text (* keep *) more\\\n",
+])
+def test_netlist_attribute_filter_preserves_continued_strings(
+    tmp_path: Path, continued_line: str
+) -> None:
+    module = load_module(
+        "retrosoc_tiny_netlist_filter_continued", FLOW_ROOT / "scripts/strip_netlist_attributes.py"
+    )
+    netlist = tmp_path / "retrosoc_tiny_asic.nl.v"
+    original = (
+        "  (* top *)\n"
+        "module retrosoc_tiny_asic;\n"
+        "  parameter string P = \"prefix\\\n"
+        + continued_line
+        + "    suffix\";\n"
+        r"  sg13g2_IOPadIn \u_uart0_rx_i_pad.u_sg13g2_IOPadIn  (" + "\n"
+        "    .p2c(s_uart0_rx), .pad(uart0_rx_i_pad)\n"
+        "  );\n"
+        r"  sg13g2_IOPadIn \u_uart1_rx_i_pad.u_sg13g2_IOPadIn  (" + "\n"
+        "    .p2c(s_uart1_rx), .pad(uart1_rx_i_pad)\n"
+        "  );\n"
+        "endmodule\n"
+    )
+    netlist.write_text(original, encoding="utf-8")
+
+    result = module.strip_netlist_attributes(netlist, tmp_path / "report.json")
+
+    assert result["status"] == "passed"
+    assert result["attributes_removed"] == 1
+    assert netlist.read_text(encoding="utf-8") == original.replace("  (* top *)\n", "", 1)
+
+
+def test_netlist_attribute_filter_ignores_instances_in_continued_strings(tmp_path: Path) -> None:
+    module = load_module(
+        "retrosoc_tiny_netlist_filter_string_instance", FLOW_ROOT / "scripts/strip_netlist_attributes.py"
+    )
+    netlist = tmp_path / "retrosoc_tiny_asic.nl.v"
+    original = (
+        "  (* keep *)\n"
+        r"  sg13g2_IOPadIn \u_uart0_rx_i_pad.u_sg13g2_IOPadIn  (" + "\n"
+        "    .p2c(s_uart0_rx), .pad(uart0_rx_i_pad)\n"
+        "  );\n"
+        "  parameter string P = \"prefix\\\n"
+        r"    sg13g2_IOPadIn \u_uart1_rx_i_pad.u_sg13g2_IOPadIn  (" + "\\\n"
+        "    suffix\";\n"
+    )
+    netlist.write_text(original, encoding="utf-8")
+
+    with pytest.raises(ValueError, match="u_uart1_rx_i_pad"):
+        module.strip_netlist_attributes(netlist, tmp_path / "report.json")
+
+    assert netlist.read_text(encoding="utf-8") == original

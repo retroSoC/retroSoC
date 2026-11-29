@@ -32,6 +32,8 @@ def main() -> int:
     required = (
         run_root / "config.json",
         run_root / "result.json",
+        run_root / "result-synthesis.json",
+        run_root / "netlist-noattr.json",
         run_root / "final",
         run_root / "runs/current",
         variant_root / "meta/manifest.json",
@@ -50,6 +52,8 @@ def main() -> int:
         shutil.copytree(run_root / "runs/current", staging / "evidence/run")
         shutil.copy2(run_root / "config.json", staging / "evidence/config.json")
         shutil.copy2(run_root / "result.json", staging / "evidence/result.json")
+        shutil.copy2(run_root / "result-synthesis.json", staging / "evidence/result-synthesis.json")
+        shutil.copy2(run_root / "netlist-noattr.json", staging / "evidence/netlist-noattr.json")
         shutil.copy2(variant_root / "meta/manifest.json", staging / "evidence/manifest.json")
         shutil.copy2(
             variant_root / "meta/librelane-chip-doctor.json",

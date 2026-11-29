@@ -30,6 +30,17 @@ make CONFIG=configs/ci/ihp130-tiny.mk librelane-chip
 make CONFIG=configs/ci/ihp130-tiny.mk librelane-package
 ```
 
+The chip target preserves attributes through both deferred-flatten synthesis
+passes so the UART input-pad `keep` directives survive. It then removes only
+final-netlist attribute lines, preserving every other byte and requiring both
+UART RX pad instances, before resuming at `Checker.YosysUnmappedCells`. The
+intermediate hierarchical netlist is not filtered. Synthesis, filtering and
+final-flow evidence are retained separately as `result-synthesis.json`,
+`netlist-noattr.json` and `result.json`; the resume stage does not overwrite
+the original run. The retained LEF/read/link diagnostic passes after filtering;
+the complete physical flow remains to be validated. Filtering changes neither
+cells nor connectivity, and both evidence files are included in the package.
+
 ## Pad Ring
 
 The Tiny pin map declares 52 signal PADs (external clock/reset, JTAG, two

@@ -15,7 +15,12 @@ LIBRELANE_BONDPAD_LEF      := $(ROOT_PATH)/physical/librelane/bondpad/bondpad_70
 LIBRELANE_CONFIG           := $(LIBRELANE_RUN_ROOT)/config.json
 LIBRELANE_LOG              := $(LIBRELANE_RUN_ROOT)/librelane.log
 LIBRELANE_RESULT           := $(LIBRELANE_RUN_ROOT)/result.json
+LIBRELANE_SYNTH_LOG        := $(LIBRELANE_RUN_ROOT)/librelane-synthesis.log
+LIBRELANE_SYNTH_RESULT     := $(LIBRELANE_RUN_ROOT)/result-synthesis.json
+LIBRELANE_NOATTR_RESULT    := $(LIBRELANE_RUN_ROOT)/netlist-noattr.json
+LIBRELANE_SYNTH_NETLIST    = $(LIBRELANE_RUN_ROOT)/runs/$(LIBRELANE_RUN_TAG)/06-yosys-synthesis/retrosoc_tiny_asic.nl.v
 LIBRELANE_META_RESULT      := $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera).json
+LIBRELANE_META_SYNTH_RESULT := $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera)-synthesis.json
 LIBRELANE_DOCTOR_RESULT    := $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera)-doctor.json
 LIBRELANE_FINAL_DIR        := $(LIBRELANE_RUN_ROOT)/final
 LIBRELANE_ARCHIVE          := $(LIBRELANE_RUN_ROOT)/retrosoc-tiny-ihp130-chip.tar.gz
@@ -114,12 +119,22 @@ librelane-doctor: $(LIBRELANE_DOCTOR_RESULT)
 
 librelane-chip: librelane-doctor manifest
 	$(FLOW_PYTHON) $(ROOT_PATH)/scripts/run_flow.py --tool librelane \
-		--log $(LIBRELANE_LOG) --result $(LIBRELANE_RESULT) --cwd $(LIBRELANE_RUN_ROOT) -- \
+		--log $(LIBRELANE_SYNTH_LOG) --result $(LIBRELANE_SYNTH_RESULT) --cwd $(LIBRELANE_RUN_ROOT) -- \
 		$(LIBRELANE_COMMAND) $(LIBRELANE_CONFIG) --manual-pdk --pdk $(LIBRELANE_PDK) \
 		--pdk-root $(LIBRELANE_PDK_ROOT) --scl $(LIBRELANE_SCL) --pad $(LIBRELANE_PAD) \
 		--run-tag $(LIBRELANE_RUN_TAG) --overwrite --jobs $(JOBS) $(LIBRELANE_MID_PNR_SKIP) \
+		--to Yosys.Synthesis --condensed --hide-progress-bar
+	$(FLOW_PYTHON) $(LIBRELANE_FLOW_ROOT)/scripts/strip_netlist_attributes.py \
+		--netlist $(LIBRELANE_SYNTH_NETLIST) --report $(LIBRELANE_NOATTR_RESULT)
+	$(FLOW_PYTHON) $(ROOT_PATH)/scripts/run_flow.py --tool librelane \
+		--log $(LIBRELANE_LOG) --result $(LIBRELANE_RESULT) --cwd $(LIBRELANE_RUN_ROOT) -- \
+		$(LIBRELANE_COMMAND) $(LIBRELANE_CONFIG) --manual-pdk --pdk $(LIBRELANE_PDK) \
+		--pdk-root $(LIBRELANE_PDK_ROOT) --scl $(LIBRELANE_SCL) --pad $(LIBRELANE_PAD) \
+		--run-tag $(LIBRELANE_RUN_TAG) --from Checker.YosysUnmappedCells \
+		--jobs $(JOBS) $(LIBRELANE_MID_PNR_SKIP) \
 		--condensed --hide-progress-bar --save-views-to $(LIBRELANE_FINAL_DIR)
 	@mkdir -p $(META_DIR)
+	@cp $(LIBRELANE_SYNTH_RESULT) $(LIBRELANE_META_SYNTH_RESULT)
 	@cp $(LIBRELANE_RESULT) $(LIBRELANE_META_RESULT)
 
 librelane-openroad: librelane-doctor
