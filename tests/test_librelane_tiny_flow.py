@@ -75,8 +75,8 @@ def test_chip_config_places_every_signal_and_power_pad_once(tmp_path: Path) -> N
     assert "u_gpio_31_io_pad.u_sg13g2_IOPadInOut4mA" in sides["west"]
     assert config["meta"] == {"version": 3, "flow": "Chip"}
     assert config["DESIGN_NAME"] == "retrosoc_tiny_asic"
-    assert config["DIE_AREA"] == [0, 0, 4700, 4700]
-    assert config["CORE_AREA"] == [365, 365, 4335, 4335]
+    assert config["DIE_AREA"] == [0, 0, 6900, 6900]
+    assert config["CORE_AREA"] == [365, 365, 6535, 6535]
     assert config["CLOCK_PORT"] == ["extclk_i_pad", "jtag_tck_i_pad"]
     assert config["CLOCK_PERIOD"] == 1_000_000_000 / 24_000_000
     assert config["PL_TARGET_DENSITY_PCT"] == 45
@@ -105,33 +105,65 @@ def test_chip_config_places_every_signal_and_power_pad_once(tmp_path: Path) -> N
     assert set(config["MACROS"]) == {"RM_IHPSG13_1P_1024x32_c2_bm_bist"}
 
 
-def test_chip_config_covers_every_onchip_sram_bank(tmp_path: Path) -> None:
+def test_chip_config_covers_every_onchip_sram_and_crypto_bank(tmp_path: Path) -> None:
     module = load_module(
         "retrosoc_tiny_librelane_sram_config", FLOW_ROOT / "scripts/generate_chip_config.py"
     )
     config = module.build_config(chip_arguments(tmp_path))
 
     macro = config["MACROS"]["RM_IHPSG13_1P_1024x32_c2_bm_bist"]
-    assert len(macro["instances"]) == 32
-    assert (
-        "u_soc.u_sram.gen_group[0].u_group.gen_bank[0].u_ram.u_mem" in macro["instances"]
-    )
-    assert (
-        "u_soc.u_sram.gen_group[3].u_group.gen_bank[7].u_ram.u_mem" in macro["instances"]
-    )
-    for instance in macro["instances"].values():
+    instances = macro["instances"]
+    assert len(instances) == 38
+    main_srams = module.sram_instances(128)
+    assert len(main_srams) == 32
+    for name, (location, orientation) in main_srams.items():
+        assert instances[name] == {"location": location, "orientation": orientation}
+    for index in range(6):
+        name = f"u_soc.u_crypto.u_storage.gen_bank[{index}].gen_macro.u_sram.u_mem"
+        assert instances[name] == {"location": [400 + 480 * index, 2700], "orientation": "N"}
+
+    rectangles = []
+    for instance in instances.values():
         x, y = instance["location"]
-        assert 365 <= x <= 4335
-        assert 365 <= y <= 4335
+        assert 365 <= x and 365 <= y
+        assert x + 416.64 <= 6535 and y + 336.46 <= 6535
+        assert y * 100 % 42 in (0, 24)
         assert instance["orientation"] == "N"
-    assert len(config["PDN_MACRO_CONNECTIONS"]) == 64
+        rectangles.append((x, y, x + 416.64, y + 336.46))
+    for index, first in enumerate(rectangles):
+        for second in rectangles[index + 1:]:
+            assert (
+                first[2] <= second[0]
+                or second[2] <= first[0]
+                or first[3] <= second[1]
+                or second[3] <= first[1]
+            )
+
+    connections = config["PDN_MACRO_CONNECTIONS"]
+    assert len(connections) == 76
+    assert len(set(connections)) == 76
+    assert sum(connection.endswith("VDDARRAY! VSS!") for connection in connections) == 38
+    assert sum(connection.endswith("VDD! VSS!") for connection in connections) == 38
     assert any(
         "gen_bank.*0.*\\.u_ram" in connection
-        for connection in config["PDN_MACRO_CONNECTIONS"]
+        for connection in connections
     )
     blackboxes = (FLOW_ROOT / "sram_blackboxes.vh").read_text(encoding="utf-8")
     assert "module RM_IHPSG13_1P_1024x32_c2_bm_bist" in blackboxes
     assert "RM_IHPSG13_1P_4096x16_c3_bm_bist" not in blackboxes
+
+
+def test_chip_config_without_macro_binding_has_no_macro_connections(tmp_path: Path) -> None:
+    module = load_module(
+        "retrosoc_tiny_librelane_no_macro_config", FLOW_ROOT / "scripts/generate_chip_config.py"
+    )
+    arguments = chip_arguments(tmp_path)
+    arguments.have_sram_macro = False
+
+    config = module.build_config(arguments)
+
+    assert config["MACROS"] == {}
+    assert config["PDN_MACRO_CONNECTIONS"] == []
 
 
 def test_chip_sdc_is_pad_aware_and_does_not_false_path_all_io() -> None:
@@ -416,6 +448,14 @@ def test_chip_make_filters_the_current_run_netlist() -> None:
     assert "runs//06-yosys-synthesis" not in result.stdout
     assert "--to Yosys.Synthesis" in result.stdout
     assert "--from Checker.YosysUnmappedCells" in result.stdout
+    for step in (
+        "OpenROAD.STAMidPNR",
+        "OpenROAD.STAMidPNR-1",
+        "OpenROAD.STAMidPNR-2",
+        "OpenROAD.STAMidPNR-3",
+    ):
+        assert len(re.findall(rf"--skip {re.escape(step)}(?=\s|$)", result.stdout)) == 2
+    assert "--skip OpenROAD.STAPostPNR" not in result.stdout
 
 
 @pytest.mark.parametrize("continued_line", [

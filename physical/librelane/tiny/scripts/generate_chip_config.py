@@ -28,14 +28,16 @@ EXPECTED_SIGNAL_PADS = 52
 CLOCK_PORTS = ("extclk_i_pad", "jtag_tck_i_pad")
 SRAM_MASTER = "RM_IHPSG13_1P_1024x32_c2_bm_bist"
 SRAM_INSTANCE = "u_soc.u_sram.gen_group[{group}].u_group.gen_bank[{bank}].u_ram.u_mem"
+CRYPTO_INSTANCE = "u_soc.u_crypto.u_storage.gen_bank[{bank}].gen_macro.u_sram.u_mem"
 SRAM_COLUMNS = 8
 SRAM_ORIGIN = (400, 600)
+CRYPTO_ORIGIN = (400, 2700)
 # Detailed routing requires an M2 track inside each bank's 0.26 um bottom-edge
 # pin stubs: the bank y origin must keep residue {0, 0.24} mod 0.42 um (the M2
 # vertical track pitch); a y pitch of 504 um (1200 x 0.42) preserves it per row.
 SRAM_PITCH = (480, 504)
-DIE_AREA = [0, 0, 4700, 4700]
-CORE_AREA = [365, 365, 4335, 4335]
+DIE_AREA = [0, 0, 6900, 6900]
+CORE_AREA = [365, 365, 6535, 6535]
 
 
 def config_path(path: Path, base: Path) -> str:
@@ -97,6 +99,16 @@ def sram_instances(capacity_kib: int) -> dict[str, tuple[list[int], str]]:
         ]
         instances[SRAM_INSTANCE.format(group=index // 8, bank=index % 8)] = (location, "N")
     return instances
+
+
+def crypto_instances() -> dict[str, tuple[list[int], str]]:
+    return {
+        CRYPTO_INSTANCE.format(bank=index): (
+            [CRYPTO_ORIGIN[0] + index * SRAM_PITCH[0], CRYPTO_ORIGIN[1]],
+            "N",
+        )
+        for index in range(6)
+    }
 
 
 def macro_config(instances: dict[str, tuple[list[int], str]], header: str) -> dict[str, object]:
@@ -168,10 +180,14 @@ def build_config(args: argparse.Namespace) -> dict[str, object]:
 
     config_dir = args.output.resolve().parent
     sram_header = config_path(args.sram_vh, config_dir)
-    active_sram_instances = sram_instances(args.sram_size_kib) if args.have_sram_macro else {}
+    macro_instances = (
+        sram_instances(args.sram_size_kib) | crypto_instances()
+        if args.have_sram_macro
+        else {}
+    )
     macros = (
-        {SRAM_MASTER: macro_config(active_sram_instances, sram_header)}
-        if active_sram_instances
+        {SRAM_MASTER: macro_config(macro_instances, sram_header)}
+        if macro_instances
         else {}
     )
 
@@ -231,7 +247,7 @@ def build_config(args: argparse.Namespace) -> dict[str, object]:
         "ERROR_ON_PDN_VIOLATIONS": True,
         "PDN_CFG": config_path(args.pdn, config_dir),
         "MACROS": macros,
-        "PDN_MACRO_CONNECTIONS": macro_hooks(active_sram_instances),
+        "PDN_MACRO_CONNECTIONS": macro_hooks(macro_instances),
         "MAGIC_GDS_FLATGLOB": [
             "lvsres_*",
             "VIA_M1_*",
