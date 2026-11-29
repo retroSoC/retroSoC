@@ -10,14 +10,14 @@
   "author": "Yuchi Miao",
   "author_email": "miaoyuchi@ict.ac.cn",
   "maintainer": "ECOS Team, ICT, CAS",
-  "source_revision": "6ae635311cfe411d1be3eea2fbfa0e1790a99afe",
+  "source_revision": "c48e7ec5dd8949321e664c0de45ce3f18943684d",
   "build_control_review": {
-    "revision": "3ee760ac1b9fafe54edd2771d7a35f5af5304c02",
+    "revision": "c48e7ec5dd8949321e664c0de45ce3f18943684d",
     "makefile_blob": "3a2cecf47b0d610a2104b84696aa39a01ebe614f",
     "documentation_blobs": {
       "docs/git-workflow.md": "db5010d06d1064ba27f4697cc96d4e2075221703"
     },
-    "reason": "Reviewed PIOLITE-P4 Tiny SDK, application and build-control integration through the formatted source snapshot. Mini retains behavioral-only compatibility and gains no PIO-lite capability; no Mini synthesis, netlist or STA claim is made. CI failure 46129009429 is retained as diagnostic evidence pending a fresh green run."
+    "reason": "Reviewed final Tiny campaign non-product build-control and contribution-policy state through c48e7ec5. The four-file technical delta is reviewed separately and does not change Mini product facts. Mini retains behavioral-only compatibility and gains no SPI/PIO-lite/PPALite capability; no Mini synthesis, netlist or STA claim is made. PR #333 quality run 46249415420 is retained as diagnostic failure pending a fresh workflow."
   },
   "profile": "configs/ci/ihp130.mk",
   "hp_profile": "configs/ci/ihp130-hp.mk",
