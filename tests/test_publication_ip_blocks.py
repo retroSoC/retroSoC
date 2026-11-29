@@ -26,7 +26,7 @@ def books():
 
 
 def test_complete_product_inventory_keeps_65_ip_views_and_seven_system_figures(books):
-    for product, count in [("tiny", 23), ("mini", 42)]:
+    for product, count in [("tiny", 24), ("mini", 42)]:
         data = books[product]
         views = blocks.records(data)
         primary = {key: r for key, r in views.items() if "parent_id" not in r}
@@ -74,6 +74,8 @@ def test_legacy_system_circuit_fact_records_are_retained_without_restyling(books
         current = json.loads((ROOT / path).read_text(encoding="utf-8"))
         for name, record in original.items():
             if name.startswith("system-") and not (product == "tiny" and name in {"system-clocks", "system-fabric"}):
+                if product == "tiny" and name == "system-media":
+                    record = {**record, "title": record["title"].replace("Tiny", "TINY")}
                 assert current[name] == record
                 assert "block_diagram" not in current[name]
 

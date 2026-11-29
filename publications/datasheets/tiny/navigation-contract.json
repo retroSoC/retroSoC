@@ -175,6 +175,11 @@
     },
     {
       "level": 4,
+      "title": "Package Marking",
+      "anchor": "tiny-package-marking"
+    },
+    {
+      "level": 4,
       "title": "Carrier Tape Dimensions",
       "anchor": "tiny-carrier-tape"
     },
@@ -330,6 +335,11 @@
     },
     {
       "level": 4,
+      "title": "Programmable IO-lite (PIOLITE)",
+      "anchor": "piolite"
+    },
+    {
+      "level": 4,
       "title": "WS2812 LED Output",
       "anchor": "ws2812"
     },
@@ -476,12 +486,32 @@
     {
       "level": 2,
       "title": "Product Series",
-      "anchor": null
+      "anchor": "tiny-product-series"
+    },
+    {
+      "level": 3,
+      "title": "Compute & AI",
+      "anchor": "tiny-family-compute"
+    },
+    {
+      "level": 3,
+      "title": "Memory & Interconnect",
+      "anchor": "tiny-family-memory"
+    },
+    {
+      "level": 3,
+      "title": "Graphics & Media",
+      "anchor": "tiny-family-graphics"
+    },
+    {
+      "level": 3,
+      "title": "Connectivity & Software",
+      "anchor": "tiny-family-connectivity"
     },
     {
       "level": 2,
       "title": "Roadmap",
-      "anchor": null
+      "anchor": "tiny-r1-roadmap"
     },
     {
       "level": 1,
@@ -570,7 +600,7 @@
     },
     {
       "level": 2,
-      "title": "Tiny Register Instances",
+      "title": "TINY Register Instances",
       "anchor": null
     },
     {
@@ -647,6 +677,11 @@
       "level": 3,
       "title": "APB4_SRAM",
       "anchor": "index-APB4_SRAM"
+    },
+    {
+      "level": 3,
+      "title": "APB4_PIOLITE",
+      "anchor": "index-APB4_PIOLITE"
     },
     {
       "level": 3,

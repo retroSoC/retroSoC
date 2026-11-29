@@ -6,10 +6,12 @@ import csv
 import json
 import math
 from pathlib import Path
+from subprocess import CompletedProcess
 
 import pytest
 
 from publications import specification_reference as s
+from publications import specification_vectors
 from publications import tiny_reference
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,6 +138,14 @@ def test_selected_fabric_clock_is_not_the_backend_clock(spec):
     assert {c["bus_hz"] for c in mini["clocks"]} == {72e6}
     assert {values[c["bandwidth_id"]] for c in mini["clocks"]} == {576e6}
     assert {c["memory_hz"] for c in mini["clocks"]} == {36e6}
+    tiny_voltage = next(d for d in spec["datasets"] if d["id"] == "current-voltage")
+    mini_voltage = next(d for d in mini["datasets"] if d["id"] == "current-voltage")
+    assert (tiny_voltage["title"], tiny_voltage["x_label"]) == (
+        "Core current versus power-rail voltage", "Model core power-rail voltage (V)",
+    )
+    assert (mini_voltage["title"], mini_voltage["x_label"]) == (
+        "Core current versus supply", "Model core supply (V)",
+    )
 
 
 def test_qfn64_views_share_numbering_and_mirror(spec):
@@ -155,9 +165,46 @@ def test_qfn64_views_share_numbering_and_mirror(spec):
     assert (audio["function"], audio["direction"]) == ("AUDIO.CLKIN", "I")
     assert audio["rtl"] == "s_audio_pad_clk"
     assert qfn["pins"][39]["name"] == "GPIO17"
-    assert "ALT0 I" in qfn["pins"][39]["gpio_mode"]
     assert qfn["dimensions"]["pad_outer"] - qfn["dimensions"]["pad_inner"] == pytest.approx(2 * qfn["dimensions"]["pad_length"])
     assert spec["paste_coverage_percent"] == pytest.approx(16 * 1.4 ** 2 / 7.15 ** 2 * 100)
+
+
+@pytest.mark.parametrize("product", ["tiny", "mini"])
+def test_tiny_family_and_package_exports(tmp_path, monkeypatch, product):
+    def compile_view(command, **kwargs):
+        Path(command[3]).write_text(command[-1], encoding="utf-8")
+        return CompletedProcess(command, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(specification_vectors.subprocess, "run", compile_view)
+    files = specification_vectors.render(ROOT, tmp_path, {"product": product}, "typst", [])
+    for view in ("qfn-marking", "r1-roadmap"):
+        for suffix in ("svg", "pdf"):
+            relative = f"engineering/{view}.{suffix}"
+            if product == "tiny":
+                assert (tmp_path / relative).read_text(encoding="utf-8") == f"figure={view}"
+                assert files[relative] == s.digest(tmp_path / relative)
+            else:
+                assert relative not in files and not (tmp_path / relative).exists()
+
+
+def test_tiny_pin_descriptions_keep_roles_and_electrical_status(spec):
+    pins = {p["name"]: p for p in spec["qfn"]["pins"]}
+    for pin in pins.values():
+        if pin["name"].startswith(("VDD", "AVDD")):
+            assert (pin["function"], pin["direction"], pin["reset"], pin["bias"]) == ("Power", "-", "N/A", "N/A")
+        elif pin["name"].startswith(("VSS", "AVSS")):
+            assert (pin["function"], pin["direction"], pin["reset"], pin["bias"]) == ("Ground", "-", "N/A", "N/A")
+    for name in ("GPIO6", "GPIO7", "GPIO17"):
+        pin = pins[name]
+        assert (pin["function"], pin["direction"], pin["reset"], pin["bias"]) == (
+            "General-purpose I/O", "I/O", "Input, OE off", "Pulls off",
+        )
+    for name in ("XOUT", "BOOT_MODE", "TEST_MODE"):
+        pin = pins[name]
+        assert pin["unbound_target"]
+        assert (pin["function"], pin["direction"], pin["reset"], pin["bias"]) == ("Unbound target", "TBD", "TBD", "TBD")
+    assert pins["XPI_D0"]["direction"] == "I/O"
+    assert "Direction changes by phase" in pins["XPI_D0"]["limitation"]
 
 
 def test_tiny_target_pinout_numbering_and_callouts(spec):
@@ -172,21 +219,39 @@ def test_tiny_target_pinout_numbering_and_callouts(spec):
         assert coordinates == sorted(coordinates, reverse=side in {0, 3})
     assert {p["name"] for p in pins if p["unbound_target"]} == {"XOUT", "BOOT_MODE", "TEST_MODE"}
     aliases = qfn["pinout_aliases"]
-    assert [(a["pin"], a["gpio"], a["mode"], a["function"]) for a in aliases] == [
-        (13, 28, "ALT0", "CLKOUT"),
-        (27, 8, "ALT0", "UART0.TX"),
-        (28, 9, "ALT0", "UART0.RX"),
-        (40, 17, "ALT0", "AUDIO.CLKIN"),
-        (43, 20, "ALT1", "DVP.PCLK"),
-        (46, 23, "ALT1", "CLKOUT"),
-    ]
-    assert all(pins[a["pin"] - 1]["name"] == f"GPIO{a['gpio']}" for a in aliases)
+    pin_numbers = {p["name"]: p["pin"] for p in pins}
+    expected = sorted(
+        (pin_numbers[f"GPIO{r['gpio']}"], r["gpio"], r["mode"], r["function"])
+        for r in spec["pins"] if r["function"] != "Not routed"
+    )
+    assert [(a["pin"], a["gpio"], a["mode"], a["function"]) for a in aliases] == expected
+    assert [sum(a["mode"] == mode for a in aliases) for mode in ("ALT0", "ALT1")] == [30, 19]
+    assert [sum(pins[a["pin"] - 1]["side"] == side for a in aliases) for side in range(4)] == [9, 14, 24, 2]
+    assert {a["gpio"] for a in aliases} == set(range(32)) - {6, 7}
 
 
-def test_tiny_target_pinout_rejects_unbound_alias(spec):
-    routes = [r for r in spec["pins"] if (r["gpio"], r["mode"]) != (20, "ALT1")]
-    with pytest.raises(ValueError, match=r"GPIO20 ALT1 DVP\.PCLK"):
-        s.qfn_pinout_aliases(spec["qfn"]["pins"], routes)
+@pytest.mark.parametrize("change, error", [
+    ("missing-mode", r"Missing QFN64 mux mapping for GPIO20 ALT1"),
+    ("duplicate-mode", r"Duplicate QFN64 mux mapping for GPIO20 ALT1"),
+    ("unknown-route", r"Unknown QFN64 mux mapping for GPIO32 ALT1"),
+    ("unknown-target", r"Unknown QFN64 GPIO target GPIO32"),
+    ("duplicate-target", r"Duplicate QFN64 GPIO target GPIO17"),
+])
+def test_tiny_target_pinout_rejects_bad_mapping(spec, change, error):
+    pins = deepcopy(spec["qfn"]["pins"])
+    routes = deepcopy(spec["pins"])
+    route = next(r for r in routes if (r["gpio"], r["mode"]) == (20, "ALT1"))
+    if change == "missing-mode":
+        routes.remove(route)
+    elif change == "duplicate-mode":
+        routes.append(route.copy())
+    elif change == "unknown-route":
+        route["gpio"] = 32
+    else:
+        pin = next(p for p in pins if p["name"] == "GPIO20")
+        pin["name"] = "GPIO32" if change == "unknown-target" else "GPIO17"
+    with pytest.raises(ValueError, match=error):
+        s.qfn_pinout_aliases(pins, routes)
 
 
 def test_qfn_reference_dimensions_and_contact_edges(spec):

@@ -10,6 +10,8 @@ import subprocess
 from pathlib import Path
 
 from publications import register_reference as registers
+from publications.r1_roadmap import roadmap_reference
+from publications.r1_specifications import collect as collect_r1_specs
 from publications.waveform_reference import source_paths as wave_sources, validate_waveforms
 from scripts.check_clock_reset_domains import validate as validate_clocks
 from scripts.generate_tiny import read_topology
@@ -30,7 +32,7 @@ CPU = "rtl/tiny/top/tiny_cpu_wrapper.sv"
 CPU_MEM = "rtl/tiny/top/tiny_cpu_mem.sv"
 SRAM = "rtl/tiny/top/tiny_sram.sv"
 FAMILIES = {"xpi", "sram", "gpio", "dma", "timer", "pwm", "rtc", "wdg", "uart", "i2c", "clint", "archinfo",
-            "rng", "crc", "ws2812", "crypto", "i2s", "sdio", "dvp", "spi"}
+            "rng", "crc", "ws2812", "crypto", "i2s", "sdio", "dvp", "spi", "piolite"}
 MANAGED = {"publication_media", "hazard3", "cluster_common", "cluster_archinfo", "cluster_pwm", "cluster_rtc", "cluster_wdg",
            "cluster_crc", "cluster_rng"}
 PROFILES = {"configs/ci/ics55-tiny.mk": ("ICS55", "YES"), "configs/ci/ihp130-tiny.mk": ("IHP130", "NO")}
@@ -86,9 +88,9 @@ def facts(root: Path = ROOT, profile_path: str = "configs/ci/ics55-tiny.mk") -> 
     require_snippets(root, TOP, ["tiny_sram u_sram", "gen_sram_attachment", "axi4_connector u_connector",
                                ".ID_WIDTH(1)", ".DATA_WIDTH(32)"])
     require_snippets(root, SRAM, ["group < 4", "tiny_sram_group u_group"])
-    if dma != {"NumChannels": 8, "MaxBurstBeats": 16, "FifoDepth": 32, "RequestMask": 0x339FF,
-               "SupportedRequests": 0x339FF, "IpVersion": 0x20002, "EnableStreams": 1, "EnableSpi": 1,
-               "EnableOriginQualifier": 1, "EnablePpaliteGuard": 1,
+    if dma != {"NumChannels": 8, "MaxBurstBeats": 16, "FifoDepth": 32, "RequestMask": 0x3F9FF,
+               "SupportedRequests": 0x3F9FF, "IpVersion": 0x20002, "EnableStreams": 1, "EnableSpi": 1,
+               "EnableOriginQualifier": 1, "EnablePpaliteGuard": 1, "EnablePiolite": 1,
                "SpiTxAddress": 0x1001D054, "SpiRxAddress": 0x1001D058}:
         raise ValueError("Tiny DMA parameters changed")
     if topology["dma_channels"] != dma["NumChannels"] or int(topology["dma_request_mask"], 0) != dma["RequestMask"]:
@@ -99,7 +101,7 @@ def facts(root: Path = ROOT, profile_path: str = "configs/ci/ics55-tiny.mk") -> 
     require_snippets(root, CPU, ["hazard3_cpu_2port", ".EXTENSION_C(1)", ".EXTENSION_A(EnableAtomics)"])
     require_snippets(root, CPU_MEM, [".TwoCycleErrors(1'b1)", "ErrorFirst", "ErrorLast"])
     require_snippets(root, TOP, ["u_masters_axi4_if[3]", "u_targets_axi4_if[`RETROSOC_TINY__TARGET_COUNT]",
-                               ".cfg_apb4(u_sram_apb4_if)", ".TargetMask(18'h37fff)"])
+                               ".cfg_apb4(u_sram_apb4_if)", ".TargetMask(18'h3ffff)"])
     ppalite = instance_parameters(top, "apb4_ppalite", "u_ppalite")
     if ppalite != {"ExternalRoute": 1, "CapabilityValue": 0x3FF}:
         raise ValueError("Tiny PPALite integration parameters changed")
@@ -129,7 +131,7 @@ def facts(root: Path = ROOT, profile_path: str = "configs/ci/ics55-tiny.mk") -> 
 def field_rows(parts: list[tuple[str, int, int, str]]) -> list[dict]:
     rows, used = [], set()
     for name, low, high, description in parts:
-        rows.append(dict(name=name, lsb=low, msb=high, description=description, reset="0", expression="Tiny source-bound field"))
+        rows.append(dict(name=name, lsb=low, msb=high, description=description, reset="0", expression="TINY source-bound field"))
         if used.intersection(range(low, high + 1)):
             raise ValueError("overlapping Tiny SYSCTRL field")
         used.update(range(low, high + 1))
@@ -173,7 +175,7 @@ def sysctrl_registers(root: Path) -> dict:
                          width=32, access=access, reset=f"0x{reset:08X}", rtl_reset=f"0x{reset:08X}", description=description,
                          fields=fields, source=SYSCTRL, line=text[:text.index("`APB4_SYSCTRL__" + name)].count("\n") + 1,
                          c_source="crt/include/retrosoc/hal/sysctrl.h", review=None, readback=[]))
-    return dict(id="sysctrl", groups=[dict(id="main", title="Tiny control and diagnostics", base=0, stride=0, count=1)],
+    return dict(id="sysctrl", groups=[dict(id="main", title="TINY control and diagnostics", base=0, stride=0, count=1)],
                 registers=rows, document="docs/ip/tiny-soc.md", sources=[SYSCTRL, MAP, "rtl/ip/peripheral/sysctrl_define.svh", "crt/include/retrosoc/hal/sysctrl.h", "crt/src/hal/sysctrl.c"])
 
 
@@ -197,17 +199,18 @@ def collect_registers(fact: dict, root: Path = ROOT) -> dict:
     for reg in info["registers"]:
         if reg["name"] == "SOC_ID":
             value = fact["soc_id"]
-            reg.update(reset=f"0x{value:08X}", rtl_reset=f"0x{value:08X}", readback=["Tiny adapter constant 0x54494E59"], description="Tiny SoC identity supplied by the owned adapter.", source=ARCHINFO, line=28,
-                       fields=[dict(name="SOC_ID", lsb=0, msb=31, description="ASCII TINY; validate before using product-specific controls.", reset=hex(value), expression="Tiny adapter constant")])
+            reg.update(reset=f"0x{value:08X}", rtl_reset=f"0x{value:08X}", readback=["TINY adapter constant 0x54494E59"], description="TINY SoC identity supplied by the owned adapter.", source=ARCHINFO, line=28,
+                       fields=[dict(name="SOC_ID", lsb=0, msb=31, description="ASCII TINY; validate before using product-specific controls.", reset=hex(value), expression="TINY adapter constant")])
         if reg["name"] in {"BUILD_ID_LO", "BUILD_ID_HI", "CONFIG_ID", "BUILD_STATUS"}:
             reg.pop("rtl_reset", None)
             reg["reset"] = "Build-dependent"
             for f in reg["fields"]:
                 f["reset"] = "0" if f["name"] == "Reserved" else "Build-dependent"
     result["sysctrl"] = sysctrl_registers(root)
-    from publications.tiny_v02_reference import apply_integration, ppalite_registers, rcu_registers
+    from publications.tiny_v02_reference import apply_integration, piolite_registers, ppalite_registers, rcu_registers
     result["rcu"] = rcu_registers(fact, root)
     result["ppalite"] = ppalite_registers(fact, root)
+    result["piolite"] = piolite_registers(fact, root)
     apply_integration(result, fact, root)
     registers.validate_reference(result)
     validate_register_inventory(result, read(root / BOOK / "register-contract.json"))
@@ -228,7 +231,7 @@ def validate_evidence(value: dict) -> None:
 
 
 def validate_configuration(config: dict) -> None:
-    expected = {"title": "retroSoC Tiny Gen1", "document_id": "RS-TINY-DS", "status": "DRAFT",
+    expected = {"title": "retroSoC TINY Gen1", "document_id": "RS-TINY-DS", "status": "DRAFT",
                 "profile": "configs/ci/ics55-tiny.mk", "entrypoint": "publications/datasheets/tiny/datasheet.typ",
                 "filename": "retrosoc-tiny-gen1-datasheet.pdf"}
     if any(config.get(key) != value for key, value in expected.items()):
@@ -317,8 +320,8 @@ def collect(config: dict, *, check_snapshot: bool = True, layout: bool = True) -
     index = read(ROOT / BOOK / "chapter-index.json")
     frozen_ids = read(ROOT / BOOK / "structure-contract.json")["ip_ids"]
     if ([r["id"] for r in catalog] != [r["id"] for r in index] or [r["id"] for r in index] != frozen_ids
-            or len(catalog) != 23 or any(r["family"] not in refs for r in catalog)):
-        raise ValueError("Tiny IP inventory must contain the twenty-three reviewed chapters")
+            or len(catalog) != 24 or any(r["family"] not in refs for r in catalog)):
+        raise ValueError("Tiny IP inventory must contain the twenty-four reviewed chapters")
     assigned = {r for row in catalog for r in row["regions"]}
     if assigned != {r["symbol"] for r in regions} or sum(len(r["regions"]) for r in catalog) != len(assigned):
         raise ValueError("Tiny catalog misses an address region")
@@ -329,6 +332,8 @@ def collect(config: dict, *, check_snapshot: bool = True, layout: bool = True) -
     if len(overview_ids) != len(set(overview_ids)) or set(overview_ids) != set(frozen_ids):
         raise ValueError("Tiny overview must cover each current IP exactly once")
     waves = read(ROOT / BOOK / "waveforms.json")
+    if "piolite" not in waves:
+        raise ValueError("TINY PIOLITE requires its own TX14 backpressure and abort waveform")
     audit = validate_waveforms(waves, ROOT)
     evidence = read(ROOT / BOOK / "evidence.json")
     validate_evidence(evidence)
@@ -375,6 +380,7 @@ def collect(config: dict, *, check_snapshot: bool = True, layout: bool = True) -
     diagnostic_reference = diagnostics(ROOT, refs)
     paths.update(illustrations["source_paths"])
     paths.update({"publications/tiny_diagram_reference.py", "publications/tiny_publication_reference.py",
+                  "publications/r1_roadmap.py", "publications/r1_specifications.py", (BOOK / "r1-roadmap.json").as_posix(),
                   "crt/include/retrosoc/core/status.h", "crt/include/retrosoc/hal/spi_regs.h"})
     for relative in paths:
         if relative.startswith("rtl/mini/") or not (ROOT / relative).is_file():
@@ -391,6 +397,7 @@ def collect(config: dict, *, check_snapshot: bool = True, layout: bool = True) -
     data = dict(document=config, facts=fact, compatibility=compatibility, register_index=register_index, overview=overview,
                 package=package_rows(ROOT), reset_address=f"0x{reset:08X}", regions=sorted(regions, key=lambda r: r["base"]),
                 address_map=address_map_model(reset, regions, topology["main_sram"]),
+                r1_roadmap=roadmap_reference(read(ROOT / BOOK / "r1-roadmap.json")),
                 smartwatch=smartwatch_reference(topology["gpio_alt_functions"], fact),
                 interrupts=sorted(topology["interrupts"], key=lambda r: r["core_bit"]), gpio=topology["gpio_alt_functions"],
                 pads=[dataclasses.asdict(p) for p in pads], power_pads=read(ROOT / PINS)["power_pads"],
@@ -401,8 +408,12 @@ def collect(config: dict, *, check_snapshot: bool = True, layout: bool = True) -
                 evidence=copy.deepcopy(evidence), examples=examples, apis=apis, tcd=tcd,
                 illustrations=illustrations, diagnostics=diagnostic_reference)
 
+    data["r1_specs"] = collect_r1_specs(ROOT, data["r1_roadmap"]["products"], fact)
     from publications.specification_reference import collect as collect_specifications
     data["specifications"] = collect_specifications(ROOT, "tiny", data)
+    for source in data["specifications"]["sources"]:
+        if "use" in source:
+            source["use"] = source["use"].replace("Tiny", "TINY")
     from publications.scientific_reference import prepare as prepare_scientific
     data["source_paths"] = sorted(set(data["source_paths"]) | {
         "publications/scientific_reference.py", "publications/specifications/scientific.typ"})

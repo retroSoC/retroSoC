@@ -1,23 +1,30 @@
 #import "../style.typ": *
-#import "../diagrams.typ": architecture, clock-tree, overview, flow
+#import "../diagrams.typ": architecture, clock-tree, diagram, overview, flow
+#import "../feature-highlights.typ": cover-chip, cover-chip-size, feature-highlights, r1-product-line
 #import "../waveforms.typ": timing
 
 #cover(evaluation:((name:"Available",fill:"full"),(name:"Functional",fill:"left-half"),(name:"Reproduced",fill:"empty"),(name:"Tapedout",fill:"empty")))[
   #text(9pt,weight:"semibold",fill:gold)[PRODUCT DATASHEET / #doc.status]
   #v(rhythm.cover-gap)
-  #text(30pt,weight:"semibold")[retroSoC Tiny]
+  #text(30pt,weight:"semibold")[retroSoC TINY]
   #linebreak()
   #text(23pt,weight:"semibold",fill:gold)[Gen1]
   #v(rhythm.cover-gap)
   #text(13pt)[An Open-Source, Single-Core RISC-V MCU]
   #v(rhythm.cover-meta-gap)
+  #change-start("tiny-v02-cover-chip-20261124-cover-chip", "Cover chip artwork")
+  #change-start("tiny-v02-r1-chip-marks-20261125-cover-chip-mark", "ICsprout removal from cover chip")
   #grid(columns:(1fr,1fr),
     [#text(font:("Inter","Noto Sans CJK SC"),weight:"bold",top-edge:0.7275390625em)[#doc.brand_name（#doc.brand_name_zh）] · v#doc.version \ #doc.date],
-    align(right)[#doc.author#link("mailto:"+doc.author_email)[(#doc.author_email)] \ #doc.maintainer])
+    align(right)[#place(top + right, dy: -(cover-chip-size + 3mm), cover-chip())#doc.author#link("mailto:"+doc.author_email)[(#doc.author_email)] \ #doc.maintainer])
+  #change-end("tiny-v02-r1-chip-marks-20261125-cover-chip-mark")
+  #change-end("tiny-v02-cover-chip-20261124-cover-chip")
   #v(rhythm.cover-rule-gap)
   #line(length:100%,stroke:1.1pt+gold)
 = Product Brief
+#change-start("tiny-v02-piolite-integration-20261127-features", "GPIO and PIOLITE on the TINY feature list")
 == Features
+#change-end("tiny-v02-piolite-integration-20261127-features")
   #columns(2,gutter:rhythm.cover-gutter)[
     #set par(leading:rhythm.cover-leading,spacing:rhythm.cover-spacing)
     #set list(tight:false,spacing:rhythm.cover-list-spacing,body-indent:rhythm.cover-list-indent,marker:([•],[▪]))
@@ -43,7 +50,7 @@
 
     #colbreak()
     *Wired connectivity*
-    - *32 GPIOs* with atomic outputs, pin IRQs and two alternate-function selections.
+    - *32 GPIOs* with atomic outputs, pin IRQs, two alternate modes and PIOLITE USER ownership.
     - UART0 with *64-byte TX/RX FIFOs*, fractional baud and central-DMA requests.
     - I2C0 controller with 7/10-bit addressing and command and receive FIFOs.
     - SPI0 master modes 0–3 with *8/16-bit frames* and guarded V2.2 DMA admission.
@@ -74,7 +81,7 @@
 
 #pagebreak()
 == Overview <tiny-overview>
-retroSoC Tiny Gen1 is a wired MCU with one Hazard3 hart, separate local instruction and data paths, and a 32-bit AXI fabric for shared resources.
+retroSoC TINY Gen1 is a wired MCU with one Hazard3 hart, separate local instruction and data paths, and a 32-bit AXI fabric for shared resources.
 #overview()
 #let compat = data.compatibility.first()
 #ds-table("reference-configuration",[Document reference configuration],([Property],[Reference]),(
@@ -83,4 +90,65 @@ retroSoC Tiny Gen1 is a wired MCU with one Hazard3 hart, separate local instruct
   ([Boot clock],reference-boot(data.facts)),
   ([Main SRAM],[#data.facts.sram.CapacityKiB KiB]),
   ([Compatibility],[#code(compat.profile_path), #reference-boot(compat)])),widths:(1.05fr,2.55fr))
-See @tiny-configuration for profile differences and @tiny-core for the functional architecture.
+#change-start("tiny-v02-r1-roadmap-20261126-overview-link", "Overview link to the R1 family roadmap")
+See @tiny-configuration for profile differences, @tiny-core for the functional architecture and @tiny-r1-roadmap-figure for the R1 family schedule.
+#change-end("tiny-v02-r1-roadmap-20261126-overview-link")
+
+#pagebreak()
+#{
+  show figure: set block(above: 0pt, below: 0pt, breakable: false)
+  let highlights = block(width: 100%, above: 0pt, below: 0pt, breakable: false)[
+    #change-start("tiny-v02-overview-highlights-20261123-feature-highlights", "TINY Gen1 feature highlights", category: "added")
+    #change-start("tiny-v02-chip-mark-20261124-chip-mark", "Figure 2 chip markings and logo placeholders")
+    #change-start("tiny-v02-chip-logos-20261124-chip-logos", "Figure 2 white ECOS and ICsprout logos")
+    #change-start("tiny-v02-feature-card-layout-20261126-feature-highlights", "Figure 2 feature card layout")
+    #change-start("tiny-v02-feature-card-columns-20261126-feature-highlights", "Figure 2 column alignment and card contents")
+    #diagram("tiny-gen1-highlights", feature-highlights(data), [TINY Gen1 feature highlights.],
+      figure-label: "tiny-gen1-highlights")
+    #change-end("tiny-v02-feature-card-columns-20261126-feature-highlights")
+    #change-end("tiny-v02-feature-card-layout-20261126-feature-highlights")
+    #v(rhythm.figure-space)
+    #align(center)[#text(size: 9pt, fill: muted)[Applications are illustrative. I²S and DVP share GPIOs and use alternate pin configurations.]]
+    #change-end("tiny-v02-chip-logos-20261124-chip-logos")
+    #change-end("tiny-v02-chip-mark-20261124-chip-mark")
+    #change-end("tiny-v02-overview-highlights-20261123-feature-highlights")
+  ]
+  let plates(product-line) = block(width: 100%, above: 0pt, below: 0pt, breakable: false)[
+    #change-start("tiny-v02-r1-product-line-20261124-r1-product-line", "Figure 2 layout and R1 product line")
+    #change-start("tiny-v02-r1-warm-yellow-20261125-r1-product-line", "Warm-yellow accents for the right R1 group")
+    #change-start("tiny-v02-r1-chip-marks-20261125-r1-product-line", "ICsprout removal from product line chips")
+    #change-start("tiny-v02-r1-product-cards-20261125-r1-product-line", "R1 product descriptions and status cards")
+    #change-start("tiny-v02-r1-compact-cards-20261125-r1-product-line", "Compact R1 card typography and alignment")
+    #change-start("tiny-v02-r1-reference-layout-20261125-r1-product-line", "R1 figure page placement and card finish")
+    #change-start("tiny-v02-r1-chip-alignment-20261125-r1-product-line", "R1 chip scale and status pill alignment")
+    #change-start("tiny-v02-pdk-highlights-20261125-overview-figures", "ICSprout55 PDK tile, chip marks and semibold R1 highlights")
+    #change-start("tiny-v02-r1-weight-450-20261126-r1-product-line", "R1 product highlights at weight 450")
+    #change-start("tiny-v02-piolite-r1-badges-20261128-overview", "PIOLITE feature tile and R1 product line badges")
+    #stack(dir: ttb, spacing: rhythm.figure-space,
+      highlights,
+      diagram("tiny-r1-product-line", product-line, [R1 product line.],
+        figure-label: "tiny-r1-product-line"),
+    )
+    #change-end("tiny-v02-piolite-r1-badges-20261128-overview")
+    #change-end("tiny-v02-r1-weight-450-20261126-r1-product-line")
+    #change-end("tiny-v02-pdk-highlights-20261125-overview-figures")
+    #change-end("tiny-v02-r1-chip-alignment-20261125-r1-product-line")
+    #change-end("tiny-v02-r1-reference-layout-20261125-r1-product-line")
+    #change-end("tiny-v02-r1-compact-cards-20261125-r1-product-line")
+    #change-end("tiny-v02-r1-product-cards-20261125-r1-product-line")
+    #change-end("tiny-v02-r1-chip-marks-20261125-r1-product-line")
+    #change-end("tiny-v02-r1-warm-yellow-20261125-r1-product-line")
+    #change-end("tiny-v02-r1-product-line-20261124-r1-product-line")
+  ]
+  layout(size => {
+    // Reserve the figure height after measuring the captions, highlights and spacing.
+    let probe = block(width: 172mm, height: 40mm, above: 0pt, below: 0pt)
+    let fixed-height = measure(plates(probe), width: size.width).height - 40mm
+    let slot-height = size.height - fixed-height
+    let art-offset = 2.1mm
+    // Offset the plate and its layout anchor into the 3.2 mm side overhang.
+    plates(block(width: 100%, height: slot-height, above: 0pt, below: 0pt, breakable: false)[
+      #place(top + left, dx: -3.2mm, dy: art-offset, r1-product-line(slot-height + 3mm - art-offset))
+    ])
+  })
+}

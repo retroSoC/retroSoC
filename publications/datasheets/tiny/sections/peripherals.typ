@@ -2,7 +2,7 @@
 #import "../ip-reference.typ": reference
 
 == Peripherals <tiny-peripherals>
-Every current IP appears once. The hierarchy follows the Mini publication; address, clock, routing and capability facts are Tiny-specific.
+Every current IP appears once. The hierarchy follows the Mini publication; address, clock, routing and capability facts are TINY-specific.
 
 === Memory Interface
 ==== Non-Volatile Memory (NVM)
@@ -81,6 +81,14 @@ External RAM uses the existing @xpi controller and explicit NSS1 PSRAM initializ
 ==== Serial Peripheral Interface (SPI0) <spi>
 #reference(data.catalog.find(e=>e.id=="spi"))
 #context metadata((kind:"ip-end",id:"spi",page:here().page()))
+
+#pagebreak(weak:true)
+#context metadata((kind:"ip-start",id:"piolite",page:here().page()))
+#change-start("tiny-v02-piolite-integration-20261127-piolite-reference", "PIOLITE architecture, handshake, IRQ fields and software recovery")
+==== Programmable IO-lite (PIOLITE) <piolite>
+#reference(data.catalog.find(e=>e.id=="piolite"))
+#change-end("tiny-v02-piolite-integration-20261127-piolite-reference")
+#context metadata((kind:"ip-end",id:"piolite",page:here().page()))
 
 #pagebreak(weak:true)
 #context metadata((kind:"ip-start",id:"ws2812",page:here().page()))

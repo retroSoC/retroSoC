@@ -15,6 +15,7 @@
     "uart0",
     "i2c",
     "spi",
+    "piolite",
     "ws2812",
     "archinfo",
     "sysctrl",
@@ -205,6 +206,11 @@
     },
     {
       "level": 4,
+      "title": "Programmable IO-lite (PIOLITE)",
+      "anchor": "piolite"
+    },
+    {
+      "level": 4,
       "title": "WS2812 LED Output",
       "anchor": "ws2812"
     },
@@ -326,12 +332,12 @@
     {
       "level": 2,
       "title": "Product Series",
-      "anchor": null
+      "anchor": "tiny-product-series"
     },
     {
       "level": 2,
       "title": "Roadmap",
-      "anchor": null
+      "anchor": "tiny-r1-roadmap"
     },
     {
       "level": 1,
@@ -410,7 +416,7 @@
     },
     {
       "level": 2,
-      "title": "Tiny Register Instances",
+      "title": "TINY Register Instances",
       "anchor": null
     },
     {
