@@ -539,7 +539,7 @@ def main() -> int:
     parser.add_argument("stage", choices=("check",))
     parser.add_argument("--variant-root", type=Path, required=True)
     parser.add_argument("--pdk", choices=("ICS55", "IHP130"), required=True)
-    parser.add_argument("--simulator", choices=("verilator",), required=True)
+    parser.add_argument("--simulator", choices=("verilator", "iverilog"), required=True)
     parser.add_argument("--log", type=Path, required=True)
     args = parser.parse_args()
     variant = args.variant_root.resolve()
