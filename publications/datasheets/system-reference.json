@@ -14936,14 +14936,14 @@
   "ci_snapshot": {
     "revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
     "checked_date": "2026-11-30",
-    "checked_at": "2026-11-30T02:12:20Z",
-    "boundary": "PR #333 head 64bde04 quality workflow is in_progress; fast failed because the Mini reviewed source/control snapshot predated the Icarus observer fixes. This is diagnostic source/control evidence only, not a passing result or hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+    "checked_at": "2026-11-30T02:55:47Z",
+    "boundary": "PR #333 head 64bde04 quality workflow completed as cancelled after newer head 59f414c9 was pushed. Its fast job failed because the Mini reviewed source/control snapshot predated the Icarus observer fixes; other job outcomes are not used as passing evidence. This is diagnostic source/control evidence only, not hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
     "runs": [
       {
         "run_id": 46338594196,
         "name": "quality",
         "url": "https://github.com/retroSoC/retroSoC/actions/runs/46338594196",
-        "status": "in_progress",
+        "status": "completed",
         "scope": "Repository quality workflow on exact PR #333 head 64bde04: fast completed with failure because the Mini reviewed source/control snapshot predated the Icarus observer fixes; other jobs are not used as passing evidence",
         "note": "Source/control diagnostic only; no per-IP hardware, Mini HP end-to-end, physical or release qualification is inferred. The refreshed metadata requires a fresh workflow result.",
         "observations": [
@@ -14954,7 +14954,8 @@
             "conclusion": "failure",
             "scope": "environment-check"
           }
-        ]
+        ],
+        "conclusion": "cancelled"
       }
     ]
   },
