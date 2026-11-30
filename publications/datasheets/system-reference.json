@@ -14944,6 +14944,7 @@
         "name": "quality",
         "url": "https://github.com/retroSoC/retroSoC/actions/runs/46374582753",
         "status": "in_progress",
+        "conclusion": null,
         "scope": "Repository quality workflow on exact PR #333 head beaf8c98: fast completed with failure because the Mini reviewed source/control snapshot predated the PIOLITE P4 1 Mbaud observer correction; remaining jobs are pending and are not used as passing evidence",
         "note": "Source/control diagnostic only; no per-IP hardware, Mini HP end-to-end, physical, release or full-scenario qualification is inferred. The refreshed metadata requires a fresh workflow result.",
         "observations": [
