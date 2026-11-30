@@ -1,9 +1,18 @@
+`ifdef SIMU_IVERILOG
+wire [701:0] s_piolite_runtime_flat = {
+  u_dut.u_soc.u_piolite.u_ctrl.runtime[350:0], u_dut.u_soc.u_piolite.u_ctrl.runtime[701:351]
+};
+wire [533:0] s_piolite_cfg_flat = {
+  u_dut.u_soc.u_piolite.u_ctrl.cfg[266:0], u_dut.u_soc.u_piolite.u_ctrl.cfg[533:267]
+};
+`else
 wire [701:0] s_piolite_runtime_flat = {
   u_dut.u_soc.u_piolite.u_ctrl.runtime[1], u_dut.u_soc.u_piolite.u_ctrl.runtime[0]
 };
 wire [533:0] s_piolite_cfg_flat = {
   u_dut.u_soc.u_piolite.u_ctrl.cfg[1], u_dut.u_soc.u_piolite.u_ctrl.cfg[0]
 };
+`endif
 
 integer piolite_debug_cycle = 0;
 always @(posedge s_clk) begin
