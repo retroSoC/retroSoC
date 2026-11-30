@@ -10,14 +10,14 @@
   "author": "Yuchi Miao",
   "author_email": "miaoyuchi@ict.ac.cn",
   "maintainer": "ECOS Team, ICT, CAS",
-  "source_revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
+  "source_revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
   "build_control_review": {
-    "revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
+    "revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
     "makefile_blob": "3a2cecf47b0d610a2104b84696aa39a01ebe614f",
     "documentation_blobs": {
       "docs/git-workflow.md": "db5010d06d1064ba27f4697cc96d4e2075221703"
     },
-    "reason": "Reviewed Tiny Icarus observer/BFM vector mapping and P9 observation framing through 64bde04; these testbench-only changes preserve Verilator behavior, product RTL, firmware and acceptance verdicts. Mini retains behavioral-only compatibility and gains no SPI/PIO-lite/PPALite capability; no Mini synthesis, netlist or STA claim is made. PR #333 quality run 46344803468 completed successfully at metadata-only head bd7b1a7b and is recorded separately in system-reference.json; the older cancelled run remains in history."
+    "reason": "Reviewed Tiny Icarus observer/BFM vector mapping, P9 observation framing and PIOLITE P4 UART sampling through beaf8c98; these testbench-only changes preserve Verilator behavior, product RTL, firmware and acceptance verdicts. Mini retains behavioral-only compatibility and gains no SPI/PIO-lite/PPALite capability; no Mini synthesis, netlist or STA claim is made. PR #333 quality run 46374582753 is in progress with a fast failure caused by the older source/control snapshot; this diagnostic is recorded separately in system-reference.json and the previous successful snapshot remains in history."
   },
   "profile": "configs/ci/ihp130.mk",
   "hp_profile": "configs/ci/ihp130-hp.mk",
