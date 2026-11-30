@@ -2,7 +2,7 @@
   "title": "retroSoC Mini Gen2/Gen2+",
   "document_id": "RS-MINI-DS",
   "brand_name": "Rill",
-  "brand_name_zh": "清溪",
+  "brand_name_zh": "\u6e05\u6eaa",
   "version": "0.5",
   "status": "DRAFT",
   "change_prefix": "v05-ip-review-20261118-",
@@ -10,14 +10,14 @@
   "author": "Yuchi Miao",
   "author_email": "miaoyuchi@ict.ac.cn",
   "maintainer": "ECOS Team, ICT, CAS",
-  "source_revision": "c48e7ec5dd8949321e664c0de45ce3f18943684d",
+  "source_revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
   "build_control_review": {
-    "revision": "c48e7ec5dd8949321e664c0de45ce3f18943684d",
+    "revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
     "makefile_blob": "3a2cecf47b0d610a2104b84696aa39a01ebe614f",
     "documentation_blobs": {
       "docs/git-workflow.md": "db5010d06d1064ba27f4697cc96d4e2075221703"
     },
-    "reason": "Reviewed final Tiny campaign non-product build-control and contribution-policy state through c48e7ec5. The four-file technical delta is reviewed separately and does not change Mini product facts. Mini retains behavioral-only compatibility and gains no SPI/PIO-lite/PPALite capability; no Mini synthesis, netlist or STA claim is made. PR #333 quality run 46249415420 remains historical diagnostic failure; subsequent quality run 46254364121 succeeded at source/control head 5b5fe869 and is recorded separately in system-reference.json."
+    "reason": "Reviewed Tiny Icarus observer/BFM vector mapping and P9 observation framing through 64bde04; these testbench-only changes preserve Verilator behavior, product RTL, firmware and acceptance verdicts. Mini retains behavioral-only compatibility and gains no SPI/PIO-lite/PPALite capability; no Mini synthesis, netlist or STA claim is made. PR #333 quality run 46338594196 fast failure is retained as diagnostic evidence while refreshed source/control validation proceeds."
   },
   "profile": "configs/ci/ihp130.mk",
   "hp_profile": "configs/ci/ihp130-hp.mk",
