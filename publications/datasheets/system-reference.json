@@ -14936,23 +14936,23 @@
   "ci_snapshot": {
     "revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
     "checked_date": "2026-11-30",
-    "checked_at": "2026-11-30T07:38:04Z",
-    "boundary": "PR #333 head beaf8c98 quality workflow is in progress; its fast job completed with failure because the Mini reviewed source/control snapshot predated the PIOLITE P4 1 Mbaud observer correction. Other jobs are pending and are not used as passing evidence. This is source/control diagnostic evidence only, not hardware, physical, release or full-scenario qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+    "checked_at": "2026-11-30T08:45:17Z",
+    "boundary": "PR #333 head4691e662 quality workflow completed successfully. This is a source/control result only, not a hardware, physical, release or full-scenario qualification. Previous observations retain their original identity in historical_ci_snapshots.",
     "runs": [
       {
-        "run_id": 46374582753,
+        "run_id": 46380279407,
         "name": "quality",
-        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46374582753",
-        "status": "in_progress",
-        "conclusion": null,
-        "scope": "Repository quality workflow on exact PR #333 head beaf8c98: fast completed with failure because the Mini reviewed source/control snapshot predated the PIOLITE P4 1 Mbaud observer correction; remaining jobs are pending and are not used as passing evidence",
-        "note": "Source/control diagnostic only; no per-IP hardware, Mini HP end-to-end, physical, release or full-scenario qualification is inferred. The refreshed metadata requires a fresh workflow result.",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46380279407",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Repository quality workflow on exact PR #333 head4691e662: fast checks, four fixture shards, fixture fan-in and aggregate quality gate completed successfully",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release or full-scenario qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by later metadata-only updates.",
         "observations": [
           {
             "name": "fast",
-            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46374582753/job/141699005827",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46380279407/job/141717457764",
             "status": "completed",
-            "conclusion": "failure",
+            "conclusion": "success",
             "scope": "environment-check"
           }
         ]
@@ -14960,6 +14960,32 @@
     ]
   },
   "historical_ci_snapshots": [
+    {
+      "revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
+      "checked_date": "2026-11-30",
+      "checked_at": "2026-11-30T07:38:04Z",
+      "boundary": "PR #333 head beaf8c98 quality workflow is in progress; its fast job completed with failure because the Mini reviewed source/control snapshot predated the PIOLITE P4 1 Mbaud observer correction. Other jobs are pending and are not used as passing evidence. This is source/control diagnostic evidence only, not hardware, physical, release or full-scenario qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46374582753,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46374582753",
+          "status": "in_progress",
+          "conclusion": null,
+          "scope": "Repository quality workflow on exact PR #333 head beaf8c98: fast completed with failure because the Mini reviewed source/control snapshot predated the PIOLITE P4 1 Mbaud observer correction; remaining jobs are pending and are not used as passing evidence",
+          "note": "Source/control diagnostic only; no per-IP hardware, Mini HP end-to-end, physical, release or full-scenario qualification is inferred. The refreshed metadata requires a fresh workflow result.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46374582753/job/141699005827",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
     {
       "revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
       "checked_date": "2026-11-30",
