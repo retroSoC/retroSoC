@@ -502,6 +502,12 @@ def test_p4_report_drain_has_bounded_post_verdict_window() -> None:
     assert "rs_uart_init(RS_PCLK_CLOCK_HZ, UINT32_C(1000000))" in main
     assert main.index("rs_uart_init") < main.index("rs_sysctrl_write_test_status")
     assert 'if ($test$plusargs("piolite_p4_loopback")) s_done_limit = 2000000;' in testbench
+    compact = " ".join(testbench.split())
+    assert "if ($test$plusargs(\"piolite_p4_loopback\")) begin " in compact
+    assert "s_uart_start_delay = 1500.0; s_uart_bit_period = 1000.0;" in compact
+    assert "s_uart_start_delay = 1627.604; s_uart_bit_period = 1085.069;" in compact
+    assert "#(s_uart_start_delay);" in compact
+    assert "#(s_uart_bit_period);" in compact
 
 
 def test_finite_application_programs_do_not_depend_on_late_flag() -> None:

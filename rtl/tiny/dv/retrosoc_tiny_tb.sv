@@ -170,11 +170,20 @@ module retrosoc_tiny_tb;
   initial begin
     if (ObserveUartAlways || ObserveP9Progress) begin
       forever begin
+        real s_uart_start_delay;
+        real s_uart_bit_period;
         @(negedge s_uart0_tx);
-        #1627.604;
+        if ($test$plusargs("piolite_p4_loopback")) begin
+          s_uart_start_delay = 1500.0;
+          s_uart_bit_period  = 1000.0;
+        end else begin
+          s_uart_start_delay = 1627.604;
+          s_uart_bit_period  = 1085.069;
+        end
+        #(s_uart_start_delay);
         for (int bit_index = 0; bit_index < 8; bit_index++) begin
           s_uart_byte[bit_index] = s_uart0_tx;
-          #1085.069;
+          #(s_uart_bit_period);
         end
         $write("%c", s_uart_byte);
       end
