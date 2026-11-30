@@ -17,7 +17,7 @@
     "documentation_blobs": {
       "docs/git-workflow.md": "db5010d06d1064ba27f4697cc96d4e2075221703"
     },
-    "reason": "Reviewed Tiny Icarus observer/BFM vector mapping and P9 observation framing through 64bde04; these testbench-only changes preserve Verilator behavior, product RTL, firmware and acceptance verdicts. Mini retains behavioral-only compatibility and gains no SPI/PIO-lite/PPALite capability; no Mini synthesis, netlist or STA claim is made. PR #333 quality run 46338594196 fast failure is retained as diagnostic evidence while refreshed source/control validation proceeds."
+    "reason": "Reviewed Tiny Icarus observer/BFM vector mapping and P9 observation framing through 64bde04; these testbench-only changes preserve Verilator behavior, product RTL, firmware and acceptance verdicts. Mini retains behavioral-only compatibility and gains no SPI/PIO-lite/PPALite capability; no Mini synthesis, netlist or STA claim is made. PR #333 quality run 46344803468 completed successfully at metadata-only head bd7b1a7b and is recorded separately in system-reference.json; the older cancelled run remains in history."
   },
   "profile": "configs/ci/ihp130.mk",
   "hp_profile": "configs/ci/ihp130-hp.mk",

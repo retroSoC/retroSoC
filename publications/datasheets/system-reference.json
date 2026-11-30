@@ -14936,30 +14936,56 @@
   "ci_snapshot": {
     "revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
     "checked_date": "2026-11-30",
-    "checked_at": "2026-11-30T02:55:47Z",
-    "boundary": "PR #333 head 64bde04 quality workflow completed as cancelled after newer head 59f414c9 was pushed. Its fast job failed because the Mini reviewed source/control snapshot predated the Icarus observer fixes; other job outcomes are not used as passing evidence. This is diagnostic source/control evidence only, not hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+    "checked_at": "2026-11-30T03:33:45Z",
+    "boundary": "PR #333 head bd7b1a7b quality workflow completed successfully. This is a source/control result only, not a hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
     "runs": [
       {
-        "run_id": 46338594196,
+        "run_id": 46344803468,
         "name": "quality",
-        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46338594196",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46344803468",
         "status": "completed",
-        "scope": "Repository quality workflow on exact PR #333 head 64bde04: fast completed with failure because the Mini reviewed source/control snapshot predated the Icarus observer fixes; other jobs are not used as passing evidence",
-        "note": "Source/control diagnostic only; no per-IP hardware, Mini HP end-to-end, physical or release qualification is inferred. The refreshed metadata requires a fresh workflow result.",
+        "conclusion": "success",
+        "scope": "Repository quality workflow on exact PR #333 head bd7b1a7b: fast checks, four fixture shards, fixture fan-in and aggregate quality gate completed successfully",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical or release qualification inferred. The reviewed technical inputs remain 64bde04 and are unchanged by later metadata-only updates.",
         "observations": [
           {
             "name": "fast",
-            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46338594196/job/141584626415",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46344803468/job/141604510080",
             "status": "completed",
-            "conclusion": "failure",
+            "conclusion": "success",
             "scope": "environment-check"
           }
-        ],
-        "conclusion": "cancelled"
+        ]
       }
     ]
   },
   "historical_ci_snapshots": [
+    {
+      "revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
+      "checked_date": "2026-11-30",
+      "checked_at": "2026-11-30T02:55:47Z",
+      "boundary": "PR #333 head 64bde04 quality workflow completed as cancelled after newer head 59f414c9 was pushed. Its fast job failed because the Mini reviewed source/control snapshot predated the Icarus observer fixes; other job outcomes are not used as passing evidence. This is diagnostic source/control evidence only, not hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46338594196,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46338594196",
+          "status": "completed",
+          "scope": "Repository quality workflow on exact PR #333 head 64bde04: fast completed with failure because the Mini reviewed source/control snapshot predated the Icarus observer fixes; other jobs are not used as passing evidence",
+          "note": "Source/control diagnostic only; no per-IP hardware, Mini HP end-to-end, physical or release qualification is inferred. The refreshed metadata requires a fresh workflow result.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46338594196/job/141584626415",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "environment-check"
+            }
+          ],
+          "conclusion": "cancelled"
+        }
+      ]
+    },
     {
       "revision": "c48e7ec5dd8949321e664c0de45ce3f18943684d",
       "checked_date": "2026-11-29",
