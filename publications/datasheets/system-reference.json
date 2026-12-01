@@ -14935,31 +14935,337 @@
   },
   "ci_snapshot": {
     "revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
-    "checked_date": "2026-11-30",
-    "checked_at": "2026-11-30T08:45:17Z",
-    "boundary": "PR #333 head4691e662 quality workflow completed successfully. This is a source/control result only, not a hardware, physical, release or full-scenario qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+    "checked_date": "2026-12-01",
+    "checked_at": "2026-12-01T05:53:57Z",
+    "boundary": "PR #333 head 6bf2b7a8 completed all eight workflows and 30 checks successfully. This is source/control CI evidence only, not hardware, physical, release, full-scenario, publication-PDF, timing or silicon qualification. Previous observations retain their original identity in historical_ci_snapshots.",
     "runs": [
       {
-        "run_id": 46380279407,
-        "name": "quality",
-        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46380279407",
+        "run_id": 46567563158,
+        "name": "contribution",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563158",
         "status": "completed",
         "conclusion": "success",
-        "scope": "Repository quality workflow on exact PR #333 head4691e662: fast checks, four fixture shards, fixture fan-in and aggregate quality gate completed successfully",
-        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release or full-scenario qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by later metadata-only updates.",
+        "scope": "PR #333 contribution metadata and commit-policy gate on exact head 6bf2b7a8",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
         "observations": [
           {
-            "name": "fast",
-            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46380279407/job/141717457764",
+            "name": "contribution-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563158/job/142370256791",
             "status": "completed",
             "conclusion": "success",
             "scope": "environment-check"
+          }
+        ]
+      },
+      {
+        "run_id": 46567563068,
+        "name": "development-environment",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Docker and Nix IHP130 behavioral regression plus environment impact checks on exact head 6bf2b7a8",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+        "observations": [
+          {
+            "name": "impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068/job/142370257018",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "nix / IHP130 regression",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068/job/142370328304",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "docker / IHP130 regression",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068/job/142370328373",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "environment-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068/job/142400997055",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          }
+        ]
+      },
+      {
+        "run_id": 46567563148,
+        "name": "quality",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Fast quality, four fixture shards and fan-in, incremental shadow and aggregate quality gate on exact head 6bf2b7a8",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+        "observations": [
+          {
+            "name": "fast",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370257498",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370257926",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "fixtures (2)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316260",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "incremental-shadow",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316315",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "fixtures (1)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316332",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "fixtures (0)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316371",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "fixtures (3)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316509",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "fixtures-fan-in",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142381522248",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "quality-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142381595823",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          }
+        ]
+      },
+      {
+        "run_id": 46567563171,
+        "name": "regression-gf180",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563171",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Hosted GF180 behavioral-only regression and impact checks on exact head 6bf2b7a8",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+        "observations": [
+          {
+            "name": "gf180-open-source-flows / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563171/job/142370256941",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "gf180-open-source-flows / regression (ALL)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563171/job/142370305298",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "gf180-open-source-flows / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563171/job/142409194695",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          }
+        ]
+      },
+      {
+        "run_id": 46567563209,
+        "name": "regression-ics55",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Hosted ICS55 behavioral-only regression and impact checks on exact head 6bf2b7a8",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+        "observations": [
+          {
+            "name": "ics55-open-source-flows / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209/job/142370257973",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "ics55-open-source-flows / regression (MINI)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209/job/142370334036",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "ics55-open-source-flows / regression (TINY)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209/job/142370334094",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "ics55-open-source-flows / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209/job/142421419551",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          }
+        ]
+      },
+      {
+        "run_id": 46567563150,
+        "name": "regression-ihp130",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563150",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Hosted IHP130 behavioral-only regression and impact checks on exact head 6bf2b7a8",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+        "observations": [
+          {
+            "name": "ihp130-open-source-flows / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563150/job/142370257570",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "ihp130-open-source-flows / regression (ALL)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563150/job/142370325124",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "ihp130-open-source-flows / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563150/job/142402367793",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          }
+        ]
+      },
+      {
+        "run_id": 46567563387,
+        "name": "regression-sky130",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563387",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Hosted SKY130 behavioral-only regression and impact checks on exact head 6bf2b7a8",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+        "observations": [
+          {
+            "name": "sky130-open-source-flows / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563387/job/142370257423",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "sky130-open-source-flows / regression (ALL)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563387/job/142370311840",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "sky130-open-source-flows / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563387/job/142407080292",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          }
+        ]
+      },
+      {
+        "run_id": 46567563136,
+        "name": "regression-smoke",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563136",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Hosted IHP130 smoke behavioral regression and impact checks on exact head 6bf2b7a8",
+        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+        "observations": [
+          {
+            "name": "ihp130-smoke / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563136/job/142370257260",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "ihp130-smoke / regression (ALL)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563136/job/142370325506",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "ihp130-smoke / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563136/job/142378948065",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
           }
         ]
       }
     ]
   },
   "historical_ci_snapshots": [
+    {
+      "revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
+      "checked_date": "2026-11-30",
+      "checked_at": "2026-11-30T08:45:17Z",
+      "boundary": "PR #333 head4691e662 quality workflow completed successfully. This is a source/control result only, not a hardware, physical, release or full-scenario qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46380279407,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46380279407",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Repository quality workflow on exact PR #333 head4691e662: fast checks, four fixture shards, fixture fan-in and aggregate quality gate completed successfully",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release or full-scenario qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by later metadata-only updates.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46380279407/job/141717457764",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
     {
       "revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
       "checked_date": "2026-11-30",

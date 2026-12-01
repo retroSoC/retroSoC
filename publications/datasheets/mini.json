@@ -17,7 +17,7 @@
     "documentation_blobs": {
       "docs/git-workflow.md": "db5010d06d1064ba27f4697cc96d4e2075221703"
     },
-    "reason": "Reviewed Tiny Icarus observer/BFM vector mapping, P9 observation framing and PIOLITE P4 UART sampling through beaf8c98; these testbench-only changes preserve Verilator behavior, product RTL, firmware and acceptance verdicts. Mini retains behavioral-only compatibility and gains no SPI/PIO-lite/PPALite capability; no Mini synthesis, netlist or STA claim is made. PR #333 quality run 46380279407 completed successfully at metadata-only head4691e662 and is recorded separately in system-reference.json; the earlier in-progress/fast-failure and previous successful snapshots remain in history."
+    "reason": "Reviewed Tiny Icarus observer/BFM vector mapping, P9 observation framing and PIOLITE P4 UART sampling through beaf8c98; the subsequent 6bf2b7a8 checker-only change normalizes independent BFM byte endpoint formatting without changing product RTL or firmware. Mini retains behavioral-only compatibility and gains no SPI/PIO-lite/PPALite capability; no Mini synthesis, netlist or STA claim is made. PR #333 head 6bf2b7a8 completed eight workflows and 30 checks successfully, recorded separately in system-reference.json; previous snapshots remain in history."
   },
   "profile": "configs/ci/ihp130.mk",
   "hp_profile": "configs/ci/ihp130-hp.mk",
