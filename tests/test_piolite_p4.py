@@ -121,9 +121,37 @@ def test_p4_logic_checker_requires_matching_independent_observations() -> None:
         golden.replace("PIOLITE_P4_LOGIC pattern=1", "PIOLITE_P4_LOGIC pattern=0", 1),
         golden.replace("code=0", "code=1"),
         golden.replace("first=31", "first=30", 1),
+        golden.replace(
+            "first=31 last=ac fnv=1234abcd min_period",
+            "first=30 last=ac fnv=1234abcd min_period",
+            1,
+        ),
     )
     for log in corrupted:
         assert check_log(log, "LOGIC_CAPTURE")
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "valid"),
+    (
+        ("00000031", "000000ac", True),
+        ("01000031", "000000ac", False),
+        ("00000031", "000001ac", False),
+        ("00000030", "000000ac", False),
+        ("00000031", "000000ab", False),
+        ("0031", "000000ac", False),
+        ("000031", "000000ac", False),
+        ("0000000031", "000000ac", False),
+    ),
+)
+def test_p4_logic_checker_accepts_only_zero_extended_bfm_bytes(first: str, last: str, valid: bool) -> None:
+    from piolite_p4 import check_log
+
+    log = logic_observations().replace(
+        "first=31 last=ac fnv=1234abcd min_period",
+        f"first={first} last={last} fnv=1234abcd min_period",
+    )
+    assert (check_log(log, "LOGIC_CAPTURE") == []) is valid
 
 
 def test_p4_program_evidence_rebinds_every_generated_object(tmp_path: Path) -> None:
