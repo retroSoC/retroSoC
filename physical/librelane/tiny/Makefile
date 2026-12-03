@@ -50,7 +50,7 @@ LIBRELANE_MID_PNR_SKIP ?= \
 	--skip OpenROAD.STAMidPNR-2 \
 	--skip OpenROAD.STAMidPNR-3
 
-ifneq ($(filter librelane-input librelane-doctor librelane-chip \
+ifneq ($(filter librelane-input librelane-doctor librelane-manifest librelane-chip \
 	librelane-openroad librelane-klayout librelane-package,$(MAKECMDGOALS)),)
 FLOW_PYTHON := $(LIBRELANE_SOURCE_PYTHON)
 endif
@@ -121,7 +121,16 @@ $(LIBRELANE_DOCTOR_RESULT): $(LIBRELANE_CONFIG) \
 
 librelane-doctor: $(LIBRELANE_DOCTOR_RESULT)
 
-librelane-chip: librelane-doctor manifest
+.PHONY: librelane-manifest
+librelane-manifest: librelane-doctor
+	$(FLOW_PYTHON) $(ROOT_PATH)/scripts/manifest.py create --root $(ROOT_PATH) \
+		--lock $(LOCK_FILE) --output $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera)-manifest.json \
+		--profile $(PROFILE_NAME) \
+		$(foreach var,$(CONFIG_KEY_VARS),--config $(var)=$($(var))) \
+		--config SIMU=$(SIMU) --config SYNTH=$(SYNTH) --config SYNTH_RECIPE=$(SYNTH_RECIPE) \
+		--config STA=$(STA) --config LIBRELANE_IO_PROFILE=$(LIBRELANE_IO_PROFILE)
+
+librelane-chip: librelane-manifest
 	$(FLOW_PYTHON) $(ROOT_PATH)/scripts/run_flow.py --tool librelane \
 		--log $(LIBRELANE_SYNTH_LOG) --result $(LIBRELANE_SYNTH_RESULT) --cwd $(LIBRELANE_RUN_ROOT) -- \
 		$(LIBRELANE_COMMAND) $(LIBRELANE_CONFIG) --manual-pdk --pdk $(LIBRELANE_PDK) \
@@ -156,4 +165,5 @@ librelane-klayout: librelane-doctor
 librelane-package: librelane-chip
 	$(FLOW_PYTHON) $(LIBRELANE_FLOW_ROOT)/scripts/package.py \
 		--root $(ROOT_PATH) --variant-root $(VARIANT_ROOT) \
-		--run-root $(LIBRELANE_RUN_ROOT) --output $(LIBRELANE_ARCHIVE)
+		--run-root $(LIBRELANE_RUN_ROOT) --output $(LIBRELANE_ARCHIVE) \
+		--io-profile $(LIBRELANE_IO_PROFILE)

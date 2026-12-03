@@ -79,8 +79,10 @@ east = GPIO[15:0], west = GPIO[31:16]; the `power_pads` counts come from
 `LIBRELANE_IO_PROFILE=default` preserves the ordinary GPIO scenario and writes
 to `physical/librelane/tiny/chip/` within the selected build variant.
 `LIBRELANE_IO_PROFILE=camera` selects a separate scenario under `chip-camera/`;
-its doctor/result metadata also has a camera suffix. Both SDC and chip-config
-generators receive `--io-profile`, and unknown profiles are rejected.
+its doctor/result metadata and preserved package manifest also have a camera
+suffix. Package manifests record the selected IO profile, and packaging rejects
+profile mismatches. Both SDC and chip-config generators receive `--io-profile`,
+and unknown profiles are rejected.
 
 The camera scenario declares GPIO20 as the pixel clock and assigns GPIO12-19,
 GPIO21 and GPIO22 input delays to that clock, excluding their ordinary output

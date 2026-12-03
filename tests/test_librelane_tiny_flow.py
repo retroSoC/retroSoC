@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import subprocess
 import tarfile
@@ -241,12 +242,15 @@ def test_camera_io_profile_rejects_unknown_value(tmp_path: Path) -> None:
 def test_camera_make_scenario_isolated(profile: str) -> None:
     result = subprocess.run([
         "make", "--no-print-directory", "-n", "CONFIG=configs/ci/ihp130-tiny.mk",
-        "SOC=TINY", "PDK=IHP130", f"LIBRELANE_IO_PROFILE={profile}", "librelane-input",
+        "SOC=TINY", "PDK=IHP130", f"LIBRELANE_IO_PROFILE={profile}", "librelane-package",
     ], cwd=ROOT, capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr
     directory = "chip-camera" if profile == "camera" else "chip"
+    suffix = "-camera" if profile == "camera" else ""
     assert f"physical/librelane/tiny/{directory}/input/retrosoc_tiny_chip.sdc" in result.stdout
-    assert result.stdout.count(f"--io-profile {profile}") == 2
+    assert f"librelane-chip{suffix}-manifest.json" in result.stdout
+    assert f"--config LIBRELANE_IO_PROFILE={profile}" in result.stdout
+    assert result.stdout.count(f"--io-profile {profile}") == 3
 
 
 def test_tiny_flow_exposes_chip_target_only() -> None:
@@ -403,17 +407,26 @@ def test_netlist_attribute_filter_rejects_instance_impostors(tmp_path: Path, imp
     assert not (tmp_path / "report.json").exists()
 
 
-def test_package_includes_synthesis_and_filter_evidence(tmp_path: Path, monkeypatch) -> None:
-    module = load_module("retrosoc_tiny_package", FLOW_ROOT / "scripts/package.py")
-    root = tmp_path / "root"
+def write_package_config(run_root: Path, profile: str) -> None:
+    clock_ports = ["extclk_i_pad", "jtag_tck_i_pad"]
+    if profile == "camera":
+        clock_ports.append("gpio_20_io_pad")
+    (run_root / "config.json").write_text(
+        json.dumps({"CLOCK_PORT": clock_ports}) + "\n", encoding="utf-8"
+    )
+
+
+def write_package_inputs(root: Path, profile: str) -> tuple[Path, Path, Path]:
     variant = root / "build/variant"
-    run_root = variant / "physical/librelane/tiny/chip"
-    output = variant / "physical/librelane/tiny/chip/delivery.tar.gz"
+    suffix = "-camera" if profile == "camera" else ""
+    run_root = variant / f"physical/librelane/tiny/chip{suffix}"
+    output = run_root / "delivery.tar.gz"
+    manifest = variant / f"meta/librelane-chip{suffix}-manifest.json"
     for path in (
         root / "dependencies/dependencies.lock.json",
-        variant / "meta/manifest.json",
-        variant / "meta/librelane-chip-doctor.json",
-        variant / "meta/librelane-chip.json",
+        manifest,
+        variant / f"meta/librelane-chip{suffix}-doctor.json",
+        variant / f"meta/librelane-chip{suffix}.json",
         run_root / "config.json",
         run_root / "result.json",
         run_root / "result-synthesis.json",
@@ -423,18 +436,82 @@ def test_package_includes_synthesis_and_filter_evidence(tmp_path: Path, monkeypa
     ):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("{}\n", encoding="utf-8")
-    monkeypatch.setattr("sys.argv", [
+    manifest.write_text(json.dumps(
+        {"configuration": {"LIBRELANE_IO_PROFILE": profile}}
+    ) + "\n", encoding="utf-8")
+    write_package_config(run_root, profile)
+    return variant, run_root, output
+
+
+def run_package(
+    module, monkeypatch, root: Path, variant: Path, run_root: Path, output: Path, profile: str
+) -> int:
+    arguments = [
         "package.py", "--root", str(root), "--variant-root", str(variant),
         "--run-root", str(run_root), "--output", str(output),
-    ])
+    ]
+    if profile != "default":
+        arguments.extend(["--io-profile", profile])
+    monkeypatch.setattr("sys.argv", arguments)
+    return module.main()
 
-    assert module.main() == 0
+
+@pytest.mark.parametrize("profile", ["default", "camera"])
+def test_package_includes_synthesis_and_filter_evidence(
+    tmp_path: Path, monkeypatch, profile: str
+) -> None:
+    module = load_module(f"retrosoc_tiny_package_{profile}", FLOW_ROOT / "scripts/package.py")
+    root = tmp_path / "root"
+    variant, run_root, output = write_package_inputs(root, profile)
+
+    assert run_package(module, monkeypatch, root, variant, run_root, output, profile) == 0
 
     with tarfile.open(output, "r:gz") as archive:
         names = set(archive.getnames())
-    prefix = "retrosoc-tiny-ihp130-chip/evidence/"
-    assert prefix + "result-synthesis.json" in names
-    assert prefix + "netlist-noattr.json" in names
+        prefix = "retrosoc-tiny-ihp130-chip/evidence/"
+        assert prefix + "result-synthesis.json" in names
+        assert prefix + "netlist-noattr.json" in names
+        manifest = json.load(archive.extractfile(prefix + "manifest.json"))
+    assert manifest["configuration"]["LIBRELANE_IO_PROFILE"] == profile
+
+
+def test_package_rejects_mismatched_io_profile(tmp_path: Path, monkeypatch) -> None:
+    module = load_module("retrosoc_tiny_package_mismatch", FLOW_ROOT / "scripts/package.py")
+    root = tmp_path / "root"
+    variant, run_root, output = write_package_inputs(root, "camera")
+    manifest = variant / "meta/librelane-chip-camera-manifest.json"
+    manifest.write_text(json.dumps(
+        {"configuration": {"LIBRELANE_IO_PROFILE": "default"}}
+    ) + "\n", encoding="utf-8")
+    monkeypatch.setattr("sys.argv", [
+        "package.py", "--root", str(root), "--variant-root", str(variant),
+        "--run-root", str(run_root), "--output", str(output),
+        "--io-profile", "camera",
+    ])
+
+    with pytest.raises(SystemExit) as error:
+        module.main()
+
+    assert error.value.code == 2
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("cli_profile,run_profile", [("camera", "default"), ("default", "camera")])
+def test_package_rejects_mismatched_run_configuration(
+    tmp_path: Path, monkeypatch, cli_profile: str, run_profile: str
+) -> None:
+    module = load_module(
+        f"retrosoc_tiny_package_{cli_profile}_{run_profile}", FLOW_ROOT / "scripts/package.py"
+    )
+    root = tmp_path / "root"
+    variant, run_root, output = write_package_inputs(root, cli_profile)
+    write_package_config(run_root, run_profile)
+
+    with pytest.raises(SystemExit) as error:
+        run_package(module, monkeypatch, root, variant, run_root, output, cli_profile)
+
+    assert error.value.code == 2
+    assert not output.exists()
 
 
 def test_chip_make_filters_the_current_run_netlist() -> None:
