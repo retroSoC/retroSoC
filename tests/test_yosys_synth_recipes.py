@@ -62,7 +62,7 @@ def test_yosys_recipe_scripts_and_public_slot_are_stable() -> None:
     assert '${proj_name}_pre_memory.rpt' in synth_tcl
     assert '${proj_name}_pre_memory.json' in synth_tcl
     assert synth_tcl.index('${proj_name}_pre_memory.json') < synth_tcl.index("yosys memory")
-    assert "yosys abc {*}$tech_cells_args -D $period_ps -script $abc_script -constr $abc_constr" in synth_tcl
+    assert "yosys abc -exe yosys-abc {*}$tech_cells_args -D $period_ps -script $abc_script -constr $abc_constr" in synth_tcl
     assert "S110" not in synth_tcl
     assert "$(SYN_BUILD_ROOT)/out/retrosoc_asic_yosys.v" in opensta
     assert "$(SYN_BUILD_ROOT)/out/retrosoc_asic_yosys.v" in iverilog
