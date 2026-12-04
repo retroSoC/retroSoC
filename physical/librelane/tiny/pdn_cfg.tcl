@@ -150,10 +150,10 @@ if {$::env(PDN_CORE_RING) == 1} {
         -add_connect
 }
 
-# Tiny hardens a single SRAM master: the 128 KiB on-chip RAM banks. Their power
-# pins are vertical Metal4 columns spanning the bank height; horizontal Metal5
-# straps cross every column and hand off to the stdcell TopMetal1 stripes
-# outside the bank boundary.
+# Tiny uses one SRAM master for the 32 main banks and six private Crypto banks.
+# Their power pins are vertical Metal4 columns spanning the bank height;
+# horizontal Metal5 straps cross every column and hand off to the stdcell
+# TopMetal1 stripes outside the bank boundary.
 set sram_cells [list \
     RM_IHPSG13_1P_1024x32_c2_bm_bist]
 

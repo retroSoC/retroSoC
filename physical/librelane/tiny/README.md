@@ -2,8 +2,8 @@
 
 This directory owns the Tiny product line's open-source IHP130 implementation
 entry point: `librelane-chip` implements the bare-die `retrosoc_tiny_asic`
-MCU, including its pad ring, bondpads, fillers, corners, seal ring, and the
-32 on-chip SRAM bank macros.
+MCU, including its pad ring, bondpads, fillers, corners, seal ring, 32 main
+SRAM banks, and six private Crypto banks. All 38 banks use the same SRAM macro.
 
 The pad counts, 24 MHz constraints and observations below describe the
 committed initial implementation. The [Tiny Gen1 R2 target](../../../docs/ip/tiny-soc.md)
@@ -30,6 +30,35 @@ make CONFIG=configs/ci/ihp130-tiny.mk librelane-chip
 make CONFIG=configs/ci/ihp130-tiny.mk librelane-package
 ```
 
+The chip target preserves attributes through both deferred-flatten synthesis
+passes so the UART input-pad `keep` directives survive. It then removes only
+final-netlist attribute lines, preserving every other byte and requiring both
+UART RX pad instances, before resuming at `Checker.YosysUnmappedCells`. The
+intermediate hierarchical netlist is not filtered. Synthesis, filtering and
+final-flow evidence are retained separately as `result-synthesis.json`,
+`netlist-noattr.json` and `result.json`; the resume stage does not overwrite
+the original run. The retained LEF/read/link diagnostic passes after filtering;
+the complete physical flow remains to be validated. Filtering changes neither
+cells nor connectivity, and both evidence files are included in the package.
+
+## Macro Floorplan
+
+The development floorplan uses a 6900 x 6900 um die and a
+`[365, 365, 6535, 6535]` core at 45% target placement density. The 32 main SRAM
+banks retain their four rows of eight. The six private Crypto banks occupy a
+separate row at `y=2700`, with 480 um horizontal pitch and north orientation.
+All 38 macros have explicit locations and two PDN connections each, for 76
+unique macro connections in total. `generate_chip_config.py` owns these
+coordinates; deterministic flow tests check non-overlap, core boundaries and
+routing-track alignment. Disabling SRAM macro binding emits neither macro
+instances nor macro PDN connections.
+
+Changing the die or macro coordinates invalidates an earlier floorplan and pad
+ring. Rebuild from the `06-yosys-synthesis` state instead of resuming a
+Floorplan/PadRing state from another geometry. The 6.9 mm development die does
+not qualify the frozen QFN64 package, bond plan, electrical limits or production
+configuration.
+
 ## Pad Ring
 
 The Tiny pin map declares 52 signal PADs (external clock/reset, JTAG, two
@@ -50,8 +79,10 @@ east = GPIO[15:0], west = GPIO[31:16]; the `power_pads` counts come from
 `LIBRELANE_IO_PROFILE=default` preserves the ordinary GPIO scenario and writes
 to `physical/librelane/tiny/chip/` within the selected build variant.
 `LIBRELANE_IO_PROFILE=camera` selects a separate scenario under `chip-camera/`;
-its doctor/result metadata also has a camera suffix. Both SDC and chip-config
-generators receive `--io-profile`, and unknown profiles are rejected.
+its doctor/result metadata and preserved package manifest also have a camera
+suffix. Package manifests record the selected IO profile, and packaging rejects
+profile mismatches. Both SDC and chip-config generators receive `--io-profile`,
+and unknown profiles are rejected.
 
 The camera scenario declares GPIO20 as the pixel clock and assigns GPIO12-19,
 GPIO21 and GPIO22 input delays to that clock, excluding their ordinary output
@@ -69,7 +100,7 @@ without running a new LibreLane physical campaign.
 
 The SDC constrains the external clock at 24 MHz and JTAG at 10 MHz, defines a
 generated system clock at the top-level clock buffer, and keeps the two groups
-asynchronous. Mid-PnR timing report passes are skipped because LibreLane 3.0.5
+asynchronous. All four mid-PnR STA instances are skipped because LibreLane 3.0.5
 emits 1000 expanded paths per group; final post-RCX multi-corner STA remains
 enabled.
 

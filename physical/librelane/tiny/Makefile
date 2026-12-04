@@ -5,43 +5,52 @@ $(error LIBRELANE_IO_PROFILE must be default or camera)
 endif
 endif
 
-LIBRELANE_FLOW_ROOT        := $(ROOT_PATH)/physical/librelane/tiny
-LIBRELANE_RUN_ROOT         := $(VARIANT_ROOT)/physical/librelane/tiny/$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),chip-camera,chip)
-LIBRELANE_INPUT_DIR        := $(LIBRELANE_RUN_ROOT)/input
-LIBRELANE_RTL              := $(LIBRELANE_INPUT_DIR)/retrosoc_tiny_asic_sources.sv
-LIBRELANE_SDC              := $(LIBRELANE_INPUT_DIR)/retrosoc_tiny_chip.sdc
-LIBRELANE_BONDPAD_GDS      := $(LIBRELANE_INPUT_DIR)/bondpad_70x70.gds
-LIBRELANE_BONDPAD_LEF      := $(ROOT_PATH)/physical/librelane/bondpad/bondpad_70x70.lef
-LIBRELANE_CONFIG           := $(LIBRELANE_RUN_ROOT)/config.json
-LIBRELANE_LOG              := $(LIBRELANE_RUN_ROOT)/librelane.log
-LIBRELANE_RESULT           := $(LIBRELANE_RUN_ROOT)/result.json
-LIBRELANE_META_RESULT      := $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera).json
-LIBRELANE_DOCTOR_RESULT    := $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera)-doctor.json
-LIBRELANE_FINAL_DIR        := $(LIBRELANE_RUN_ROOT)/final
-LIBRELANE_ARCHIVE          := $(LIBRELANE_RUN_ROOT)/retrosoc-tiny-ihp130-chip.tar.gz
-LIBRELANE_RUN_TAG          ?= current
-LIBRELANE_PDK_ROOT         := $(ROOT_PATH)/physical/pdk/IHP-Open-PDK
-LIBRELANE_PDK              := ihp-sg13g2
-LIBRELANE_SCL              := sg13g2_stdcell
-LIBRELANE_PAD              := sg13g2_io
-LIBRELANE_KLAYOUT_PATH     := $(LIBRELANE_PDK_ROOT)/$(LIBRELANE_PDK)/libs.tech/klayout
-LIBRELANE_BONDPAD_SCRIPT   := $(LIBRELANE_PDK_ROOT)/$(LIBRELANE_PDK)/libs.tech/klayout/tech/scripts/bondpad.py
-LIBRELANE_PDN              := $(LIBRELANE_FLOW_ROOT)/pdn_cfg.tcl
-LIBRELANE_SRAM_VH          := $(LIBRELANE_FLOW_ROOT)/sram_blackboxes.vh
-LIBRELANE_STA_REPORT_LIMIT := $(LIBRELANE_FLOW_ROOT)/sta_report_limit.tcl
-LIBRELANE_CLOCK_DOMAINS    := $(RTL_PATH)/integration/clock_reset_domains.json
-LIBRELANE_PIN_MAP          := $(RTL_PATH)/pin_map/pin_map.json
-LIBRELANE_TRACKED_RTL      := $(shell git -C $(ROOT_PATH) ls-files \
+LIBRELANE_FLOW_ROOT         := $(ROOT_PATH)/physical/librelane/tiny
+LIBRELANE_RUN_ROOT          := $(VARIANT_ROOT)/physical/librelane/tiny/$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),chip-camera,chip)
+LIBRELANE_INPUT_DIR         := $(LIBRELANE_RUN_ROOT)/input
+LIBRELANE_RTL               := $(LIBRELANE_INPUT_DIR)/retrosoc_tiny_asic_sources.sv
+LIBRELANE_SDC               := $(LIBRELANE_INPUT_DIR)/retrosoc_tiny_chip.sdc
+LIBRELANE_BONDPAD_GDS       := $(LIBRELANE_INPUT_DIR)/bondpad_70x70.gds
+LIBRELANE_BONDPAD_LEF       := $(ROOT_PATH)/physical/librelane/bondpad/bondpad_70x70.lef
+LIBRELANE_CONFIG            := $(LIBRELANE_RUN_ROOT)/config.json
+LIBRELANE_LOG               := $(LIBRELANE_RUN_ROOT)/librelane.log
+LIBRELANE_RESULT            := $(LIBRELANE_RUN_ROOT)/result.json
+LIBRELANE_SYNTH_LOG         := $(LIBRELANE_RUN_ROOT)/librelane-synthesis.log
+LIBRELANE_SYNTH_RESULT      := $(LIBRELANE_RUN_ROOT)/result-synthesis.json
+LIBRELANE_NOATTR_RESULT     := $(LIBRELANE_RUN_ROOT)/netlist-noattr.json
+LIBRELANE_SYNTH_NETLIST     = $(LIBRELANE_RUN_ROOT)/runs/$(LIBRELANE_RUN_TAG)/06-yosys-synthesis/retrosoc_tiny_asic.nl.v
+LIBRELANE_META_RESULT       := $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera).json
+LIBRELANE_META_SYNTH_RESULT := $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera)-synthesis.json
+LIBRELANE_DOCTOR_RESULT     := $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera)-doctor.json
+LIBRELANE_FINAL_DIR         := $(LIBRELANE_RUN_ROOT)/final
+LIBRELANE_ARCHIVE           := $(LIBRELANE_RUN_ROOT)/retrosoc-tiny-ihp130-chip.tar.gz
+LIBRELANE_RUN_TAG           ?= current
+LIBRELANE_PDK_ROOT          := $(ROOT_PATH)/physical/pdk/IHP-Open-PDK
+LIBRELANE_PDK               := ihp-sg13g2
+LIBRELANE_SCL               := sg13g2_stdcell
+LIBRELANE_PAD               := sg13g2_io
+LIBRELANE_KLAYOUT_PATH      := $(LIBRELANE_PDK_ROOT)/$(LIBRELANE_PDK)/libs.tech/klayout
+LIBRELANE_BONDPAD_SCRIPT    := $(LIBRELANE_PDK_ROOT)/$(LIBRELANE_PDK)/libs.tech/klayout/tech/scripts/bondpad.py
+LIBRELANE_PDN               := $(LIBRELANE_FLOW_ROOT)/pdn_cfg.tcl
+LIBRELANE_SRAM_VH           := $(LIBRELANE_FLOW_ROOT)/sram_blackboxes.vh
+LIBRELANE_STA_REPORT_LIMIT  := $(LIBRELANE_FLOW_ROOT)/sta_report_limit.tcl
+LIBRELANE_CLOCK_DOMAINS     := $(RTL_PATH)/integration/clock_reset_domains.json
+LIBRELANE_PIN_MAP           := $(RTL_PATH)/pin_map/pin_map.json
+LIBRELANE_TRACKED_RTL       := $(shell git -C $(ROOT_PATH) ls-files \
 	'rtl/**/*.sv' 'rtl/**/*.svh' 'rtl/**/*.v' 'rtl/**/*.vh')
 
 LIBRELANE_SOURCE_PYTHON ?= /usr/bin/python3
 LIBRELANE_PYTHON        ?= python3
 LIBRELANE_COMMAND       := $(LIBRELANE_PYTHON) -m librelane
-# LibreLane 3.0.5 writes 1000 expanded paths per group at every mid-PnR STA.
-# Final multi-corner RCX STA remains mandatory; skip only the redundant reports.
-LIBRELANE_MID_PNR_SKIP ?= --skip OpenROAD.STAMidPNR
+# LibreLane 3.0.5 has four mid-PnR instances and expands 1000 paths per group.
+# Skip all four redundant analyses; final multi-corner RCX STA remains mandatory.
+LIBRELANE_MID_PNR_SKIP ?= \
+	--skip OpenROAD.STAMidPNR \
+	--skip OpenROAD.STAMidPNR-1 \
+	--skip OpenROAD.STAMidPNR-2 \
+	--skip OpenROAD.STAMidPNR-3
 
-ifneq ($(filter librelane-input librelane-doctor librelane-chip \
+ifneq ($(filter librelane-input librelane-doctor librelane-manifest librelane-chip \
 	librelane-openroad librelane-klayout librelane-package,$(MAKECMDGOALS)),)
 FLOW_PYTHON := $(LIBRELANE_SOURCE_PYTHON)
 endif
@@ -112,14 +121,33 @@ $(LIBRELANE_DOCTOR_RESULT): $(LIBRELANE_CONFIG) \
 
 librelane-doctor: $(LIBRELANE_DOCTOR_RESULT)
 
-librelane-chip: librelane-doctor manifest
+.PHONY: librelane-manifest
+librelane-manifest: librelane-doctor
+	$(FLOW_PYTHON) $(ROOT_PATH)/scripts/manifest.py create --root $(ROOT_PATH) \
+		--lock $(LOCK_FILE) --output $(META_DIR)/librelane-chip$(if $(filter camera,$(LIBRELANE_IO_PROFILE)),-camera)-manifest.json \
+		--profile $(PROFILE_NAME) \
+		$(foreach var,$(CONFIG_KEY_VARS),--config $(var)=$($(var))) \
+		--config SIMU=$(SIMU) --config SYNTH=$(SYNTH) --config SYNTH_RECIPE=$(SYNTH_RECIPE) \
+		--config STA=$(STA) --config LIBRELANE_IO_PROFILE=$(LIBRELANE_IO_PROFILE)
+
+librelane-chip: librelane-manifest
+	$(FLOW_PYTHON) $(ROOT_PATH)/scripts/run_flow.py --tool librelane \
+		--log $(LIBRELANE_SYNTH_LOG) --result $(LIBRELANE_SYNTH_RESULT) --cwd $(LIBRELANE_RUN_ROOT) -- \
+		$(LIBRELANE_COMMAND) $(LIBRELANE_CONFIG) --manual-pdk --pdk $(LIBRELANE_PDK) \
+		--pdk-root $(LIBRELANE_PDK_ROOT) --scl $(LIBRELANE_SCL) --pad $(LIBRELANE_PAD) \
+		--run-tag $(LIBRELANE_RUN_TAG) --overwrite --jobs $(JOBS) $(LIBRELANE_MID_PNR_SKIP) \
+		--to Yosys.Synthesis --condensed --hide-progress-bar
+	$(FLOW_PYTHON) $(LIBRELANE_FLOW_ROOT)/scripts/strip_netlist_attributes.py \
+		--netlist $(LIBRELANE_SYNTH_NETLIST) --report $(LIBRELANE_NOATTR_RESULT)
 	$(FLOW_PYTHON) $(ROOT_PATH)/scripts/run_flow.py --tool librelane \
 		--log $(LIBRELANE_LOG) --result $(LIBRELANE_RESULT) --cwd $(LIBRELANE_RUN_ROOT) -- \
 		$(LIBRELANE_COMMAND) $(LIBRELANE_CONFIG) --manual-pdk --pdk $(LIBRELANE_PDK) \
 		--pdk-root $(LIBRELANE_PDK_ROOT) --scl $(LIBRELANE_SCL) --pad $(LIBRELANE_PAD) \
-		--run-tag $(LIBRELANE_RUN_TAG) --overwrite --jobs $(JOBS) $(LIBRELANE_MID_PNR_SKIP) \
+		--run-tag $(LIBRELANE_RUN_TAG) --from Checker.YosysUnmappedCells \
+		--jobs $(JOBS) $(LIBRELANE_MID_PNR_SKIP) \
 		--condensed --hide-progress-bar --save-views-to $(LIBRELANE_FINAL_DIR)
 	@mkdir -p $(META_DIR)
+	@cp $(LIBRELANE_SYNTH_RESULT) $(LIBRELANE_META_SYNTH_RESULT)
 	@cp $(LIBRELANE_RESULT) $(LIBRELANE_META_RESULT)
 
 librelane-openroad: librelane-doctor
@@ -137,4 +165,5 @@ librelane-klayout: librelane-doctor
 librelane-package: librelane-chip
 	$(FLOW_PYTHON) $(LIBRELANE_FLOW_ROOT)/scripts/package.py \
 		--root $(ROOT_PATH) --variant-root $(VARIANT_ROOT) \
-		--run-root $(LIBRELANE_RUN_ROOT) --output $(LIBRELANE_ARCHIVE)
+		--run-root $(LIBRELANE_RUN_ROOT) --output $(LIBRELANE_ARCHIVE) \
+		--io-profile $(LIBRELANE_IO_PROFILE)
