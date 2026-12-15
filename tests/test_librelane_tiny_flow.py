@@ -242,7 +242,8 @@ def test_camera_io_profile_rejects_unknown_value(tmp_path: Path) -> None:
 def test_camera_make_scenario_isolated(profile: str) -> None:
     result = subprocess.run([
         "make", "--no-print-directory", "-n", "CONFIG=configs/ci/ihp130-tiny.mk",
-        "SOC=TINY", "PDK=IHP130", f"LIBRELANE_IO_PROFILE={profile}", "librelane-package",
+        "SOC=TINY", "PDK=IHP130", "BUILD_TIMESTAMP=1999-12-31-23-59",
+        f"LIBRELANE_IO_PROFILE={profile}", "librelane-package",
     ], cwd=ROOT, capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr
     directory = "chip-camera" if profile == "camera" else "chip"
@@ -271,6 +272,42 @@ def test_tiny_flow_exposes_chip_target_only() -> None:
     pdn = (FLOW_ROOT / "pdn_cfg.tcl").read_text(encoding="utf-8")
     assert "RM_IHPSG13_1P_1024x32_c2_bm_bist" in pdn
     assert "RM_IHPSG13_1P_4096x16_c3_bm_bist" not in pdn
+
+
+def test_pad_cfg_reconciles_escaped_supply_instances_before_creating() -> None:
+    pad_cfg = (FLOW_ROOT / "pad_cfg.tcl").read_text(encoding="utf-8")
+
+    assert "set escaped_instance_name [format {%s_pads\\[%d\\].%s_pad} $kind $index $kind]" in pad_cfg
+    assert "set escaped_instance \"NULL\"" in pad_cfg
+    assert pad_cfg.count("foreach candidate [$db_block getInsts]") == 1
+    assert "dict exists $escaped_supply_names $candidate_name" in pad_cfg
+    assert "dict set escaped_supply_instances $candidate_name $candidate" in pad_cfg
+    assert "dict get $escaped_supply_instances $escaped_instance_name" in pad_cfg
+    assert "set canonical_instance [$db_block findInst $instance_name]" in pad_cfg
+    assert 'if {$escaped_instance != "NULL" && $canonical_instance != "NULL"} {' in pad_cfg
+    assert 'error "duplicate supply pad instances: $escaped_instance_name and $instance_name"' in pad_cfg
+    assert "$escaped_instance rename $instance_name" in pad_cfg
+    assert 'elseif {$canonical_instance == "NULL"} {' in pad_cfg
+    assert "set temporary_name [format {__retrosoc_tiny_%s_supply_%d} $kind $index]" in pad_cfg
+    assert "make_instance $temporary_name $master" in pad_cfg
+    assert "$created_instance rename $instance_name" in pad_cfg
+    assert 'error "failed to create supply pad: $instance_name"' in pad_cfg
+    assert "delete_instance $escaped_instance_name" not in pad_cfg
+
+
+def test_tiny_explicit_netgen_selection_requires_matching_complete_install() -> None:
+    makefile = (FLOW_ROOT / "Makefile").read_text(encoding="utf-8")
+    mini_makefile = (ROOT / "physical/librelane/mini/Makefile").read_text(encoding="utf-8")
+    doctor = (FLOW_ROOT / "scripts/doctor.py").read_text(encoding="utf-8")
+
+    assert "export PATH := $(abspath $(LIBRELANE_NETGEN_HOME))/bin:$(PATH)" in makefile
+    assert "--netgen-home $(LIBRELANE_NETGEN_HOME)" in makefile
+    assert "--config LIBRELANE_NETGEN_HOME=" in makefile
+    assert "LIBRELANE_NETGEN_HOME" not in mini_makefile
+    assert 'EXPECTED_NETGEN_VERSION = "1.5.325"' in doctor
+    assert 'lock["sources"]["netgen_json_escape"]["revision"]' in doctor
+    assert 'tcl_dir / "netgenexec"' in doctor
+    assert 'tcl_dir / "tclnetgen.so"' in doctor
 
 
 def test_netlist_attribute_filter_preserves_logic_and_required_pads(tmp_path: Path) -> None:

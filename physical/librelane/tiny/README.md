@@ -21,7 +21,13 @@ manual-PDK mode. Generated RTL, SDC, configuration, run databases, reports, and
 final views are written below `build/<variant>/physical/librelane/tiny/chip/`.
 
 Use the LibreLane 3.0.5 development shell (`~/squashfs-root/AppRun`) and put
-the locked OpenSTA 3.0.0 first on `PATH`:
+the locked OpenSTA 3.0.0 first on `PATH`. For the locked Netgen JSON escaping
+fix, set `LIBRELANE_NETGEN_HOME` to a complete build of
+`sources.netgen_json_escape` with `bin/netgen` and `lib/netgen/tcl/` present.
+This prepends that installation only to the Tiny flow's `PATH`; the doctor
+requires Netgen 1.5.325 and matching launcher, Tcl and shared-library paths.
+Mini retains its existing Netgen selection. A compatible locally built tool
+is an input, not a bundled or globally replaced tool.
 
 ```sh
 ~/squashfs-root/AppRun bash -c 'export PATH=/nfs/home/miaoyuchi/artifact-opensta/bin:$PATH; cd <repo>'

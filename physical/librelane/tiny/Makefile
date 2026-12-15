@@ -39,6 +39,11 @@ LIBRELANE_PIN_MAP           := $(RTL_PATH)/pin_map/pin_map.json
 LIBRELANE_TRACKED_RTL       := $(shell git -C $(ROOT_PATH) ls-files \
 	'rtl/**/*.sv' 'rtl/**/*.svh' 'rtl/**/*.v' 'rtl/**/*.vh')
 
+LIBRELANE_NETGEN_HOME ?=
+ifneq ($(strip $(LIBRELANE_NETGEN_HOME)),)
+export PATH := $(abspath $(LIBRELANE_NETGEN_HOME))/bin:$(PATH)
+endif
+
 LIBRELANE_SOURCE_PYTHON ?= /usr/bin/python3
 LIBRELANE_PYTHON        ?= python3
 LIBRELANE_COMMAND       := $(LIBRELANE_PYTHON) -m librelane
@@ -112,14 +117,13 @@ $(LIBRELANE_CONFIG): $(LIBRELANE_CONFIG_DEPS)
 
 librelane-input: $(LIBRELANE_CONFIG)
 
-$(LIBRELANE_DOCTOR_RESULT): $(LIBRELANE_CONFIG) \
-		$(LIBRELANE_FLOW_ROOT)/scripts/doctor.py
-	@mkdir -p $(@D)
+librelane-doctor: $(LIBRELANE_CONFIG) $(LIBRELANE_FLOW_ROOT)/scripts/doctor.py
+	@mkdir -p $(dir $(LIBRELANE_DOCTOR_RESULT))
 	$(LIBRELANE_PYTHON) $(LIBRELANE_FLOW_ROOT)/scripts/doctor.py \
 		--root $(ROOT_PATH) --config $(LIBRELANE_CONFIG) --lock $(LOCK_FILE) \
-		--pin-map $(LIBRELANE_PIN_MAP) --pdk-root $(LIBRELANE_PDK_ROOT) --output $@
-
-librelane-doctor: $(LIBRELANE_DOCTOR_RESULT)
+		--pin-map $(LIBRELANE_PIN_MAP) --pdk-root $(LIBRELANE_PDK_ROOT) \
+		--output $(LIBRELANE_DOCTOR_RESULT) \
+		$(if $(strip $(LIBRELANE_NETGEN_HOME)),--netgen-home $(LIBRELANE_NETGEN_HOME))
 
 .PHONY: librelane-manifest
 librelane-manifest: librelane-doctor
@@ -128,7 +132,8 @@ librelane-manifest: librelane-doctor
 		--profile $(PROFILE_NAME) \
 		$(foreach var,$(CONFIG_KEY_VARS),--config $(var)=$($(var))) \
 		--config SIMU=$(SIMU) --config SYNTH=$(SYNTH) --config SYNTH_RECIPE=$(SYNTH_RECIPE) \
-		--config STA=$(STA) --config LIBRELANE_IO_PROFILE=$(LIBRELANE_IO_PROFILE)
+		--config STA=$(STA) --config LIBRELANE_IO_PROFILE=$(LIBRELANE_IO_PROFILE) \
+		--config LIBRELANE_NETGEN_HOME=$(if $(strip $(LIBRELANE_NETGEN_HOME)),$(abspath $(LIBRELANE_NETGEN_HOME)),)
 
 librelane-chip: librelane-manifest
 	$(FLOW_PYTHON) $(ROOT_PATH)/scripts/run_flow.py --tool librelane \
