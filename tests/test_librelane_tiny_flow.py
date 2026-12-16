@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
+import struct
 import subprocess
+import sys
 import tarfile
+import zlib
+from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -626,3 +631,253 @@ def test_netlist_attribute_filter_ignores_instances_in_continued_strings(tmp_pat
         module.strip_netlist_attributes(netlist, tmp_path / "report.json")
 
     assert netlist.read_text(encoding="utf-8") == original
+
+
+def test_render_gds_script_requires_real_klayout_render_and_png_validation() -> None:
+    script = (FLOW_ROOT / "scripts/render_gds.py").read_text(encoding="utf-8")
+    guide = (FLOW_ROOT / "README.md").read_text(encoding="utf-8")
+
+    assert "layout.cell(args.top)" in script
+    assert "top_cell.bbox().empty()" in script
+    assert "view.show_layout(layout, True)" in script
+    assert "view.select_cell(top_cell.cell_index(), 0)" in script
+    assert "view.zoom_fit()" in script
+    assert "view.save_image(str(output), args.width, args.height)" in script
+    assert "data.startswith(PNG_SIGNATURE)" in script
+    assert 'data[12:16] != b"IHDR"' in script
+    assert 'os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")' in script
+    assert 'os.environ.get("TINY_GDS")' in script
+    assert 'os.environ.get("TINY_RENDER_OUTPUT")' in script
+    assert "validate_png_chunks" in script
+    assert "image.pixel(x, y)" in script
+    assert "different_pixels" in script
+    assert "source_state_sha256" in script
+    assert "klayout_version" in script
+    assert "render_gds.py" in guide
+    assert "diagnostic only and do not gate this artifact" in guide
+
+
+def _render_module(monkeypatch):
+    monkeypatch.setitem(sys.modules, "pya", SimpleNamespace(QImage=None, Layout=None, LayoutView=None))
+    return load_module("tiny_render_gds", FLOW_ROOT / "scripts/render_gds.py")
+
+
+def _png_chunk(kind: bytes, payload: bytes) -> bytes:
+    return (
+        struct.pack(">I", len(payload))
+        + kind
+        + payload
+        + struct.pack(">I", zlib.crc32(kind + payload))
+    )
+
+
+def _write_valid_png(path: Path, width: int = 1, height: int = 1) -> Path:
+    header = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    path.write_bytes(
+        b"\x89PNG\r\n\x1a\n"
+        + _png_chunk(b"IHDR", header)
+        + _png_chunk(b"IDAT", zlib.compress(b""))
+        + _png_chunk(b"IEND", b"")
+    )
+    return path
+
+
+class _FakeImage:
+    def __init__(self, pixels: list[list[int]], null: bool = False) -> None:
+        self.pixels = pixels
+        self.null = null
+
+    def isNull(self) -> bool:
+        return self.null
+
+    def width(self) -> int:
+        return len(self.pixels[0])
+
+    def height(self) -> int:
+        return len(self.pixels)
+
+    def pixel(self, x: int, y: int) -> int:
+        return self.pixels[y][x]
+
+
+class _FakeCell:
+    def __init__(self, empty: bool = False) -> None:
+        self.empty = empty
+
+    def cell_index(self) -> int:
+        return 0
+
+    def bbox(self):
+        return SimpleNamespace(empty=lambda: self.empty)
+
+
+class _FakeLayout:
+    def __init__(self, cell) -> None:
+        self.cell_value = cell
+
+    def read(self, path: str) -> None:
+        pass
+
+    def cell(self, name: str):
+        return self.cell_value
+
+
+class _FakeView:
+    def show_layout(self, layout, show: bool) -> None:
+        pass
+
+    def select_cell(self, cell_index: int, path_index: int) -> None:
+        pass
+
+    def zoom_fit(self) -> None:
+        pass
+
+    def save_image(self, path: str, width: int, height: int) -> None:
+        _write_valid_png(Path(path), width, height)
+
+
+def test_render_rejects_blank_png(monkeypatch, tmp_path: Path) -> None:
+    module = _render_module(monkeypatch)
+    image = _FakeImage([[0]])
+    monkeypatch.setattr(module.pya, "QImage", lambda path: image)
+    path = _write_valid_png(tmp_path / "blank.png")
+
+    with pytest.raises(ValueError, match="uniform or blank"):
+        module.validate_png(path, 1, 1)
+
+
+def test_render_rejects_corrupt_png(monkeypatch, tmp_path: Path) -> None:
+    module = _render_module(monkeypatch)
+    image = _FakeImage([[0]], null=True)
+    monkeypatch.setattr(module.pya, "QImage", lambda path: image)
+    path = _write_valid_png(tmp_path / "corrupt.png")
+
+    with pytest.raises(ValueError, match="cannot decode"):
+        module.validate_png(path, 1, 1)
+
+
+def test_render_rejects_png_crc_mismatch(monkeypatch, tmp_path: Path) -> None:
+    module = _render_module(monkeypatch)
+    path = _write_valid_png(tmp_path / "crc.png")
+    data = bytearray(path.read_bytes())
+    data[-1] ^= 1
+    path.write_bytes(data)
+
+    with pytest.raises(ValueError, match="CRC mismatch"):
+        module.validate_png_chunks(path.read_bytes())
+
+
+def test_render_rejects_missing_top_and_empty_geometry(monkeypatch, tmp_path: Path) -> None:
+    module = _render_module(monkeypatch)
+    gds = tmp_path / "input.gds"
+    gds.write_bytes(b"gds")
+    for cell, message in ((None, "top cell is missing"), (_FakeCell(empty=True), "no geometry")):
+        monkeypatch.setattr(module.pya, "Layout", lambda: _FakeLayout(cell))
+        monkeypatch.setattr(sys, "argv", [
+            "render_gds.py", "--gds", str(gds), "--output", str(tmp_path / "out.png"), "--synthetic",
+        ])
+        with pytest.raises(ValueError, match=message):
+            module.main()
+
+
+def _source_bound_render_fixture(
+    tmp_path: Path,
+    started_at: str = "2000-01-01T00:00:00+00:00",
+    finished_at: str = "2000-01-01T00:01:00+00:00",
+) -> tuple[str, Path, Path, Path]:
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / "input.txt").write_text("source\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "input.txt"], check=True)
+    subprocess.run([
+        "git", "-C", str(tmp_path), "-c", "user.name=Test", "-c", "user.email=test@example.com",
+        "commit", "-qm", "source",
+    ], check=True)
+    revision = subprocess.check_output(["git", "-C", str(tmp_path), "rev-parse", "HEAD"], text=True).strip()
+    run_result = tmp_path / "result.json"
+    run_result.write_text(json.dumps({
+        "cwd": str(tmp_path),
+        "source_revision": revision,
+        "source_dirty": False,
+        "source_state_sha256": "source-state",
+        "command": ["librelane", "test"],
+        "status": "failed",
+        "started_at": started_at,
+        "finished_at": finished_at,
+    }), encoding="utf-8")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"repository": {"commit": revision, "dirty": False}}), encoding="utf-8")
+    gds = tmp_path / "chip.gds"
+    gds.write_bytes(b"gds")
+    return revision, run_result, manifest, gds
+
+
+def _render_identity_arguments(run_result: Path, manifest: Path, source_root: Path) -> SimpleNamespace:
+    return SimpleNamespace(
+        synthetic=False,
+        run_result=run_result,
+        manifest=manifest,
+        source_revision=None,
+        source_root=source_root,
+    )
+
+
+def test_render_rejects_stale_gds(monkeypatch, tmp_path: Path) -> None:
+    module = _render_module(monkeypatch)
+    _, run_result, manifest, gds = _source_bound_render_fixture(tmp_path)
+    stale_mtime = datetime.fromisoformat("1999-12-31T23:59:59+00:00").timestamp()
+    os.utime(gds, (stale_mtime, stale_mtime))
+
+    with pytest.raises(ValueError, match="GDS predates run"):
+        module.source_identity(_render_identity_arguments(run_result, manifest, tmp_path), gds)
+
+
+def test_render_rejects_stale_run_result(monkeypatch, tmp_path: Path) -> None:
+    module = _render_module(monkeypatch)
+    _, run_result, manifest, gds = _source_bound_render_fixture(tmp_path)
+    stale_mtime = datetime.fromisoformat("1999-12-31T23:59:59+00:00").timestamp()
+    os.utime(run_result, (stale_mtime, stale_mtime))
+
+    with pytest.raises(ValueError, match="run result predates run"):
+        module.source_identity(_render_identity_arguments(run_result, manifest, tmp_path), gds)
+
+
+def test_render_binds_real_run_source_identity(monkeypatch, tmp_path: Path) -> None:
+    module = _render_module(monkeypatch)
+    revision, run_result, manifest, gds = _source_bound_render_fixture(tmp_path)
+    output = tmp_path / "chip.png"
+    view = _FakeView()
+    monkeypatch.setattr(module.pya, "Layout", lambda: _FakeLayout(_FakeCell()))
+    monkeypatch.setattr(module.pya, "LayoutView", lambda: view)
+    monkeypatch.setattr(module.pya, "QImage", lambda path: _FakeImage([[0, 1]]))
+    real_check_output = subprocess.check_output
+
+    def fake_check_output(command, **kwargs):
+        if command == ["klayout", "-v"]:
+            return "KLayout test"
+        return real_check_output(command, **kwargs)
+
+    monkeypatch.setattr(module.subprocess, "check_output", fake_check_output)
+    monkeypatch.setattr(sys, "argv", [
+        "render_gds.py", "--gds", str(gds), "--output", str(output),
+        "--width", "2", "--height", "1", "--run-result", str(run_result),
+        "--manifest", str(manifest), "--source-root", str(tmp_path),
+    ])
+    module.main()
+    result = json.loads(output.with_suffix(".json").read_text(encoding="utf-8"))
+
+    assert result["source_revision"] == revision
+    assert result["source_dirty"] is False
+    assert result["source_bound"] is True
+    assert result["actual_tiny_acceptance"] is True
+    assert result["source_state_sha256"] == "source-state"
+    assert result["run_result_command"] == ["librelane", "test"]
+    assert result["run_started_at"] == "2000-01-01T00:00:00+00:00"
+    assert result["run_finished_at"] == "2000-01-01T00:01:00+00:00"
+    assert result["run_result_mtime"].endswith("+00:00")
+    assert result["gds_mtime"].endswith("+00:00")
+    assert len(result["gds_sha256"]) == 64
+    assert len(result["png_sha256"]) == 64
+    assert result["klayout_version"] == "KLayout test"
+    assert result["pixel_validation"]["different_pixels"] == 1
+    assert result["pixel_validation"]["chunk_crc_validated"] is True
+    assert result["run_result_status"] == "failed"

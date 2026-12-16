@@ -47,6 +47,42 @@ the original run. The retained LEF/read/link diagnostic passes after filtering;
 the complete physical flow remains to be validated. Filtering changes neither
 cells nor connectivity, and both evidence files are included in the package.
 
+## Render Acceptance
+
+As revised on 2026-12-16, IHP130 physical acceptance is a source-bound GDS and
+matching nonempty rendered PNG. DRC, LVS, CTS, timing and antenna reports are
+diagnostic only and do not gate this artifact. Do not infer a qualified
+frequency or production signoff from a rendered layout.
+
+```sh
+TINY_GDS=<run>/retrosoc_tiny_asic.gds \
+TINY_RUN_RESULT=<run>/result.json \
+TINY_MANIFEST=<variant>/meta/librelane-chip-manifest.json \
+TINY_RENDER_OUTPUT=<artifact>/retrosoc_tiny_asic.png \
+  klayout -z -r physical/librelane/tiny/scripts/render_gds.py
+```
+
+The script defaults to an offscreen Qt platform for headless runs, and accepts
+`TINY_RENDER_TOP`, `TINY_RENDER_WIDTH` and `TINY_RENDER_HEIGHT` as optional
+settings. `TINY_GDS` and `TINY_RENDER_OUTPUT` are required unless the matching
+command-line arguments are used directly. `TINY_SOURCE_REVISION` and
+`TINY_SOURCE_ROOT` default to the current worktree HEAD.
+
+For source-bound acceptance, the current tracked worktree must be clean, and
+the terminal run result and manifest must identify the same revision. The run
+result must be located directly in the run's `cwd`, and the GDS must be under
+that directory. The run result must contain ordered, timezone-aware
+`started_at`/`finished_at` timestamps; neither its mtime nor the GDS mtime may
+predate `started_at`. This rejects stale files left in a reused run directory
+while still allowing post-run GDS copies. A terminal signoff failure remains
+diagnostic and does not block rendering. The script validates the top cell and
+geometry, uses KLayout's real rendering API, decodes the PNG, checks every chunk
+CRC and requires nonuniform pixels. It records the GDS/PNG hashes, KLayout
+version, actual command, source revision, source state, run-result/manifest
+hashes, and run/artifact times in UTC. A synthetic probe must explicitly set
+`TINY_SYNTHETIC=1`, which marks it as non-acceptance evidence. File existence
+alone is not acceptance.
+
 ## Macro Floorplan
 
 The development floorplan uses a 6900 x 6900 um die and a
