@@ -5,7 +5,8 @@ module retrosoc_tiny_asic (
 );
   logic s_ext_clk, s_clk, s_ext_rst_n;
   logic s_jtag_tck, s_jtag_tms, s_jtag_tdi, s_jtag_trst_n, s_jtag_tdo;
-  logic s_uart0_rx, s_uart0_tx, s_uart1_rx, s_uart1_tx;
+  (* keep = "true" *) logic s_uart0_rx, s_uart1_rx;
+  logic s_uart0_tx, s_uart1_tx;
   // Stable simulator/netlist observation points; no package test pins.
   /* verilator lint_off UNUSEDSIGNAL */
   (* keep = "true" *)logic       s_test_done;

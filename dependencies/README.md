@@ -23,6 +23,11 @@ python3 scripts/dependency_lock.py --lock dependencies/dependencies.lock.json
 Then run the affected setup, doctor, test, and regression flow described in
 [Engineering Workflow](../docs/engineering.md).
 
+`sources.netgen_json_escape` pins Netgen 1.5.325 at the upstream JSON backslash
+escaping fix for Tiny IHP130 LVS. A complete local binary and matching Tcl
+library installation is selected explicitly with `LIBRELANE_NETGEN_HOME`;
+this source lock does not replace the system Netgen or change Mini tool selection.
+
 `setup_helpers.fetch_git_repo` uses at most three attempts with a 300-second
 per-attempt timeout by default. `make agent-worktree-start` can restore ordinary
 non-recursive Git sources and raw archive files from clean, matching in-repo

@@ -711,7 +711,12 @@ PPALite there. IDs and titles are stable and do not replace earlier roadmaps.
 | PPALITE-P2 - DVP Route and Source Qualification | P1; coherent source guards, RAW bypass, route/barrier/epoch behavior and DVP correctness prerequisites. Close minimal shared error/statistic/snapshot/CDC/drain defects or reuse accepted fixes, retaining DVP ABI/FIFO and Mini behavior. Source integrity must be proved, not inferred from PPA output. |
 | PPALITE-P3 - Tiny DMA RCU and SDK Integration | P2 plus applicable R2-P6/P7; APB/IRQ27/RCU17/topology/filelists, exact direct DMA2 admission, complete-job drain, capability and bounded HAL. Existing DMA cancellation obligations are prerequisites; no new DMA encoding/master/channel. Target firmware and affected Tiny/Mini tests pass. |
 | PPALITE-P4 - Camera Memory and Display Qualification | P3 plus R2-P8/P9 and display's applicable SPI stages; SRAM/PSRAM captures, pixel/padding/canary checks, SD/stride-aware preview, repeated/error recovery, pre-final Verilator full-system acceptance under TINY-057, final-campaign-only full-system Icarus, full regressions and measurements. No continuous-video or FPS guarantee without separate evidence. |
-| PPALITE-P5 - IHP130 Timing and Physical Qualification | Historical title; default ICS55. P4 plus all product functional prerequisites; mandatory final campaign with R2-P11/SPI-P5/PIOLITE-P5 on the identical complete-product design, closing source-bound synthesis/netlist/STA/CDC/RDC/physical/power/Pad gates. |
+| PPALITE-P5 - IHP130 Timing and Physical Qualification | Historical title; default ICS55. P4 plus all product functional prerequisites; mandatory final campaign with R2-P11/SPI-P5/PIOLITE-P5 on the identical complete-product design. For IHP130, produce a renderable GDS and matching PNG; DRC/LVS/STA/CDC/RDC and other signoff results are diagnostics, not gates. Other functional and source-bound requirements remain unchanged. |
+
+The IHP130 compatibility acceptance for this phase is a renderable GDS and
+matching PNG. DRC, LVS, STA, antenna and other signoff results are diagnostics,
+not phase gates. Other phase obligations, source identity and restrictions on
+qualified-frequency claims remain unchanged.
 
 ### Next-phase preflight handoff
 

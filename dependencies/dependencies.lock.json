@@ -139,6 +139,13 @@
       "destination": ".cache/retrosoc/sources/ics55_ecos_pll",
       "license": "NOASSERTION"
     },
+    "netgen_json_escape": {
+      "url": "https://github.com/RTimothyEdwards/netgen.git",
+      "revision": "647a2105c58a894dec0678674b3b2ec7eb0a9194",
+      "destination": ".cache/retrosoc/sources/netgen-json-escape",
+      "license": "GPL-1.0-or-later",
+      "purpose": "Tiny IHP130 Netgen JSON backslash escape fix; complete source, binary and Tcl library build"
+    },
     "pdk_gf180": {
       "url": "https://github.com/google/gf180mcu-pdk.git",
       "revision": "de3240d7529a6970437ac3344820aaae7839f215",

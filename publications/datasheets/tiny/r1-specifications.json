@@ -9,7 +9,7 @@
     "ULTRA": {"profile": "Maximum concept configuration"}
   },
   "sources": {
-    "tiny-contract": {"path": "docs/ip/tiny-soc.md", "revision": "0f2dbfe749646f9c8dde05bae3c5599239f31aba", "blob": "4956c1d9ab6a1bade694a645cd5d64ca508baf89", "products": ["TINY"], "section": "Gen1 product scope, clock and memory profiles, external ports"},
+    "tiny-contract": {"path": "docs/ip/tiny-soc.md", "revision": "0cc68fd07d4c2cc0bc9a5e3b90027bf80b18cc51", "blob": "2e558d377c81717fddf8e0244ea2f8de4c0c5d43", "products": ["TINY"], "section": "Gen1 product scope, clock and memory profiles, external ports"},
     "tiny-topology": {"path": "rtl/tiny/integration/soc_topology.json", "revision": "0f2dbfe749646f9c8dde05bae3c5599239f31aba", "blob": "e6e725bb4ca0204e56e333e273e6982951c7dd85", "products": ["TINY"], "section": "CPU, four SRAM groups, clocks, fabric and peripheral attachments"},
     "tiny-profile": {"path": "configs/ci/ics55-tiny.mk", "revision": "0f2dbfe749646f9c8dde05bae3c5599239f31aba", "blob": "febdd1a91d89793e6b18244f13b40e6ba850b1a3", "products": ["TINY"], "section": "ICS55 wired MCU with SAFE24 startup"},
     "mini-platform": {"path": "docs/ip/hp-platform.md", "revision": "0f2dbfe749646f9c8dde05bae3c5599239f31aba", "blob": "4cd6e2842cca00789e64ebc1d19575790171ba9b", "products": ["MINI"], "section": "Locked OpenC906 core and cache configuration"},

@@ -121,9 +121,37 @@ def test_p4_logic_checker_requires_matching_independent_observations() -> None:
         golden.replace("PIOLITE_P4_LOGIC pattern=1", "PIOLITE_P4_LOGIC pattern=0", 1),
         golden.replace("code=0", "code=1"),
         golden.replace("first=31", "first=30", 1),
+        golden.replace(
+            "first=31 last=ac fnv=1234abcd min_period",
+            "first=30 last=ac fnv=1234abcd min_period",
+            1,
+        ),
     )
     for log in corrupted:
         assert check_log(log, "LOGIC_CAPTURE")
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "valid"),
+    (
+        ("00000031", "000000ac", True),
+        ("01000031", "000000ac", False),
+        ("00000031", "000001ac", False),
+        ("00000030", "000000ac", False),
+        ("00000031", "000000ab", False),
+        ("0031", "000000ac", False),
+        ("000031", "000000ac", False),
+        ("0000000031", "000000ac", False),
+    ),
+)
+def test_p4_logic_checker_accepts_only_zero_extended_bfm_bytes(first: str, last: str, valid: bool) -> None:
+    from piolite_p4 import check_log
+
+    log = logic_observations().replace(
+        "first=31 last=ac fnv=1234abcd min_period",
+        f"first={first} last={last} fnv=1234abcd min_period",
+    )
+    assert (check_log(log, "LOGIC_CAPTURE") == []) is valid
 
 
 def test_p4_program_evidence_rebinds_every_generated_object(tmp_path: Path) -> None:
@@ -384,7 +412,8 @@ def test_p4_terminal_status_precedes_all_diagnostic_output() -> None:
     assert "rs_p4_report_truncated = true" in scenarios
 
 
-def test_p4_source_bound_checker_writes_record_and_rejects_tampering() -> None:
+@pytest.mark.parametrize("simulator", ["verilator", "iverilog"])
+def test_p4_source_bound_checker_writes_record_and_rejects_tampering(simulator: str) -> None:
     import json
     import subprocess
     import tempfile
@@ -397,12 +426,12 @@ def test_p4_source_bound_checker_writes_record_and_rejects_tampering() -> None:
         variant = Path(directory).resolve()
         (variant / "meta").mkdir()
         (variant / "sw").mkdir()
-        (variant / "sim/verilator").mkdir(parents=True)
+        (variant / f"sim/{simulator}").mkdir(parents=True)
         manifest = {
             "configuration": {
                 "SOC": "TINY",
                 "PDK": "IHP130",
-                "SIMU": "VERILATOR",
+                "SIMU": simulator.upper(),
                 "APP": "bringup",
                 "TINY_PIOLITE_P4_ACCEPTANCE": "YES",
                 "TINY_PIOLITE_P4_SCENARIO": "LOGIC_CAPTURE",
@@ -421,11 +450,11 @@ def test_p4_source_bound_checker_writes_record_and_rejects_tampering() -> None:
             )
         firmware = variant / "sw/retrosoc_fw.hex"
         firmware.write_text("firmware\n")
-        emulator = variant / "sim/verilator/emu"
+        emulator = variant / f"sim/{simulator}" / ("emu" if simulator == "verilator" else "simv")
         emulator.write_text("simulator\n")
-        log = variant / "sim/verilator/sim.log"
+        log = variant / f"sim/{simulator}/sim.log"
         log.write_text(logic_observations())
-        (variant / "sim/verilator/result-sim-check.json").write_text(
+        (variant / f"sim/{simulator}/result-sim-check.json").write_text(
             json.dumps({"status": "passed", "log": str(log)})
         )
         flow = {
@@ -448,7 +477,7 @@ def test_p4_source_bound_checker_writes_record_and_rejects_tampering() -> None:
                 str(emulator): file_digest(emulator),
             },
         }
-        flow_path = variant / "sim/verilator/result-sim.json"
+        flow_path = variant / f"sim/{simulator}/result-sim.json"
         flow_path.write_text(json.dumps(flow))
         result = subprocess.run([
             sys.executable,
@@ -459,7 +488,7 @@ def test_p4_source_bound_checker_writes_record_and_rejects_tampering() -> None:
             "--pdk",
             "IHP130",
             "--simulator",
-            "verilator",
+            simulator,
             "--log",
             str(log),
         ], cwd=ROOT, capture_output=True, text=True, check=False)
@@ -467,6 +496,7 @@ def test_p4_source_bound_checker_writes_record_and_rejects_tampering() -> None:
         record = json.loads((variant / "meta/piolite-p4/check/record.json").read_text())
         assert record["status"] == "passed" and record["problems"] == []
         assert record["phase_accepted"] is False
+        assert record["simulator"] == simulator
         assert len(record["programs"]) == len(PROGRAM_NAMES)
 
         mutations = {
@@ -480,16 +510,16 @@ def test_p4_source_bound_checker_writes_record_and_rejects_tampering() -> None:
         }
         for name, changes in mutations.items():
             flow_path.write_text(json.dumps(flow | changes))
-            rejected = evaluate(variant, "IHP130", "verilator", log)
+            rejected = evaluate(variant, "IHP130", simulator, log)
             assert rejected["status"] == "failed" and rejected["problems"], name
         flow_path.write_text(json.dumps(flow))
-        verdict_path = variant / "sim/verilator/result-sim-check.json"
+        verdict_path = variant / f"sim/{simulator}/result-sim-check.json"
         verdict_path.write_text(json.dumps({"status": "passed", "log": str(log) + ".alternate"}))
-        rejected = evaluate(variant, "IHP130", "verilator", log)
+        rejected = evaluate(variant, "IHP130", simulator, log)
         assert rejected["status"] == "failed"
         verdict_path.write_text(json.dumps({"status": "passed", "log": str(log)}))
         generated.joinpath("spi_master.c").write_text("corrupted\n")
-        rejected = evaluate(variant, "IHP130", "verilator", log)
+        rejected = evaluate(variant, "IHP130", simulator, log)
         assert rejected["status"] == "failed"
         assert "generated object is not source-bound: spi_master" in rejected["problems"]
 
@@ -500,6 +530,12 @@ def test_p4_report_drain_has_bounded_post_verdict_window() -> None:
     assert "rs_uart_init(RS_PCLK_CLOCK_HZ, UINT32_C(1000000))" in main
     assert main.index("rs_uart_init") < main.index("rs_sysctrl_write_test_status")
     assert 'if ($test$plusargs("piolite_p4_loopback")) s_done_limit = 2000000;' in testbench
+    compact = " ".join(testbench.split())
+    assert "if ($test$plusargs(\"piolite_p4_loopback\")) begin " in compact
+    assert "s_uart_start_delay = 1500.0; s_uart_bit_period = 1000.0;" in compact
+    assert "s_uart_start_delay = 1627.604; s_uart_bit_period = 1085.069;" in compact
+    assert "#(s_uart_start_delay);" in compact
+    assert "#(s_uart_bit_period);" in compact
 
 
 def test_finite_application_programs_do_not_depend_on_late_flag() -> None:
@@ -928,13 +964,12 @@ def test_pulse_abort_waits_actual_high_wait_pc() -> None:
 def test_uart_and_ir_stimuli_wait_for_receiver_entry() -> None:
     testbench = (ROOT / "rtl/tiny/dv/tiny_piolite_p4.svh").read_text()
     expected = (
-        "u_dut.u_soc.u_piolite.u_ctrl.runtime[1].pc == "
-        "u_dut.u_soc.u_piolite.u_ctrl.cfg[1].entry"
+        "s_piolite_runtime_flat[(rx_sm*351)+330 -:5] ==\n"
+        "           s_piolite_cfg_flat[(rx_sm*267)+234 -:5]"
     )
     assert testbench.count(expected) == 1
     assert "((phase_index >= 4) && (phase_index <= 6)) ? 0 : 1" in testbench
-    assert "u_dut.u_soc.u_piolite.u_ctrl.runtime[rx_sm].state" in testbench
-    assert "u_dut.u_soc.u_piolite.u_ctrl.cfg[rx_sm].entry" in testbench
+    assert "s_piolite_runtime_flat[(rx_sm*351)+350 -:3] == 1" in testbench
     assert "repeat (208) @(negedge s_clk);" in testbench
     assert "repeat (211) @(negedge s_clk);" in testbench
 
@@ -951,7 +986,7 @@ def test_uart_bfm_preserves_normal_timing_and_skips_starved_stop() -> None:
     scenarios = (ROOT / "app/apps/bringup/piolite_p4_scenarios.c").read_text()
     assert "(kind != 1U) ? rs_p4_uart_single(&piolite_p1_uart_rx, 0U)" in scenarios
     assert "if (!s_p4_uart_tx_frame && !s_gpio_0 &&" in testbench
-    assert "(u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc == 2)" in testbench
+    assert "(s_piolite_runtime_flat[(0*351)+330-:5] == 2)" in testbench
     assert "s_p4_uart_tx_bit    = -1;" in testbench
     assert "s_p4_uart_tx_frame && (s_p4_uart_tx_sessions != 4)" in testbench
     for session in (5, 6, 7):
@@ -964,4 +999,7 @@ def test_ir_bfm_frame_end_covers_one_capture_sample_period() -> None:
     assert "s_p4_ir_drive_level(1'b1, 1);" not in testbench
     assert "s_p4_ir_rx_sessions == 4" in testbench
     assert "s_p4_ir_rx_sessions == 5" in testbench
-    assert "u_dut.u_soc.u_piolite.u_ctrl.cfg[1].entry" in testbench
+    assert (
+        "s_piolite_runtime_flat[(1*351)+330 -:5] == "
+        "s_piolite_cfg_flat[(1*267)+234 -:5]"
+    ) in testbench

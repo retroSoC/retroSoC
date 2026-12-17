@@ -457,6 +457,7 @@ always @(posedge s_clk) begin
     );
   if ($test$plusargs("tiny_p9_camera") && u_dut.s_test_done && !p9_reported) begin
     p9_reported = 1;
+    $display("");
     $display(
         "P9_OBSERVATION version=1 accepted_words=%0d delivered_words=%0d fifo_high_water=%0d backpressure=%0d pixel_half_ns=%0d",
         p9_accepted_words, p9_delivered_words, p9_fifo_high_water, p9_backpressure,

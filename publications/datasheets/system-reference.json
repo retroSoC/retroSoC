@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_revision": "6ae635311cfe411d1be3eea2fbfa0e1790a99afe",
+  "source_revision": "3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
   "sources": [
     "Makefile",
     "app/README.md",
@@ -14934,23 +14934,304 @@
     "soc_architecture_catalog": "publications/datasheets/soc-architecture.json"
   },
   "ci_snapshot": {
-    "revision": "6ae635311cfe411d1be3eea2fbfa0e1790a99afe",
-    "checked_date": "2026-11-28",
-    "checked_at": "2026-11-28T10:09:38Z",
-    "boundary": "PR #331 head 1dacfb74 quality workflow completed successfully. This is a source/control result only, not a hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+    "revision": "3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
+    "checked_date": "2026-12-17",
+    "checked_at": "2026-12-17T01:38:39Z",
+    "boundary": "PR #333 exact head 3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6 completed all required status contexts successfully. Source/control CI evidence only, not hardware, physical, release, publication-PDF, timing or silicon qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+    "missing_required_contexts": [],
     "runs": [
       {
-        "run_id": 46131654138,
-        "name": "quality",
-        "url": "https://github.com/retroSoC/retroSoC/actions/runs/46131654138",
+        "run_id": 49768385593,
+        "name": "contribution",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385593",
         "status": "completed",
         "conclusion": "success",
-        "scope": "Repository quality workflow on exact PR #331 head 1dacfb74: fast checks, four fixture shards, fixture fan-in and aggregate quality gate completed successfully",
-        "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical or release qualification inferred. Later metadata-only updates do not change the reviewed technical inputs.",
+        "scope": "Exact PR #333 contribution workflow on reviewed head 3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
+        "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+        "observations": [
+          {
+            "name": "contribution-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385593/job/153320552718",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          }
+        ]
+      },
+      {
+        "run_id": 49768385615,
+        "name": "regression-sky130",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385615",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Exact PR #333 regression-sky130 workflow on reviewed head 3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
+        "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+        "observations": [
+          {
+            "name": "sky130-open-source-flows / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385615/job/153320552844",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "sky130-open-source-flows / regression (ALL)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385615/job/153320624275",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "sky130-open-source-flows / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385615/job/153387241427",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          }
+        ]
+      },
+      {
+        "run_id": 49768385623,
+        "name": "development-environment",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385623",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Exact PR #333 development-environment workflow on reviewed head 3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
+        "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+        "observations": [
+          {
+            "name": "docker / IHP130 regression",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385623/job/153320687602",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "environment-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385623/job/153372340130",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385623/job/153320553117",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "nix / IHP130 regression",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385623/job/153320687844",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          }
+        ]
+      },
+      {
+        "run_id": 49768385645,
+        "name": "quality",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Exact PR #333 quality workflow on reviewed head 3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
+        "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
         "observations": [
           {
             "name": "fast",
-            "url": "https://github.com/retroSoC/retroSoC/actions/runs/46131654138/job/140937923838",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645/job/153320553122",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "fixtures (0)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645/job/153320736895",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "fixtures (1)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645/job/153320736899",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "fixtures (2)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645/job/153320736950",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "fixtures (3)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645/job/153320736993",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "fixtures-fan-in",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645/job/153337580389",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645/job/153320553982",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "incremental-shadow",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645/job/153320736864",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "quality-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385645/job/153337712681",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          }
+        ]
+      },
+      {
+        "run_id": 49768385667,
+        "name": "regression-ics55",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385667",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Exact PR #333 regression-ics55 workflow on reviewed head 3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
+        "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+        "observations": [
+          {
+            "name": "ics55-open-source-flows / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385667/job/153320554150",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "ics55-open-source-flows / regression (MINI)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385667/job/153320674025",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "ics55-open-source-flows / regression (TINY)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385667/job/153320673710",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "ics55-open-source-flows / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385667/job/153392271483",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          }
+        ]
+      },
+      {
+        "run_id": 49768385673,
+        "name": "regression-ihp130",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385673",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Exact PR #333 regression-ihp130 workflow on reviewed head 3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
+        "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+        "observations": [
+          {
+            "name": "ihp130-open-source-flows / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385673/job/153320554186",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "ihp130-open-source-flows / regression (ALL)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385673/job/153320677587",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "ihp130-open-source-flows / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385673/job/153363497565",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          }
+        ]
+      },
+      {
+        "run_id": 49768385785,
+        "name": "regression-gf180",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385785",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Exact PR #333 regression-gf180 workflow on reviewed head 3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
+        "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+        "observations": [
+          {
+            "name": "gf180-open-source-flows / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385785/job/153320554300",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "gf180-open-source-flows / regression (ALL)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385785/job/153320635811",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "gf180-open-source-flows / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385785/job/153393241952",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          }
+        ]
+      },
+      {
+        "run_id": 49768385957,
+        "name": "regression-smoke",
+        "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385957",
+        "status": "completed",
+        "conclusion": "success",
+        "scope": "Exact PR #333 regression-smoke workflow on reviewed head 3c7f429883999e5bbbe9c4804c3acc9fc35f3fa6",
+        "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+        "observations": [
+          {
+            "name": "ihp130-smoke / impact / impact",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385957/job/153320556023",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "environment-check"
+          },
+          {
+            "name": "ihp130-smoke / regression (ALL)",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385957/job/153320627247",
+            "status": "completed",
+            "conclusion": "success",
+            "scope": "runtime-regression"
+          },
+          {
+            "name": "ihp130-smoke / regression-gate",
+            "url": "https://github.com/retroSoC/retroSoC/actions/runs/49768385957/job/153338912511",
             "status": "completed",
             "conclusion": "success",
             "scope": "environment-check"
@@ -14960,6 +15241,1073 @@
     ]
   },
   "historical_ci_snapshots": [
+    {
+      "revision": "572e2d6b365fc18720df15bc3321b7305639125c",
+      "checked_date": "2026-12-16",
+      "checked_at": "2026-12-16T08:34:09Z",
+      "boundary": "PR #333 exact head 572e2d6b365fc18720df15bc3321b7305639125c has source/control CI status FAIL; this is not a passing CI result. Source/control CI evidence only, not hardware, physical, release, publication-PDF, timing or silicon qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "missing_required_contexts": [],
+      "runs": [
+        {
+          "run_id": 49712208428,
+          "name": "regression-ihp130",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208428",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Exact PR #333 regression-ihp130 workflow on reviewed head 572e2d6b365fc18720df15bc3321b7305639125c",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "ihp130-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208428/job/153135221695",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "ihp130-open-source-flows / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208428/job/153135267495",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ihp130-open-source-flows / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208428/job/153171578515",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 49712208429,
+          "name": "regression-sky130",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208429",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Exact PR #333 regression-sky130 workflow on reviewed head 572e2d6b365fc18720df15bc3321b7305639125c",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "sky130-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208429/job/153135221812",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "sky130-open-source-flows / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208429/job/153135288382",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "sky130-open-source-flows / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208429/job/153177347300",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 49712208436,
+          "name": "contribution",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208436",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Exact PR #333 contribution workflow on reviewed head 572e2d6b365fc18720df15bc3321b7305639125c",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "contribution-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208436/job/153135221498",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 49712208437,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437",
+          "status": "completed",
+          "conclusion": "failure",
+          "scope": "Exact PR #333 quality workflow on reviewed head 572e2d6b365fc18720df15bc3321b7305639125c",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437/job/153135221607",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "environment-check"
+            },
+            {
+              "name": "fixtures (0)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437/job/153135268209",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures (1)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437/job/153135268262",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures (2)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437/job/153135268307",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures (3)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437/job/153135268159",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures-fan-in",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437/job/153146992622",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437/job/153135222108",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "incremental-shadow",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437/job/153135268116",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "quality-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208437/job/153147127664",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 49712208438,
+          "name": "regression-gf180",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208438",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Exact PR #333 regression-gf180 workflow on reviewed head 572e2d6b365fc18720df15bc3321b7305639125c",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "gf180-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208438/job/153135222340",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "gf180-open-source-flows / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208438/job/153135270278",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "gf180-open-source-flows / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208438/job/153178869351",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 49712208451,
+          "name": "regression-ics55",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208451",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Exact PR #333 regression-ics55 workflow on reviewed head 572e2d6b365fc18720df15bc3321b7305639125c",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "ics55-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208451/job/153135222056",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "ics55-open-source-flows / regression (MINI)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208451/job/153135267685",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ics55-open-source-flows / regression (TINY)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208451/job/153135267684",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ics55-open-source-flows / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208451/job/153178117063",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 49712208472,
+          "name": "development-environment",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208472",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Exact PR #333 development-environment workflow on reviewed head 572e2d6b365fc18720df15bc3321b7305639125c",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "docker / IHP130 regression",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208472/job/153135279008",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "environment-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208472/job/153167980694",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208472/job/153135221981",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "nix / IHP130 regression",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208472/job/153135279029",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 49712208607,
+          "name": "regression-smoke",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208607",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Exact PR #333 regression-smoke workflow on reviewed head 572e2d6b365fc18720df15bc3321b7305639125c",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "ihp130-smoke / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208607/job/153135222415",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "ihp130-smoke / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208607/job/153135272378",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ihp130-smoke / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49712208607/job/153143195426",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "5b787dd1d1eff35a1a6a411a465ac19bf584c2cb",
+      "checked_date": "2026-12-15",
+      "checked_at": "2026-12-15T23:41:29Z",
+      "boundary": "PR #333 exact head 5b787dd1d1eff35a1a6a411a465ac19bf584c2cb has source/control CI status FAIL; this is not a passing CI result. Source/control CI evidence only, not hardware, physical, release, publication-PDF, timing or silicon qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "missing_required_contexts": [
+        "environment-gate",
+        "gf180-open-source-flows / regression-gate",
+        "ics55-open-source-flows / regression-gate",
+        "ihp130-open-source-flows / regression-gate",
+        "quality-gate",
+        "sky130-open-source-flows / regression-gate"
+      ],
+      "runs": [
+        {
+          "run_id": 49671401068,
+          "name": "regression-ihp130",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401068",
+          "status": "in_progress",
+          "conclusion": null,
+          "scope": "Exact PR #333 regression-ihp130 workflow on reviewed head 5b787dd1d1eff35a1a6a411a465ac19bf584c2cb",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "ihp130-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401068/job/152996201453",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "ihp130-open-source-flows / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401068/job/152996287151",
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 49671401070,
+          "name": "contribution",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401070",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Exact PR #333 contribution workflow on reviewed head 5b787dd1d1eff35a1a6a411a465ac19bf584c2cb",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "contribution-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401070/job/152996200780",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 49671401077,
+          "name": "development-environment",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401077",
+          "status": "in_progress",
+          "conclusion": null,
+          "scope": "Exact PR #333 development-environment workflow on reviewed head 5b787dd1d1eff35a1a6a411a465ac19bf584c2cb",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "docker / IHP130 regression",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401077/job/152996278669",
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401077/job/152996200600",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "nix / IHP130 regression",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401077/job/152996278601",
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 49671401139,
+          "name": "regression-ics55",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401139",
+          "status": "in_progress",
+          "conclusion": null,
+          "scope": "Exact PR #333 regression-ics55 workflow on reviewed head 5b787dd1d1eff35a1a6a411a465ac19bf584c2cb",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "ics55-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401139/job/152996202407",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "ics55-open-source-flows / regression (MINI)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401139/job/152996269970",
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ics55-open-source-flows / regression (TINY)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401139/job/152996270024",
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 49671401140,
+          "name": "regression-smoke",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401140",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Exact PR #333 regression-smoke workflow on reviewed head 5b787dd1d1eff35a1a6a411a465ac19bf584c2cb",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "ihp130-smoke / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401140/job/152996201978",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "ihp130-smoke / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401140/job/152996305102",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ihp130-smoke / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401140/job/153011997336",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 49671401143,
+          "name": "regression-gf180",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401143",
+          "status": "in_progress",
+          "conclusion": null,
+          "scope": "Exact PR #333 regression-gf180 workflow on reviewed head 5b787dd1d1eff35a1a6a411a465ac19bf584c2cb",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "gf180-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401143/job/152996201926",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "gf180-open-source-flows / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401143/job/152996290474",
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 49671401145,
+          "name": "regression-sky130",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401145",
+          "status": "in_progress",
+          "conclusion": null,
+          "scope": "Exact PR #333 regression-sky130 workflow on reviewed head 5b787dd1d1eff35a1a6a411a465ac19bf584c2cb",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "sky130-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401145/job/152996202320",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "sky130-open-source-flows / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401145/job/152996285197",
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 49671401152,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401152",
+          "status": "in_progress",
+          "conclusion": null,
+          "scope": "Exact PR #333 quality workflow on reviewed head 5b787dd1d1eff35a1a6a411a465ac19bf584c2cb",
+          "note": "Source/control evidence only; no Mini synthesis, netlist, STA, physical, release, publication-PDF or silicon qualification is inferred.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401152/job/152996201742",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "environment-check"
+            },
+            {
+              "name": "fixtures (0)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401152/job/152996270726",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures (1)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401152/job/152996270739",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures (2)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401152/job/152996270880",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures (3)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401152/job/152996270706",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures-fan-in",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401152/job/153012971689",
+              "status": "in_progress",
+              "conclusion": null,
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401152/job/152996202332",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "incremental-shadow",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/49671401152/job/152996270679",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
+      "checked_date": "2026-12-01",
+      "checked_at": "2026-12-01T05:53:57Z",
+      "boundary": "PR #333 head 6bf2b7a8 completed all eight workflows and 30 checks successfully. This is source/control CI evidence only, not hardware, physical, release, full-scenario, publication-PDF, timing or silicon qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46567563158,
+          "name": "contribution",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563158",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "PR #333 contribution metadata and commit-policy gate on exact head 6bf2b7a8",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+          "observations": [
+            {
+              "name": "contribution-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563158/job/142370256791",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 46567563068,
+          "name": "development-environment",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Docker and Nix IHP130 behavioral regression plus environment impact checks on exact head 6bf2b7a8",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+          "observations": [
+            {
+              "name": "impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068/job/142370257018",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "nix / IHP130 regression",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068/job/142370328304",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "docker / IHP130 regression",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068/job/142370328373",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "environment-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563068/job/142400997055",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 46567563148,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Fast quality, four fixture shards and fan-in, incremental shadow and aggregate quality gate on exact head 6bf2b7a8",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370257498",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370257926",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "fixtures (2)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316260",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "incremental-shadow",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316315",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "fixtures (1)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316332",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures (0)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316371",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures (3)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142370316509",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "fixtures-fan-in",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142381522248",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "quality-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563148/job/142381595823",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        },
+        {
+          "run_id": 46567563171,
+          "name": "regression-gf180",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563171",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Hosted GF180 behavioral-only regression and impact checks on exact head 6bf2b7a8",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+          "observations": [
+            {
+              "name": "gf180-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563171/job/142370256941",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "gf180-open-source-flows / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563171/job/142370305298",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "gf180-open-source-flows / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563171/job/142409194695",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 46567563209,
+          "name": "regression-ics55",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Hosted ICS55 behavioral-only regression and impact checks on exact head 6bf2b7a8",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+          "observations": [
+            {
+              "name": "ics55-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209/job/142370257973",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "ics55-open-source-flows / regression (MINI)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209/job/142370334036",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ics55-open-source-flows / regression (TINY)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209/job/142370334094",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ics55-open-source-flows / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563209/job/142421419551",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 46567563150,
+          "name": "regression-ihp130",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563150",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Hosted IHP130 behavioral-only regression and impact checks on exact head 6bf2b7a8",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+          "observations": [
+            {
+              "name": "ihp130-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563150/job/142370257570",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "ihp130-open-source-flows / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563150/job/142370325124",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ihp130-open-source-flows / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563150/job/142402367793",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 46567563387,
+          "name": "regression-sky130",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563387",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Hosted SKY130 behavioral-only regression and impact checks on exact head 6bf2b7a8",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+          "observations": [
+            {
+              "name": "sky130-open-source-flows / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563387/job/142370257423",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "sky130-open-source-flows / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563387/job/142370311840",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "sky130-open-source-flows / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563387/job/142407080292",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            }
+          ]
+        },
+        {
+          "run_id": 46567563136,
+          "name": "regression-smoke",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563136",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Hosted IHP130 smoke behavioral regression and impact checks on exact head 6bf2b7a8",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release, full-scenario, timing or silicon qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by this CI metadata update.",
+          "observations": [
+            {
+              "name": "ihp130-smoke / impact / impact",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563136/job/142370257260",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            },
+            {
+              "name": "ihp130-smoke / regression (ALL)",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563136/job/142370325506",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            },
+            {
+              "name": "ihp130-smoke / regression-gate",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46567563136/job/142378948065",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "runtime-regression"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
+      "checked_date": "2026-11-30",
+      "checked_at": "2026-11-30T08:45:17Z",
+      "boundary": "PR #333 head4691e662 quality workflow completed successfully. This is a source/control result only, not a hardware, physical, release or full-scenario qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46380279407,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46380279407",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Repository quality workflow on exact PR #333 head4691e662: fast checks, four fixture shards, fixture fan-in and aggregate quality gate completed successfully",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical, release or full-scenario qualification inferred. The reviewed technical inputs remain beaf8c98 and are unchanged by later metadata-only updates.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46380279407/job/141717457764",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "beaf8c983bc3b86457fcf33e8ec6592ab1abcab1",
+      "checked_date": "2026-11-30",
+      "checked_at": "2026-11-30T07:38:04Z",
+      "boundary": "PR #333 head beaf8c98 quality workflow is in progress; its fast job completed with failure because the Mini reviewed source/control snapshot predated the PIOLITE P4 1 Mbaud observer correction. Other jobs are pending and are not used as passing evidence. This is source/control diagnostic evidence only, not hardware, physical, release or full-scenario qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46374582753,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46374582753",
+          "status": "in_progress",
+          "conclusion": null,
+          "scope": "Repository quality workflow on exact PR #333 head beaf8c98: fast completed with failure because the Mini reviewed source/control snapshot predated the PIOLITE P4 1 Mbaud observer correction; remaining jobs are pending and are not used as passing evidence",
+          "note": "Source/control diagnostic only; no per-IP hardware, Mini HP end-to-end, physical, release or full-scenario qualification is inferred. The refreshed metadata requires a fresh workflow result.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46374582753/job/141699005827",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
+      "checked_date": "2026-11-30",
+      "checked_at": "2026-11-30T03:33:45Z",
+      "boundary": "PR #333 head bd7b1a7b quality workflow completed successfully. This is a source/control result only, not a hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46344803468,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46344803468",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Repository quality workflow on exact PR #333 head bd7b1a7b: fast checks, four fixture shards, fixture fan-in and aggregate quality gate completed successfully",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical or release qualification inferred. The reviewed technical inputs remain 64bde04 and are unchanged by later metadata-only updates.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46344803468/job/141604510080",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "64bde04aba23c562d4b422af92bc07d1eac737f1",
+      "checked_date": "2026-11-30",
+      "checked_at": "2026-11-30T02:55:47Z",
+      "boundary": "PR #333 head 64bde04 quality workflow completed as cancelled after newer head 59f414c9 was pushed. Its fast job failed because the Mini reviewed source/control snapshot predated the Icarus observer fixes; other job outcomes are not used as passing evidence. This is diagnostic source/control evidence only, not hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46338594196,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46338594196",
+          "status": "completed",
+          "scope": "Repository quality workflow on exact PR #333 head 64bde04: fast completed with failure because the Mini reviewed source/control snapshot predated the Icarus observer fixes; other jobs are not used as passing evidence",
+          "note": "Source/control diagnostic only; no per-IP hardware, Mini HP end-to-end, physical or release qualification is inferred. The refreshed metadata requires a fresh workflow result.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46338594196/job/141584626415",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "environment-check"
+            }
+          ],
+          "conclusion": "cancelled"
+        }
+      ]
+    },
+    {
+      "revision": "c48e7ec5dd8949321e664c0de45ce3f18943684d",
+      "checked_date": "2026-11-29",
+      "checked_at": "2026-11-29T11:16:08Z",
+      "boundary": "PR #333 head 5b5fe869 quality workflow completed successfully. This is a source/control result only, not a hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46254364121,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46254364121",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Repository quality workflow on exact PR #333 head 5b5fe869: fast checks, four fixture shards, fixture fan-in and aggregate quality gate completed successfully",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical or release qualification inferred. The reviewed technical inputs remain c48e7ec5 and are unchanged by later metadata-only updates.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46254364121/job/141319513869",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "c48e7ec5dd8949321e664c0de45ce3f18943684d",
+      "checked_date": "2026-11-29",
+      "checked_at": "2026-11-29T10:18:19Z",
+      "boundary": "PR #333 head c48e7ec5 quality workflow completed with failure because the Mini reviewed source/control snapshot predated the final Tiny campaign. This is diagnostic source/control evidence only, not a passing result or hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46249415420,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46249415420",
+          "status": "completed",
+          "conclusion": "failure",
+          "scope": "Repository quality workflow on exact PR #333 head c48e7ec5: fast, four fixture shards, fixture fan-in and aggregate quality gate completed with failure while the Mini reviewed source/control snapshot required final Tiny campaign binding",
+          "note": "Failure evidence only; the refreshed metadata requires a fresh workflow result. No per-IP hardware, Mini HP end-to-end, physical or release qualification is inferred. The reviewed technical inputs are unchanged by this metadata-only update.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46249415420/job/141303974484",
+              "status": "completed",
+              "conclusion": "failure",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "6ae635311cfe411d1be3eea2fbfa0e1790a99afe",
+      "checked_date": "2026-11-28",
+      "checked_at": "2026-11-28T10:09:38Z",
+      "boundary": "PR #331 head 1dacfb74 quality workflow completed successfully. This is a source/control result only, not a hardware, physical or release qualification. Previous observations retain their original identity in historical_ci_snapshots.",
+      "runs": [
+        {
+          "run_id": 46131654138,
+          "name": "quality",
+          "url": "https://github.com/retroSoC/retroSoC/actions/runs/46131654138",
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Repository quality workflow on exact PR #331 head 1dacfb74: fast checks, four fixture shards, fixture fan-in and aggregate quality gate completed successfully",
+          "note": "Exact source/control workflow result only; no per-IP hardware, Mini HP end-to-end, physical or release qualification inferred. Later metadata-only updates do not change the reviewed technical inputs.",
+          "observations": [
+            {
+              "name": "fast",
+              "url": "https://github.com/retroSoC/retroSoC/actions/runs/46131654138/job/140937923838",
+              "status": "completed",
+              "conclusion": "success",
+              "scope": "environment-check"
+            }
+          ]
+        }
+      ]
+    },
     {
       "revision": "6ae635311cfe411d1be3eea2fbfa0e1790a99afe",
       "checked_date": "2026-11-28",

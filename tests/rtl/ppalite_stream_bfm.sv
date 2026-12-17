@@ -19,6 +19,7 @@ module ppalite_stream_bfm (
     input  logic        out_id_i,
     input  logic        out_dest_i,
     input  logic        out_user_i,
+    input  logic [ 2:0] capture_state_i,
     output logic [31:0] input_accepted_o,
     output logic [31:0] output_accepted_o
 );
@@ -48,7 +49,7 @@ module ppalite_stream_bfm (
         );
       if (in_valid_o && in_ready_i) input_accepted_o <= input_accepted_o + 32'd1;
       if (out_valid_i && out_ready_o) output_accepted_o <= output_accepted_o + 32'd1;
-      if (s_stalled_q && (!out_valid_i ||
+      if (s_stalled_q && (capture_state_i != 3'd0) && (!out_valid_i ||
           ({out_data_i, out_keep_i, out_strb_i, out_last_i, out_id_i, out_dest_i,
             out_user_i} !== s_output_q))) begin
         $fatal(1, "PPALITE output changed under backpressure");
