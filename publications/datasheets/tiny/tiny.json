@@ -9,7 +9,7 @@
   "author": "Yuchi Miao",
   "author_email": "miaoyuchi@ict.ac.cn",
   "maintainer": "ECOS Team, ICT, CAS",
-  "source_revision": "6ae635311cfe411d1be3eea2fbfa0e1790a99afe",
+  "source_revision": "0cc68fd07d4c2cc0bc9a5e3b90027bf80b18cc51",
   "profile": "configs/ci/ics55-tiny.mk",
   "change_prefix": "tiny-v02-piolite-r1-badges-20261128-",
   "entrypoint": "publications/datasheets/tiny/datasheet.typ",

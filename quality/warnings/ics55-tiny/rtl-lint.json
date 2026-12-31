@@ -1,0 +1,2717 @@
+{
+  "entries": [
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Instance pin connected by name with empty reference: 'tx_underrun_evt_o'",
+      "signature": "0036eb17da13bf30"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_backend_xin_hz'",
+      "signature": "00a3c347a5e4b89b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'U_MODE'",
+      "signature": "00c52f1f83c2580c"
+    },
+    {
+      "count": 4,
+      "example": "ZERODLY:$ROOT/.cache/retrosoc/sources/ics55_ecos_pll/verilog/PLL_TOP.behavioral.v:<line>: Value of # delay control statically unknown. Assuming it can be #0.",
+      "signature": "019e63652f5db5b2"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/managed/clusterip/common/rtl/utils/lfsr.sv:<line>: Filename 'lfsr' does not match MODULE name: 'lfsr_galois'",
+      "signature": "01c46f4bd15fd09d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_XPERM'",
+      "signature": "0225d6b274c92cdf"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZBKX'",
+      "signature": "037662c8f3e92464"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_sysctrl.sv:<line>: Instance pin connected by name with empty reference: 'dst_origin_o'",
+      "signature": "039f7231e9d293e0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_BREV8'",
+      "signature": "0466b2d33d754335"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write0'",
+      "signature": "04d2b6ca6caf19e5"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write30'",
+      "signature": "050cd414ab313560"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_aes_sram_engine.sv:<line>: Signal is not used: 's_core_busy'",
+      "signature": "0513e3c66e12c705"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT24'",
+      "signature": "0575591db42a0fbd"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MEIPRA'",
+      "signature": "05b320a7991ae73c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER21'",
+      "signature": "05b67f901c971eb6"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_A'",
+      "signature": "063886be780f8b00"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tech/tc_pll_ics55_ecos.sv:<line>: Instance pin connected by name with empty reference: 'CKTST'",
+      "signature": "06a0cde9c074157d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT15'",
+      "signature": "06c2609bb7c1b431"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER9H'",
+      "signature": "07e5366c14fe6a62"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_rst_n'",
+      "signature": "087f66d5c3f93a25"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write21'",
+      "signature": "08ae8a2d6cb8480e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER16'",
+      "signature": "08e2a109c0d25a59"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_core.v:<line>: Signal is not used: 'x_pmp_cfg_addr'",
+      "signature": "0905fde6635da519"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_XNOR'",
+      "signature": "0973116d3d4b3b32"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_ORC_B'",
+      "signature": "0a39c354055278da"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUSRCA_RS1'",
+      "signature": "0ad525ee07234c38"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/tiny_managed_lifecycle.sv:<line>: Bits of signal are not used: 'pwm_data_i'[31:1]",
+      "signature": "0b054c05166230d5"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read2'",
+      "signature": "0b17b02801dab969"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT27'",
+      "signature": "0b243eecbf8d77a3"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_LR_W'",
+      "signature": "0b3e2174af09e143"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr.v:<line>: Parameter is not used: 'DCSR_CAUSE_HALTREQ'",
+      "signature": "0b7b8393d0f9480a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'W_ADDR'",
+      "signature": "0bdf9e1cb55e00af"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write28'",
+      "signature": "0d3236d957f09d4b"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/core/mgmt_core_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'clk_en'",
+      "signature": "0d3abae90f203735"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr.v:<line>: Parameter is not used: 'EXTENSION_ZCA'",
+      "signature": "0d4b7a581134891f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_width_const.vh:<line>: Parameter is not used: 'W_REGADDR'",
+      "signature": "0e22c168d3675281"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_MINU'",
+      "signature": "0e5990f9b94e5942"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_sysctrl.sv:<line>: Instance pin connected by name with empty reference: 'idle_o'",
+      "signature": "0efbd9ef421fa6ed"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT3'",
+      "signature": "0fc1f528cb6bfcf4"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/peripheral/dma_core.sv:<line>: Signal is not used: 's_tcd_count_q'",
+      "signature": "0fd42649704ac907"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_core.v:<line>: Signal is not used: 'fd_cir_raw'",
+      "signature": "11b5f42331ff8f8b"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read18'",
+      "signature": "126e165bfb8ea030"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'MVENDORID_VAL'",
+      "signature": "12bc678368ec196f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MEIPA'",
+      "signature": "12bdd500c7a3121d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_backend_ref_hz'",
+      "signature": "13c6e8500021bd3c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER25'",
+      "signature": "1423c79b57e008c3"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER5H'",
+      "signature": "145e16b1336a7477"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/core/mgmt_core_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'reset_pending_o'",
+      "signature": "14ca616e7bd4aba9"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_montgomery_sram.sv:<line>: Bits of signal are not used: 'resp_i'[52:42,9:0]",
+      "signature": "14ede1edabcd1b89"
+    },
+    {
+      "count": 1,
+      "example": "SYNCASYNCNET:$ROOT/rtl/managed/clusterip/common/rtl/clkrst/rst_sync.sv:<line>: Signal flopped as both synchronous and async: 'retrosoc_tiny_asic.u_soc.u_reset_tree.__Vcellout__gen_leaf[10].u_leaf_rst_sync__rst_n_o'",
+      "signature": "16288241b281b3d5"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER19H'",
+      "signature": "163e65f5c4878f97"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER24H'",
+      "signature": "164b237b29a8d155"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'M_OP_REM'",
+      "signature": "16c999a459ae4f27"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_SUB'",
+      "signature": "16e6dc0c5fc75f3f"
+    },
+    {
+      "count": 5,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tech/tc_io.sv:<line>: Instance pin connected by name with empty reference: 'A'",
+      "signature": "1723c1e5bb959299"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'CSR_M_TRAP'",
+      "signature": "175b566afe0b1799"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER23H'",
+      "signature": "17cdabd58cde47df"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_mem_ctrl.sv:<line>: Bits of signal are not used: 's_read_resp'[9:0]",
+      "signature": "17e5f182f7b92ae5"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_CLMUL'",
+      "signature": "1841f569b8cc3a63"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MIP'",
+      "signature": "18c15b8bc728768b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER6'",
+      "signature": "18c677611636b19e"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/managed/clusterip/common/rtl/cdc/cdc_rst_ctrlr.sv:<line>: Filename 'cdc_rst_ctrlr' does not match MODULE name: 'cdc_reset_barrier'",
+      "signature": "196664f3e8a8a28c"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write22'",
+      "signature": "197891569cd8f324"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR12'",
+      "signature": "1994f92420cfcc13"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read24'",
+      "signature": "1a7cc8cc7f7923fe"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_sysctrl.sv:<line>: Instance pin connected by name with empty reference: 'dst_channel_o'",
+      "signature": "1b77f66b4db07c54"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_frontend.v:<line>: Bits of signal are not used: 'jump_target'[0]",
+      "signature": "1b804ee58bc71e61"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER17'",
+      "signature": "1c0396a2a77b894f"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write3'",
+      "signature": "1c697b0cbd8c0efd"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_core.v:<line>: Signal is not used: 'f_pmp_i_m_mode'",
+      "signature": "1cf0646dce9f2a7e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT12'",
+      "signature": "1d419330fa07c7b9"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR2'",
+      "signature": "1d7c1482404aab5d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal is not used: 'MAR'",
+      "signature": "1d7cc136f75eb34c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_XH3BEXTM'",
+      "signature": "1e6a8002b79b391c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZILSD'",
+      "signature": "1ebe452d9a83ff1e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'IRQ_PRIORITY_BITS'",
+      "signature": "1f18318e734ece12"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER4'",
+      "signature": "1f7627a8bb69839e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'PMP_HARDWIRED_CFG'",
+      "signature": "1f8bf1a9461e2d28"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MEPC'",
+      "signature": "2075469dae6126d1"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_4096x32_m8/verilog/ics55_ecos_sram_4096x32_m8_stub.v:<line>: Filename 'ics55_ecos_sram_4096x32_m8_stub' does not match MODULE name: 'ics55_ecos_sram_4096x32_m8'",
+      "signature": "230e70184a918457"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZBC'",
+      "signature": "23236599e40a834a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_STORE_FAULT'",
+      "signature": "23d5e087a87e9972"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_cpu_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'd_hmaster'",
+      "signature": "250f15dbf7e89273"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_clock_output.sv:<line>: Instance pin connected by name with empty reference: 'count_o'",
+      "signature": "2514032407499bf7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER28H'",
+      "signature": "257c44235bf03ff7"
+    },
+    {
+      "count": 1,
+      "example": "SYNCASYNCNET:$ROOT/rtl/managed/clusterip/common/rtl/clkrst/rst_sync.sv:<line>: Signal flopped as both synchronous and async: 'retrosoc_tiny_asic.u_soc.u_reset_tree.__Vcellout__gen_leaf[0].u_leaf_rst_sync__rst_n_o'",
+      "signature": "2597d425291cb320"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER15H'",
+      "signature": "25e7a01c594abaf3"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPCFG2'",
+      "signature": "270714b35fca9eb1"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_sys_hz'",
+      "signature": "280f4ca1e5568c08"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT7'",
+      "signature": "28248165ce9d5d74"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'DCSR'",
+      "signature": "2835b31ffe8c5948"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_ECALL_M'",
+      "signature": "2835c1b086dc09a8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER28'",
+      "signature": "28e02ced23709273"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_ZIP'",
+      "signature": "297075c5bd4bc7a8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_ROL'",
+      "signature": "29e5389475068e49"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write6'",
+      "signature": "2a26cc9e920d6756"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT18'",
+      "signature": "2a3ff2e7f1222205"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MIMPID'",
+      "signature": "2a766dc57899e3d4"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write14'",
+      "signature": "2a7edbd46c205d48"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read7'",
+      "signature": "2adb56392ea6f48f"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write25'",
+      "signature": "2b8b8fe8de3090a9"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/rv_opcodes.vh:<line>: Parameter is not used: 'RV_RS2_BITS'",
+      "signature": "2ba7afcc1b2d4504"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_64x88_m4/verilog/ics55_ecos_sram_64x88_m4_core.v:<line>: Filename 'ics55_ecos_sram_64x88_m4_core' does not match MODULE name: 'ics55_ecos_sram_64x88_m4'",
+      "signature": "2bb2e8995984d574"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/tiny_clock_output.sv:<line>: Bits of signal are not used: 'control_i'[31:24,7:3]",
+      "signature": "2be0336c7c447d42"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write23'",
+      "signature": "2bee0fa165bcd136"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/debug/dm/hazard3_dm.v:<line>: Parameter is not used: 'SBERROR_OK'",
+      "signature": "2ce0fd1da9cc19ce"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read14'",
+      "signature": "2ce97f9a6e8d861d"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_cpu_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'd_hexcl'",
+      "signature": "2d3e78bdc446cea4"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'SLEEP'",
+      "signature": "2e8ad717e150a3a3"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT6'",
+      "signature": "2f63c9d13401aa96"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER31H'",
+      "signature": "2f8f81579ac32905"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_2048x32_m8/verilog/ics55_ecos_sram_2048x32_m8_core.v:<line>: Filename 'ics55_ecos_sram_2048x32_m8_core' does not match MODULE name: 'ics55_ecos_sram_2048x32_m8'",
+      "signature": "2ff086d1a1d301b0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_BEXTM'",
+      "signature": "30f478c3390543de"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_LH'",
+      "signature": "316eeb1293a744d1"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_LW'",
+      "signature": "3279cc6e12dab448"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/apb4_crypto.sv:<line>: Signal is not used: 's_merged'",
+      "signature": "32a7801604b6e464"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_REFETCH'",
+      "signature": "32cb9f5d916d8bf7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MVENDORID'",
+      "signature": "335de7bf8e6c35ef"
+    },
+    {
+      "count": 1,
+      "example": "PROCASSINIT:$ROOT/.cache/retrosoc/sources/ics55_ecos_pll/verilog/PLL_TOP.behavioral.v:<line>: Procedural assignment to declaration with initial value: 'pll_clk_int'",
+      "signature": "33b47d2c0f82272a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'BREAKPOINT_TRIGGERS'",
+      "signature": "348a60446f3a10ba"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/managed/clusterip/common/rtl/cdc/cdc_2phase.sv:<line>: Filename 'cdc_2phase' does not match MODULE name: 'cdc_2phase_src'",
+      "signature": "34ac155b3b3991a1"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/security/crypto_sha2_sram_engine.sv:<line>: Instance pin connected by name with empty reference: 'error_bank_o'",
+      "signature": "34cf77d44bf5b175"
+    },
+    {
+      "count": 1,
+      "example": "PROCASSINIT:$ROOT/.cache/retrosoc/sources/ics55_ecos_pll/verilog/PLL_TOP.behavioral.v:<line>: Procedural assignment to declaration with initial value: 'ref_clk_int'",
+      "signature": "34e8a9467804ac48"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/tiny_peripheral_control.sv:<line>: Bits of signal are not used: 's_affected'[0]",
+      "signature": "353af3a33f4ac19b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'REDUCED_BYPASS'",
+      "signature": "354fd21123f3a2ac"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'MTVEC_WMASK'",
+      "signature": "35b0cd2fbd79cc6e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MCYCLE'",
+      "signature": "35f62a32fb6091eb"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read4'",
+      "signature": "36642eb352dd495b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER29'",
+      "signature": "3683de3c61bde8d0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_sha2_sram_engine.sv:<line>: Signal is not used: 's_scrub_busy'",
+      "signature": "36b731bff19c1c54"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'H3MISA'",
+      "signature": "36d239ac9763c9ff"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read15'",
+      "signature": "371538d99d730c90"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'FAST_BRANCHCMP'",
+      "signature": "3755f80888534459"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/managed/clusterip/common/rtl/clkrst/counter.sv:<line>: Filename 'counter' does not match MODULE name: 'rs_counter'",
+      "signature": "37b1af9450463346"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR0'",
+      "signature": "37becfab88bb012e"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/managed/clusterip/common/rtl/base/ecc_secded.sv:<line>: Filename 'ecc_secded' does not match PACKAGE name: 'secded_layout_pkg'",
+      "signature": "37d30349cb202ff8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MSECCFGH'",
+      "signature": "38a880a2072b82fa"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MARCHID'",
+      "signature": "38ad11a2801514f5"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tech/tc_io.sv:<line>: Instance pin connected by name with empty reference: 'C'",
+      "signature": "39114f04672a3ac6"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write13'",
+      "signature": "393c950d6a9c0731"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tech/tc_pll_ics55_ecos.sv:<line>: Instance pin connected by name with empty reference: 'CKOUT2'",
+      "signature": "3a27b6e61ceff0ca"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_SC_W'",
+      "signature": "3bf3c982d2c3bab9"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT4'",
+      "signature": "3c7e39bdb12c336a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/serial/apb4_spi.sv:<line>: Bits of signal are not used: 's_stat'[415:0]",
+      "signature": "3cb65f5f23caa74a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'CSR_M_MANDATORY'",
+      "signature": "3d018da56d5fc1ea"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR3'",
+      "signature": "3d0bc595bdd25546"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_instr_decompress.v:<line>: Signal is not used: 'uop_ctr_nxt'",
+      "signature": "3d69c7e7574001b7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR6'",
+      "signature": "3dbffffd21477a1a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_width_const.vh:<line>: Parameter is not used: 'W_MULOP'",
+      "signature": "3e3ced20ab2d11ea"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZCLSD'",
+      "signature": "402ae240d37858c6"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read17'",
+      "signature": "40ac9f084bceb772"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_dma_cdc_busy'",
+      "signature": "414b78daa53f23b0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_ref_hz'",
+      "signature": "41a8f7c2438fc8f1"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER8'",
+      "signature": "41ec60c67da420bf"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR8'",
+      "signature": "41f2d5b98de20482"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MENVCFG'",
+      "signature": "4215449e4df3de5e"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_cpu_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'unblock_out'",
+      "signature": "4251adba49d80336"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write9'",
+      "signature": "4259b692b8782a62"
+    },
+    {
+      "count": 2,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Instance pin connected by name with empty reference: 'src_ready_o'",
+      "signature": "428f75ff3516e3b0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER13'",
+      "signature": "42bd6d7013835fc4"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'TIME'",
+      "signature": "4306e7c3b887b709"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER26'",
+      "signature": "43d352a088860745"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_LTU'",
+      "signature": "43de1e8c0580a8f6"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHARTID'",
+      "signature": "455c87de9a6187f4"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'TSELECT'",
+      "signature": "457641eeae2b7235"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_width_const.vh:<line>: Parameter is not used: 'W_BCOND'",
+      "signature": "4584857873073628"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_RS2'",
+      "signature": "461a7b607180c0ae"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER15'",
+      "signature": "46c26a66462b624d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_ADD'",
+      "signature": "46e820bfd66f24b3"
+    },
+    {
+      "count": 2,
+      "example": "GENUNNAMED:$ROOT/rtl/managed/clusterip/common/rtl/utils/lfsr.sv:<line>: Unnamed generate block 'genblk1' (IEEE 1800-2023 27.6)",
+      "signature": "477d20b9e229c6fd"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write16'",
+      "signature": "47da051d6b9b1b8f"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read29'",
+      "signature": "48118ca84a663155"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_sram_axi4.sv:<line>: Instance pin connected by name with empty reference: 'cnt_o'",
+      "signature": "48165adee3dcdc10"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_cpu_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'fence_d_vld'",
+      "signature": "489e35918a46814e"
+    },
+    {
+      "count": 23,
+      "example": "PINCONNECTEMPTY:$BUILD/generated/tiny/rtl/tiny_apb_bridges.svh:<line>: Instance pin connected by name with empty reference: 'channel_o'",
+      "signature": "48dc4f947f31e725"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_irq_ctrl.v:<line>: Bits of signal are not used: 'wdata_raw'[31:7]",
+      "signature": "4900218b5efcf61e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'CSR_COUNTER'",
+      "signature": "49c633e0bdc85be7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUSRCA_PC'",
+      "signature": "4a5301b26725055d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'TINFO'",
+      "signature": "4ab4ceee039e0117"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_INSTR_ILLEGAL'",
+      "signature": "4b71bbd60c64333c"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_128x8_m8/verilog/ics55_ecos_sram_128x8_m8_core.v:<line>: Filename 'ics55_ecos_sram_128x8_m8_core' does not match MODULE name: 'ics55_ecos_sram_128x8_m8'",
+      "signature": "4c1c7380bfc51dd1"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_MRET'",
+      "signature": "4c2a4a8300420a20"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'MULH_FAST'",
+      "signature": "4c4bc2856cc6f774"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT30'",
+      "signature": "4de9df4639f15bf4"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/tech/tc_clk.sv:<line>: Filename 'tc_clk' does not match MODULE name: 'tc_clk_inv'",
+      "signature": "4ec048718bb177a1"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read12'",
+      "signature": "4f09bd043ea83f14"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'CSR_WTYPE_C'",
+      "signature": "4f4910761ec270d7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_LOAD_FAULT'",
+      "signature": "4fb8fdc3c3390dbb"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'PMP_HARDWIRED_ADDR'",
+      "signature": "4fc61bc5875a37c0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MEDELEG'",
+      "signature": "4fcb995a51d1180a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR13'",
+      "signature": "50607516bb973d40"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_instr_decompress.v:<line>: Signal is not used: 'rst_n'",
+      "signature": "507b9eff33d37568"
+    },
+    {
+      "count": 2,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Instance pin connected by name with empty reference: 'epoch_o'",
+      "signature": "509f0f64ffc8919e"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read6'",
+      "signature": "50f61a765b7e3976"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/clusterip/common/rtl/interface/axi4_if.sv:<line>: Signal is not used: 'aclk'",
+      "signature": "50ffea6ec9f3319c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_BSET'",
+      "signature": "51edc4be106da0dc"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_C'",
+      "signature": "51fb79f7714621a3"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write20'",
+      "signature": "527013fb86bd0f89"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER13H'",
+      "signature": "5289b22bc7342ce8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr.v:<line>: Parameter is not used: 'DCSR_CAUSE_STEP'",
+      "signature": "5290d9ee321072c9"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_SB'",
+      "signature": "5298c4e58dca3b51"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER27H'",
+      "signature": "52b807210a574b9c"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/core/mgmt_core_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'fence_i_vld'",
+      "signature": "53c290a79269312d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'M_OP_MUL'",
+      "signature": "53ca922473ee6a77"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_XH3IRQ'",
+      "signature": "5403ecab517799d2"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_SEXT_B'",
+      "signature": "540e3ae55349d678"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr.v:<line>: Parameter is not used: 'DCSR_CAUSE_EBREAK'",
+      "signature": "550e02682aa2da16"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read1'",
+      "signature": "55758d2108ddcf65"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER10H'",
+      "signature": "56c043c62cbcab00"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MIDELEG'",
+      "signature": "56eba9c6e5b585b8"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write8'",
+      "signature": "56f31b264246f73c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MCAUSE'",
+      "signature": "5735f905ace73e02"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_AMO'",
+      "signature": "5746a6ef992cd0f3"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/serial/apb4_spi.sv:<line>: Instance pin connected by name with empty reference: 'busy_o'",
+      "signature": "578a0fc831db5d94"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_LB'",
+      "signature": "581f2d8a061dbde7"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/core/mgmt_core_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'hexcl'",
+      "signature": "58aaef9ec233fda2"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'BCOND_NZERO'",
+      "signature": "591eebcbf05ae38c"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write15'",
+      "signature": "593b23243d188482"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_ROR'",
+      "signature": "5b19472d61a385fd"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/peripheral/clint_if.sv:<line>: Signal is not used: 'mtime_o'",
+      "signature": "5ce9edbe26de8be6"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MINSTRETH'",
+      "signature": "5d19ef0c8ba1c56f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT11'",
+      "signature": "5d4ceab06c0058e8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'M_OP_MULHSU'",
+      "signature": "5d65541dc13b8bfb"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write1'",
+      "signature": "5d67d031e4729713"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write19'",
+      "signature": "5e9763f84f9beefd"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_OR'",
+      "signature": "5f04af6ef2d2dcf8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MTVAL'",
+      "signature": "5f0f64553ce97b85"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZCB'",
+      "signature": "5f188e1e6e7624cc"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'PMP_GRAIN'",
+      "signature": "5f511bc2d35407ec"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'RESET_REGFILE'",
+      "signature": "60076cfad9a08606"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_PACKH'",
+      "signature": "604b08fddeace7e0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal is not used: 'MARE'",
+      "signature": "6109823beddbed59"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPCFGM0'",
+      "signature": "623bf821e2a9c639"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT28'",
+      "signature": "632c1e9f825211bc"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x64_m8/verilog/ics55_ecos_sram_1024x64_m8_core.v:<line>: Filename 'ics55_ecos_sram_1024x64_m8_core' does not match MODULE name: 'ics55_ecos_sram_1024x64_m8'",
+      "signature": "64f0d62a1e4c781b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'CSR_WTYPE_S'",
+      "signature": "65825383ef79c226"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_backend_fault'",
+      "signature": "665054d742ebff21"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'MUL_FASTER'",
+      "signature": "66bea68133be6a24"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER30'",
+      "signature": "67011f5eacc2e78f"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read20'",
+      "signature": "674127fe7db24de9"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Instance pin connected by name with empty reference: 'ref_rst_n_o'",
+      "signature": "67a2c31b278af257"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT21'",
+      "signature": "67e8e8f7c1532aac"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT20'",
+      "signature": "687cf8025c3b151b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_LOAD_ALIGN'",
+      "signature": "68e41749beb432ef"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_mem_ctrl.sv:<line>: Signal is not used: 's_scrub_busy'",
+      "signature": "68f52d42950f03da"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_SEXT_H'",
+      "signature": "6948290459384437"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_pclk_hz'",
+      "signature": "697eece47cc22339"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER14H'",
+      "signature": "699eaad14a6020d7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 'uart0_rx_i'",
+      "signature": "6a8150dea519498f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'TDATA1'",
+      "signature": "6aaf1feedaa4d405"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/rv_opcodes.vh:<line>: Parameter is not used: 'RV_RS1_BITS'",
+      "signature": "6af66eb3b381eef4"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write26'",
+      "signature": "6c3e2c1c1de18753"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER20H'",
+      "signature": "6c5b2bae9023317b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MSECCFG'",
+      "signature": "6cb6b8ad455cc035"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal is not driven, nor used: 'mem_read'",
+      "signature": "6e8df4bb21e4d028"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/tiny_peripheral_control.sv:<line>: Bits of signal are not used: 'gate_actual_i'[0]",
+      "signature": "6ea454f42d4813de"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_UNZIP'",
+      "signature": "6f439f5e9a4d68c8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/debug/dm/hazard3_dm.v:<line>: Bits of signal are not used: 'dmi_paddr'[1:0]",
+      "signature": "6fa77ea010fc54b8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_E'",
+      "signature": "70d98e6c61f99efe"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_aes_sram_core.sv:<line>: Bits of signal are not used: 'constant_resp_i'[52:42,9:0]",
+      "signature": "70e8a19dc4d22e6d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'INSTRET'",
+      "signature": "71623839c62e00a7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/rv_opcodes.vh:<line>: Parameter is not used: 'RV_RS1_LSB'",
+      "signature": "720de1ded416bbe9"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read11'",
+      "signature": "72c4c02d0b09768f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'DEBUG_SUPPORT'",
+      "signature": "73096c7d99d662dd"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZBS'",
+      "signature": "73ca0e54008058b8"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read16'",
+      "signature": "73fb5cda1c1e899b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_ANDN'",
+      "signature": "746a132b58684b0c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER9'",
+      "signature": "749de0def75ad1cc"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR9'",
+      "signature": "757c709b1db37ce4"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_256x59_m4/verilog/ics55_ecos_sram_256x59_m4_core.v:<line>: Filename 'ics55_ecos_sram_256x59_m4_core' does not match MODULE name: 'ics55_ecos_sram_256x59_m4'",
+      "signature": "75b3779a97db5e47"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write18'",
+      "signature": "760185e5fda81997"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MCOUNTEREN'",
+      "signature": "776c10307a688b62"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MSLEEP'",
+      "signature": "77cfd15c72609921"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read28'",
+      "signature": "794ad979406aebb4"
+    },
+    {
+      "count": 3,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_clock_reset_subsystem.sv:<line>: Instance pin connected by name with empty reference: 'div_ready_o'",
+      "signature": "7a1d3d860fdefca8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr.v:<line>: Signal is not used: 'match_urw'",
+      "signature": "7b9059d806e00577"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_CTZ'",
+      "signature": "7bd8c0a9645191b3"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER20'",
+      "signature": "7c2c3cb746584653"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/clusterip/common/rtl/interface/axi4_stream_if.sv:<line>: Signal is not used: 'aresetn'",
+      "signature": "7e24f33fb923deb5"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT16'",
+      "signature": "7ec759b4288d4082"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write31'",
+      "signature": "7f0025ea040b6646"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER27'",
+      "signature": "7f30d21586d6102f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR11'",
+      "signature": "805be2079fb5af1b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_core.v:<line>: Signal is not used: 'x_alu_cmp'",
+      "signature": "80a230efd211c038"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT17'",
+      "signature": "80eeba19555d7992"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_cpu_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'fence_i_vld'",
+      "signature": "80fb38b997e1ce93"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_ZEXT_H'",
+      "signature": "8128a297b319a139"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/ip/security/crypto_pkg.sv:<line>: Parameter is not used: 'SHA2_256'",
+      "signature": "8173dcef985f898a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT9'",
+      "signature": "82fc137694af27c3"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_SH'",
+      "signature": "830d44a2987b0b08"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Filename 'ics55_ecos_sram_1024x32_m8_core' does not match MODULE name: 'ics55_ecos_sram_1024x32_m8'",
+      "signature": "831d9a423695f765"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_backend_busy'",
+      "signature": "8346ce094cfb4c2d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/clusterip/common/rtl/cdc/cdc_2phase.sv:<line>: Signal is not driven, nor used: 's_ack_src_d'",
+      "signature": "83a2f710883a0dfd"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/storage/sdio_reg.sv:<line>: Bits of signal are not used: 's_host_ctrl_q'[1]",
+      "signature": "84058b3af12fb120"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_core.v:<line>: Signal is not used: 'f_pmp_i_addr'",
+      "signature": "844a87b35219a8d0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/clusterip/common/rtl/cdc/cdc_2phase.sv:<line>: Signal is not driven, nor used: 's_ack_src_q'",
+      "signature": "84607651d384d0ee"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR7'",
+      "signature": "84b0a63463c226a2"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_AND'",
+      "signature": "85a05bc1126c9c77"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER29H'",
+      "signature": "860ed6ab6f7358e7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER7'",
+      "signature": "86b376b9d11ecfcd"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_BINV'",
+      "signature": "86dee1ac98e2b32f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/clusterip/common/rtl/interface/ahbl_if.sv:<line>: Signal is not used: 'hburst'",
+      "signature": "86dee9662e8be179"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Instance pin connected by name with empty reference: 'dma_rx_admit_o'",
+      "signature": "87aadf2d310553a7"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read3'",
+      "signature": "89653ee58258bd28"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR15'",
+      "signature": "897ad38c9c811f9c"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write29'",
+      "signature": "89aec4c86ba9a96b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER7H'",
+      "signature": "89b57cfd9ce81270"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/core/mgmt_core_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'unblock_out'",
+      "signature": "89fac762ef066a2d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZBA'",
+      "signature": "8a3798b1b9139660"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_sha2_sram_engine.sv:<line>: Bits of signal are not used: 'constant_resp_i'[52:42,9:0]",
+      "signature": "8aadb348a354d930"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read22'",
+      "signature": "8b1a2f2860cc26a5"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_SRL'",
+      "signature": "8b9b0c0239fd98f6"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_STORE_ALIGN'",
+      "signature": "8bff5f666595c600"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT13'",
+      "signature": "8cbe5790e81f5b64"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/debug/cdc/hazard3_apb_async_bridge.v:<line>: Signal is not used: 'src_penable'",
+      "signature": "8cbe8e35b42cd8b2"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_NONE'",
+      "signature": "8cf48ea8de8a6fa7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/ppalite_dma_guard.sv:<line>: Bits of signal are not used: 'dma_error_status_i'[31:8]",
+      "signature": "8d395f192dc28757"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write24'",
+      "signature": "8d9d7ad475c56ef1"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write11'",
+      "signature": "8f3adb70efb450fa"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_core.v:<line>: Signal is not used: 'x_pmp_cfg_wdata'",
+      "signature": "8f5f2bf62f5107ac"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MEINEXT'",
+      "signature": "90a76897a1e4367a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_XH3POWER'",
+      "signature": "911353f3183debc7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER8H'",
+      "signature": "921769e0c596b243"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT25'",
+      "signature": "92a5f90729168667"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write5'",
+      "signature": "930201c2d4d564d0"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write17'",
+      "signature": "940ce84c8db22eaf"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/arith/hazard3_alu.v:<line>: Bits of signal are not used: 'funct7_32b'[6:4,0]",
+      "signature": "9471030a38d2c86d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'BCOND_ZERO'",
+      "signature": "949ac1d3fa33703f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER5'",
+      "signature": "94ae5c65a679f086"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_CLZ'",
+      "signature": "94c9130b5e38de1d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_XOR'",
+      "signature": "9502b7b09131a66e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPCFG3'",
+      "signature": "95ca581541c3c170"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_INSTR_MISALIGN'",
+      "signature": "96441e3b1ba09ba6"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZCMP'",
+      "signature": "969ffdabeba218cf"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read9'",
+      "signature": "96c7c79608512bcf"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/rv_opcodes.vh:<line>: Parameter is not used: 'RV_RD_LSB'",
+      "signature": "96de634c26e5f4e9"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUSRCB_RS2'",
+      "signature": "971e4b557df54be9"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER19'",
+      "signature": "97a0ae0a6ad1fbba"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/tech/tc_io.sv:<line>: Filename 'tc_io' does not match MODULE name: 'tc_io_xtl_pad'",
+      "signature": "9951f9ae3feb0409"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_LBU'",
+      "signature": "999e827601c9bbf9"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'W_DATA'",
+      "signature": "9a8da429dccc9d9e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER24'",
+      "signature": "9b1d81a99f3b8ea1"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_NONE'",
+      "signature": "9b366cc3d457b803"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT23'",
+      "signature": "9b79b12962631d31"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'MTVEC_INIT'",
+      "signature": "9cfefd00bcf6c29d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_MULDIV'",
+      "signature": "9d7dbfa39624c866"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Instance pin connected by name with empty reference: 'rx_overrun_evt_o'",
+      "signature": "9dadc4e36ed83740"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'INSTRETH'",
+      "signature": "9e0e1f130a9a1c41"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_BEXT'",
+      "signature": "9ee280e9a0fad942"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_width_const.vh:<line>: Parameter is not used: 'W_ALUSRC'",
+      "signature": "9f38b53fad1d8eaf"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'M_OP_DIV'",
+      "signature": "a000c23d46e93f51"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/serial/uart_if.sv:<line>: Signal is not used: 'rts_n_o'",
+      "signature": "a01e77dc7d5ab2e5"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr.v:<line>: Parameter is not used: 'EXTENSION_ZBKC'",
+      "signature": "a06afce3497e5f9b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'DPC'",
+      "signature": "a06ddefe87bea712"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MSCRATCH'",
+      "signature": "a1da501e9a774202"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_rcu_current'",
+      "signature": "a1e4319ca7afdfd6"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'BCOND_NEVER'",
+      "signature": "a3a2cef6f858e478"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER18H'",
+      "signature": "a4a092906e99db1e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_core.v:<line>: Signal is not used: 'xm_rs1'",
+      "signature": "a575fa375d7c6260"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'RESET_VECTOR'",
+      "signature": "a589fc7ea4415f28"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read26'",
+      "signature": "a5e3c4a1a5921716"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPCFG1'",
+      "signature": "a606aca55e2eaa25"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER30H'",
+      "signature": "a61c1c9e7a2c63cb"
+    },
+    {
+      "count": 1,
+      "example": "PROCASSINIT:$ROOT/.cache/retrosoc/sources/ics55_ecos_pll/verilog/PLL_TOP.behavioral.v:<line>: Procedural assignment to declaration with initial value: 'power_ok'",
+      "signature": "a61e860e8c507721"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_MAX'",
+      "signature": "a639feab84d668b3"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read10'",
+      "signature": "a653c23cb8e5b45b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/arith/hazard3_branchcmp.v:<line>: Bits of signal are not used: 'cir'[31:15,12:0]",
+      "signature": "a6cb0fd8b9c9c7bb"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/managed/clusterip/common/rtl/cdc/cdc_sync.sv:<line>: Filename 'cdc_sync' does not match MODULE name: 'cdc_sync_det'",
+      "signature": "a6f0024b7dbf24d8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER21H'",
+      "signature": "a76ee7e5b7a83137"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read31'",
+      "signature": "a7adea427fd85902"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'TDATA3'",
+      "signature": "a7da8d2afcf0360a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'M_OP_MULH'",
+      "signature": "a993d1b40bab8558"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read5'",
+      "signature": "a9fdfbba77415e8f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR1'",
+      "signature": "ab2ea1137ece0e76"
+    },
+    {
+      "count": 21,
+      "example": "PINCONNECTEMPTY:$BUILD/generated/tiny/rtl/tiny_apb_bridges.svh:<line>: Instance pin connected by name with empty reference: 'dst_origin_o'",
+      "signature": "ab64af0e1d0e5e40"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER3'",
+      "signature": "ab7dbe639ce37ac2"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'DMDATA0'",
+      "signature": "ab9a7ea21fe47060"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/managed/hazard3/hdl/hazard3_cpu_2port.v:<line>: Instance pin connected by name with empty reference: 'bus_aph_panic_i'",
+      "signature": "ac01cb1c5156a90f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_SRA'",
+      "signature": "ad17543edfb08816"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER22H'",
+      "signature": "ad45c7444d1792d8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_SLL'",
+      "signature": "ad4f8be15c20afb7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_width_const.vh:<line>: Parameter is not used: 'W_EXCEPT'",
+      "signature": "adde8964ca908683"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Bits of signal are not used: 's_disabled_sys'[0]",
+      "signature": "ae1e611c616dce86"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'CYCLEH'",
+      "signature": "ae37dfea9fdb082d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_BCLR'",
+      "signature": "af351755047379e7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'PMP_HARDWIRED'",
+      "signature": "af5b16328f2ef48b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/ppalite_route_ctrl.sv:<line>: Bits of signal are not used: 's_ctrl_merged'[31:3]",
+      "signature": "af5d60dccd941877"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write12'",
+      "signature": "af5ed0d880d78e77"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_core.v:<line>: Signal is not used: 'x_pmp_cfg_wen'",
+      "signature": "b2033a254b6a4b40"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MSTATUS'",
+      "signature": "b2505fca5f4d7124"
+    },
+    {
+      "count": 23,
+      "example": "PINCONNECTEMPTY:$BUILD/generated/tiny/rtl/tiny_apb_bridges.svh:<line>: Instance pin connected by name with empty reference: 'origin_o'",
+      "signature": "b25ce48201a0fd24"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT10'",
+      "signature": "b315f4e174f69e34"
+    },
+    {
+      "count": 3,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_clock_reset_subsystem.sv:<line>: Instance pin connected by name with empty reference: 'count_o'",
+      "signature": "b3ee589f67ff3acc"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_rsa_sram_core.sv:<line>: Signal is not used: 's_mont_busy'",
+      "signature": "b3fca045398f7f71"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 'uart1_rx_i'",
+      "signature": "b40a1ddb0b7df594"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_INSTR_FAULT'",
+      "signature": "b7bcc9344c75514c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER11H'",
+      "signature": "b8b28bfbcced7941"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Instance pin connected by name with empty reference: 'dma_tx_admit_o'",
+      "signature": "b8ba1cdcc5ac85c1"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_LHU'",
+      "signature": "b8d258f5e551b3b8"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read0'",
+      "signature": "b97ae4d956add6fc"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read23'",
+      "signature": "ba395d96f5e70b98"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal is not driven, nor used: 'mem_write'",
+      "signature": "bad69645f257b8ed"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'M_OP_DIVU'",
+      "signature": "bb92bfd7f1c31784"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT22'",
+      "signature": "bc187dd87cebc30a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER10'",
+      "signature": "bc5974b822f99576"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_MAXU'",
+      "signature": "bcc80c4cfe4e47c7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER16H'",
+      "signature": "bd020d57930ec46b"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/tech/tc_sram.sv:<line>: Filename 'tc_sram' does not match MODULE name: 'tc_sram_1024x32'",
+      "signature": "bd588c86d64305d7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MEIFA'",
+      "signature": "bdd4bafae73b3f5e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR4'",
+      "signature": "bddba4e17f7ed760"
+    },
+    {
+      "count": 21,
+      "example": "PINCONNECTEMPTY:$BUILD/generated/tiny/rtl/tiny_apb_bridges.svh:<line>: Instance pin connected by name with empty reference: 'dst_channel_o'",
+      "signature": "bdedff4251c0100d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_LT'",
+      "signature": "bdf951d9ebe5829e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_frontend.v:<line>: Bits of signal are not used: 'btb_src_addr'[0]",
+      "signature": "be583cd2eff3264e"
+    },
+    {
+      "count": 1,
+      "example": "SYNCASYNCNET:$ROOT/rtl/managed/clusterip/common/rtl/clkrst/rst_sync.sv:<line>: Signal flopped as both synchronous and async: 'retrosoc_tiny_asic.u_soc.u_reset_tree.__Vcellout__gen_leaf[6].u_leaf_rst_sync__rst_n_o'",
+      "signature": "be627aaab9492c1a"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_cpu_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'i_hmaster'",
+      "signature": "beb130fc73871c3c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'PMP_MATCH_NAPOT'",
+      "signature": "bf91d18fa461423f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/peripheral/dma_core.sv:<line>: Signal is not used: 's_tcd_head_q'",
+      "signature": "bfe5f6ce7026c603"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/core/mgmt_core_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'fence_d_vld'",
+      "signature": "c00d9447f41e7e1c"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read27'",
+      "signature": "c07582a670b55542"
+    },
+    {
+      "count": 2,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Instance pin connected by name with empty reference: 'dst_data_o'",
+      "signature": "c082bee8b54ea8f3"
+    },
+    {
+      "count": 1,
+      "example": "PROCASSINIT:$ROOT/.cache/retrosoc/sources/ics55_ecos_pll/verilog/PLL_TOP.behavioral.v:<line>: Procedural assignment to declaration with initial value: 'CKOUT1'",
+      "signature": "c139153b7ada6763"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_SHXADD'",
+      "signature": "c18ba22b0ecb8975"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MINSTRET'",
+      "signature": "c368010fa9b24394"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MTVEC'",
+      "signature": "c3c6921e6ec5e293"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/managed/clusterip/common/rtl/utils/register.sv:<line>: Filename 'register' does not match MODULE name: 'dff'",
+      "signature": "c42bbffb3fdc6f5f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'MULDIV_UNROLL'",
+      "signature": "c4420f4af45fbce2"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER12H'",
+      "signature": "c4ee8325f56a145d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_aes_sram_core.sv:<line>: Bits of signal are not used: 'work_resp_i'[52:42,9:0]",
+      "signature": "c5349eca877ebead"
+    },
+    {
+      "count": 2,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/security/crypto_aes_sram_engine.sv:<line>: Instance pin connected by name with empty reference: 'count_o'",
+      "signature": "c6a189542faedb7c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'MEMOP_SW'",
+      "signature": "c7c55c60199f03dc"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/security/crypto_aes_sram_engine.sv:<line>: Instance pin connected by name with empty reference: 'error_bank_o'",
+      "signature": "c8076bd72805ff90"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MENVCFGH'",
+      "signature": "c8184f3f41598ac4"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER12'",
+      "signature": "c81f1fa284769bd5"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_clint_hz'",
+      "signature": "c8da1fc28c54ec20"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_EBREAK'",
+      "signature": "c9d4c18e3dd4f03c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr.v:<line>: Parameter is not used: 'DCSR_CAUSE_TRIGGER'",
+      "signature": "caf67da79be5189c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MCONFIGPTR'",
+      "signature": "cb36739c0448f522"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT19'",
+      "signature": "cb50e4344c949ae7"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read30'",
+      "signature": "cb50e5e11acb59c9"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/piolite/piolite_pkg.sv:<line>: Bits of function variable are not used: 'cfg'[58:27,9:0]",
+      "signature": "cc2b80e3934e6b72"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER18'",
+      "signature": "cc4447ed80bca4af"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read8'",
+      "signature": "cc603776ac5a3fb2"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZIFENCEI'",
+      "signature": "ccaef8db9c88cc45"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'TDATA2'",
+      "signature": "cd5cf66d20bbf174"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MSTATUSH'",
+      "signature": "cd85a79d76923750"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_64x58_m4/verilog/ics55_ecos_sram_64x58_m4_core.v:<line>: Filename 'ics55_ecos_sram_64x58_m4_core' does not match MODULE name: 'ics55_ecos_sram_64x58_m4'",
+      "signature": "ceef9dabb8b16488"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR5'",
+      "signature": "d0438cea3d73b718"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'PMP_MATCH_TOR'",
+      "signature": "d078ddb713b771c1"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read13'",
+      "signature": "d12f1f032022ddea"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write7'",
+      "signature": "d134cd1347fc1e3d"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write27'",
+      "signature": "d1a818bb22f3a775"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_64x98_m4/verilog/ics55_ecos_sram_64x98_m4_core.v:<line>: Filename 'ics55_ecos_sram_64x98_m4_core' does not match MODULE name: 'ics55_ecos_sram_64x98_m4'",
+      "signature": "d242541083d9d24f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_MIN'",
+      "signature": "d2c20fae872b2b1e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT29'",
+      "signature": "d48c931d9922cdb6"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT31'",
+      "signature": "d4d4e4656eaa6158"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/clusterip/common/rtl/interface/axi4_if.sv:<line>: Signal is not used: 'aresetn'",
+      "signature": "d4f29a2333f1740c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_frontend.v:<line>: Signal is not used: 'pmp_i_kill'",
+      "signature": "d53357cefd665164"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZBKB'",
+      "signature": "d594ddfb87bc4c87"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/tiny_peripheral_control.sv:<line>: Bits of signal are not used: 'idle_i'[0]",
+      "signature": "d5bed21fa722b9a1"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_rsa_sram_core.sv:<line>: Signal is not used: 's_scrub_busy'",
+      "signature": "d5efbb1e6d720a94"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/managed/clusterip/common/rtl/cdc/cdc_advanced.sv:<line>: Instance pin connected by name with empty reference: 'source_busy_o'",
+      "signature": "d7ad03232a4f58be"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/debug/dm/hazard3_dm.v:<line>: Parameter is not used: 'PROGBUF_SIZE'",
+      "signature": "d806c7ef63c8398e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_rcu_busy'",
+      "signature": "d913292a35b7a09b"
+    },
+    {
+      "count": 1,
+      "example": "PROCASSINIT:$ROOT/.cache/retrosoc/sources/ics55_ecos_pll/verilog/PLL_TOP.behavioral.v:<line>: Procedural assignment to declaration with initial value: 'CKOUT2'",
+      "signature": "d9c11ef25a658288"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MEICONTEXT'",
+      "signature": "da4e1c0063ee0d37"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT5'",
+      "signature": "de3f21f8cf8fdc37"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'BCOND_ALWAYS'",
+      "signature": "de4efd472df5ce6e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/ip/security/crypto_pkg.sv:<line>: Parameter is not used: 'AES_KEY_256'",
+      "signature": "de664bbb6ad1b9f2"
+    },
+    {
+      "count": 1,
+      "example": "EOFNEWLINE:$ROOT/.cache/retrosoc/sources/ics55_ecos_pll/verilog/PLL_TOP.behavioral.v:<line>: Missing newline at end of file (POSIX 3.206).",
+      "signature": "df7e99ca40ddf77a"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/rtl/managed/clusterip/common/rtl/utils/edge_det.sv:<line>: Filename 'edge_det' does not match MODULE name: 'edge_det_re'",
+      "signature": "e07cfa5b5444bc2b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'EXCEPT_ECALL_U'",
+      "signature": "e07d35e95f6b1565"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/security/crypto_sha2_sram_engine.sv:<line>: Instance pin connected by name with empty reference: 'clear_done_o'",
+      "signature": "e09e2b26b0d9445f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/rv_opcodes.vh:<line>: Parameter is not used: 'RV_RS2_LSB'",
+      "signature": "e0cddde3574010a7"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER22'",
+      "signature": "e107a5bc15e0fd46"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MCYCLEH'",
+      "signature": "e1142fcbcdebe68e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/ip/security/crypto_pkg.sv:<line>: Parameter is not used: 'SHA2_224'",
+      "signature": "e13a32cb301d61df"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR14'",
+      "signature": "e1551efdb128b61e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MCONTEXT'",
+      "signature": "e21da9393053a215"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER4H'",
+      "signature": "e222b0513c30b791"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/tiny_managed_lifecycle.sv:<line>: Bits of signal are not used: 'crc_data_i'[31:3]",
+      "signature": "e260703b520dbfd4"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_XH3PMPM'",
+      "signature": "e31b91c4f12034d8"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER25H'",
+      "signature": "e36217fb0c8620f0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER17H'",
+      "signature": "e3b694052fa14e04"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read25'",
+      "signature": "e430fb65a8d165ac"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER14'",
+      "signature": "e4c6db149262b5eb"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER23'",
+      "signature": "e4da334e9e8fc79b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'IRQ_INPUT_BYPASS'",
+      "signature": "e503c88cc7f36d36"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPADDR10'",
+      "signature": "e5c265b0e703668b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MEIEA'",
+      "signature": "e76bc25ed2f5fd1d"
+    },
+    {
+      "count": 2,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/security/crypto_aes_sram_engine.sv:<line>: Instance pin connected by name with empty reference: 'clear_done_o'",
+      "signature": "e79aeccb4822c723"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'MCONFIGPTR_VAL'",
+      "signature": "e7e3e8230caae08f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/clusterip/common/rtl/interface/ahbl_if.sv:<line>: Signal is not used: 'hprot'",
+      "signature": "e80611687718a746"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT8'",
+      "signature": "e83b011f2d06370d"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read21'",
+      "signature": "e8a52c52c4db44b6"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_PACK'",
+      "signature": "e949934a93e18883"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/core/mgmt_core_wrapper.sv:<line>: Instance pin connected by name with empty reference: 'hmaster'",
+      "signature": "e955233353e5fced"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_REV8'",
+      "signature": "e95d893d80f702a6"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MISA'",
+      "signature": "e98223c9514b66f3"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/clusterip/common/rtl/interface/axi4_stream_if.sv:<line>: Signal is not used: 'aclk'",
+      "signature": "ea1bfdc6665f301a"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Instance pin connected by name with empty reference: 'rx_flush_busy_o'",
+      "signature": "ea9ef537a00698a5"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER11'",
+      "signature": "eaed23cde0ba1082"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUSRCB_IMM'",
+      "signature": "eb45d1db4d9bed77"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'PMPCFG0'",
+      "signature": "eb68f07f41323cfb"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'M_OP_REMU'",
+      "signature": "eb899c14cbef4c3d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_width_const.vh:<line>: Parameter is not used: 'W_MEMOP'",
+      "signature": "ebefcbb26f1f9236"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write10'",
+      "signature": "ec1b128aadb56e26"
+    },
+    {
+      "count": 1,
+      "example": "PROCASSINIT:$ROOT/.cache/retrosoc/sources/ics55_ecos_pll/verilog/PLL_TOP.behavioral.v:<line>: Procedural assignment to declaration with initial value: 'CKTST'",
+      "signature": "ed0659e0d6dc26bc"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_CPOP'",
+      "signature": "ed07e6060ca0adfb"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/managed/hazard3/hdl/hazard3_instr_decompress.v:<line>: Signal is not used: 'clk'",
+      "signature": "ed08afc8d4d88e2d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'ALUOP_ORN'",
+      "signature": "ed65b8fc5dfa9713"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER6H'",
+      "signature": "ed9c746af4e9606b"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/ip/security/crypto_sha2_sram_engine.sv:<line>: Instance pin connected by name with empty reference: 'count_o'",
+      "signature": "eda5f3300f18bd56"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write4'",
+      "signature": "edc9b9cd84579eea"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'M_OP_MULHU'",
+      "signature": "ede3244c1286a834"
+    },
+    {
+      "count": 1,
+      "example": "PINMISSING:$ROOT/rtl/ip/core/mgmt_core_wrapper.sv:<line>: Instance has missing pin: 'system_rst_n_i'",
+      "signature": "ee8d688d44be1d44"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'TCONTROL'",
+      "signature": "eee1f40880b0c327"
+    },
+    {
+      "count": 1,
+      "example": "DECLFILENAME:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x16_m8/verilog/ics55_ecos_sram_1024x16_m8_core.v:<line>: Filename 'ics55_ecos_sram_1024x16_m8_core' does not match MODULE name: 'ics55_ecos_sram_1024x16_m8'",
+      "signature": "ef217fd92e5e5423"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER3H'",
+      "signature": "efb81ff9cc1e92d0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_width_const.vh:<line>: Parameter is not used: 'W_SHAMT'",
+      "signature": "f01ee8e98e13b055"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT14'",
+      "signature": "f1bc2dba4772b6f5"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_ops.vh:<line>: Parameter is not used: 'CSR_WTYPE_W'",
+      "signature": "f1f0ace29e0a56d0"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'CYCLE'",
+      "signature": "f2d3d9e31d7a7e1b"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MCOUNTINHIBIT'",
+      "signature": "f423f1b5d0e86d3f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/rv_opcodes.vh:<line>: Parameter is not used: 'RV_RD_BITS'",
+      "signature": "f4f3e0907173e136"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_backend_mem_hz'",
+      "signature": "f4fdd25d15cee04a"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER31'",
+      "signature": "f65c18175e42c2c1"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_ZBB'",
+      "signature": "f7415d7374a4b863"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'EXTENSION_M'",
+      "signature": "f75253922b3ef29c"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_read19'",
+      "signature": "f798128ebd46970e"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_mem_hz'",
+      "signature": "f7ccb31183ec745f"
+    },
+    {
+      "count": 1,
+      "example": "PINCONNECTEMPTY:$ROOT/rtl/tiny/top/tiny_clock_output.sv:<line>: Instance pin connected by name with empty reference: 'div_ready_o'",
+      "signature": "f990b0d75c4fcf7d"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/ip/security/crypto_aes_sram_engine.sv:<line>: Signal is not used: 's_scrub_busy'",
+      "signature": "f9cac91bb463c82c"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/retrosoc_tiny.sv:<line>: Signal is not used: 's_xin_hz'",
+      "signature": "fa5fdb0a35bddce4"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMCOUNTER26H'",
+      "signature": "fb8dd2e470f5c46d"
+    },
+    {
+      "count": 1,
+      "example": "IMPLICIT:$ROOT/.cache/retrosoc/pdk/ics55/sram/ics55_ecos_sram_1024x32_m8/verilog/ics55_ecos_sram_1024x32_m8_core.v:<line>: Signal definition not found, creating implicitly: 'mem_write2'",
+      "signature": "fbd12d639e243bcb"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'BRANCH_PREDICTOR'",
+      "signature": "fbfddc8034ecebce"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_width_const.vh:<line>: Parameter is not used: 'W_ALUOP'",
+      "signature": "fc6f395584c3a436"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_config.vh:<line>: Parameter is not used: 'MUL_FAST'",
+      "signature": "fdfdd60c167ee421"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'TIMEH'",
+      "signature": "fe23921ce4d244ad"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MHPMEVENT26'",
+      "signature": "febfea7999fe3850"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDPARAM:$ROOT/rtl/managed/hazard3/hdl/hazard3_csr_addr.vh:<line>: Parameter is not used: 'MIE'",
+      "signature": "ff09fcffd11e7a4f"
+    },
+    {
+      "count": 1,
+      "example": "UNUSEDSIGNAL:$ROOT/rtl/tiny/top/ppalite_route_ctrl.sv:<line>: Bits of signal are not used: 's_active_config'[127:99,97:96,63:32]",
+      "signature": "ff455c94590de558"
+    }
+  ],
+  "profile": "ics55-tiny",
+  "schema_version": 1,
+  "tool": "rtl-lint"
+}

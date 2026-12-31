@@ -8,8 +8,9 @@ the root README and subsystem guides.
   concurrency, eight-channel DMA scheduling and the existing shared-IP/camera
   target without changing the package budget. After `TINY-ICS55-P1`, the active
   roadmap completes remaining Tiny foundation, SPI, PIO-lite and PPALite, then
-  jointly qualifies the complete product. `TINY-R2-P0..P11` and legacy
-  `TINY-P0` through `TINY-P12`
+  jointly qualifies the complete product. IHP130 physical acceptance is a
+  renderable GDS and matching PNG; DRC/LVS/timing signoff is diagnostic only.
+  `TINY-R2-P0..P11` and legacy `TINY-P0` through `TINY-P12`
   remain in the linked contract history. CPU/main-SRAM rates up to 240 MHz
   require qualification. These targets remain separate from the existing
   24 MHz/four-channel implementation and physical evidence.

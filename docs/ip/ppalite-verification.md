@@ -211,8 +211,10 @@ those remain P2-P5 work.
   not become a PASS or a hardware-frequency claim. Source correctness,
   functionality, synthesis/mapping and netlist-function requirements remain.
   PPALITE-P5 joins R2-P11/SPI-P5/PIOLITE-P5 after all functional phases on the
-  same complete-product source/config/PDK/netlist, with final timing closure
-  mandatory. Preserve every phase ID/title and prior evidence attribution.
+  same complete-product source/config/PDK/netlist. For IHP130, a renderable
+  GDS and matching PNG are required; final timing signoff is diagnostic only.
+  Production operating-point qualification remains separate. Preserve every
+  phase ID/title and prior evidence attribution.
 
 - Starting profile: `configs/ci/ihp130-tiny.mk`, TINY, IHP130, 24 MHz/no PLL,
   four-channel current DMA and no PPALite integration.
@@ -372,3 +374,12 @@ No hardware/software phase, MISRA deviation, new dependency/PDK, warning
 baseline or metrics promotion is approved by P0. Retain missing tools/models,
 macro/Pad/clock views, board access and source-correctness gaps as named limits
 on the corresponding claim. Documentation is not RTL or physical signoff.
+
+
+## IHP130 render acceptance refreeze (2026-12-16)
+
+IHP130 physical acceptance is limited to a source-bound GDS and a matching
+nonempty PNG rendered by KLayout. DRC, LVS, CTS, STA, antenna and other
+signoff stages are diagnostic only and are not PPALITE-P5 acceptance gates.
+Historical failures and configuration gaps remain diagnostic evidence, not
+passes or qualified operating points. Final GDS and PNG: NOT_RUN.

@@ -676,8 +676,9 @@ no inferred-FIFO MBIST/ECC or production silicon status is implied.
 
 PCLK 24 is the executable starting frequency, not existing SPI timing evidence;
 48/60 functional tests require the corresponding R2 platform and device models,
-while physical inputs and timing closure belong to the final campaign. Keep CPU/main
-SRAM same-frequency qualification and existing XPI MEM constraints intact.
+while physical inputs and production timing closure belong to the final campaign.
+For IHP130, the renderable GDS deliverable does not require those signoff results.
+Keep CPU/main SRAM same-frequency qualification and existing XPI MEM constraints intact.
 SPI-P5 must join the final campaign with TINY-R2-P11, PIOLITE-P5 and PPALITE-P5
 only when the same complete source/netlist/configuration satisfies all contracts. Missing Pad,
 SRAM, clock, vendor or board evidence remains blocking for the affected claim.
@@ -695,7 +696,13 @@ Stable IDs/titles below do not rename, reuse or advance R2/PIO phases.
 | SPI-P2 - DMA V2.2 Paced FIFO Integration | P1 and V2.1 cancellation/compatibility obligations, implemented here if not already delivered;5-bit encoding, port/source-qualified credit interfaces, exact packing/counts, jobs/drain and old-Mini regression. Retain single-beat MMIO policy; no PIO peripheral completion prerequisite or hidden burst optimization. |
 | SPI-P3 - Tiny GPIO RCU and SDK Integration | P2 plus applicable TINY-R2-P6/P7; topology/address/IRQ/RCU/filelists, four Gen1 ALT additions, latched source qualifier through fabric/CDC, GPIO readiness/ownership, bounded HAL. Firmware/simulations and unaffected Mini/PIO compatibility; no layout/source swap of legacy LCD. |
 | SPI-P4 - Display and Snapshot Application Qualification | P3; board display adapter, independent panel/data oracle and three stages of display patterns, PSRAM-source display and sequential camera/verify/display/SD. Camera/PSRAM cases require R2-P8/P9. Pre-final full-system acceptance uses Verilator under TINY-057; full-system Icarus is final-campaign-only. Host boundaries, error recovery and current-source regression/measurements pass. |
-| SPI-P5 - IHP130 Timing and Physical Qualification | Historical title; default ICS55. P4 and all product functional prerequisites; mandatory final campaign with R2-P11/PIOLITE-P5/PPALITE-P5 on the same complete netlist. Close synthesis/netlist/STA/CDC/RDC/physical/Pad gates; publish only qualified operating points. |
+| SPI-P5 - IHP130 Timing and Physical Qualification | Historical title; default ICS55. P4 and all product functional prerequisites; mandatory final campaign with R2-P11/PIOLITE-P5/PPALITE-P5 on the same complete netlist. For IHP130, produce a renderable GDS and matching PNG; DRC/LVS/STA/CDC/RDC and other signoff results are diagnostics, not gates. Other functional and source-bound requirements remain unchanged. |
+
+For the IHP130 compatibility artifact, acceptance is a source-bound GDS and
+matching rendered PNG. DRC, LVS, STA and other signoff reports are diagnostic
+only, not SPI-P5 gates. This does not grant qualified SCK/PCLK rates or
+production signoff; the phase title and combined source/netlist requirement
+remain unchanged.
 
 ### Next-phase preflight handoff
 

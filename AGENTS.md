@@ -191,10 +191,18 @@ or retained local evidence, while formal proofs use the explicit formal shards.
 For Tiny/SPI/PIO-lite/PPALite, apply the 2026-10-07 policy in
 `docs/ip/tiny-soc.md`: pre-final post-synthesis timing is observational, with
 attempted/failed/unrun evidence retained. Functional, protocol, source-integrity,
-synthesis/mapping and netlist-function checks remain required. Timing closure
-is mandatory in the final combined complete-product campaign only. This does
-not alter global warning/metric policy, waive missing physical evidence, or
-permit advertising an unqualified operating point.
+synthesis/mapping and netlist-function checks remain required. For production
+operating-point qualification, timing closure is mandatory in the final
+combined complete-product campaign only. The IHP130 render acceptance below
+is not such a qualification. This does not alter global warning/metric policy,
+waive missing physical evidence, or permit advertising an unqualified
+operating point.
+
+As revised on 2026-12-16, IHP130 Tiny physical acceptance instead requires
+only a source-bound GDS and a matching nonempty rendered PNG. DRC, LVS, CTS,
+timing, antenna and other signoff results are diagnostics, not gates for this
+deliverable. This does not qualify operating points or production signoff,
+and does not change ICS55 requirements or other functional/CI evidence.
 
 1. State the selected profile and commands run.
 2. Summarize code, configuration, and public-interface changes separately.
