@@ -11,7 +11,7 @@ import textwrap
 from publications import scientific_reference as scientific
 from publications.specification_reference import digest, export_csv, write
 
-REQUIRED = {"matplotlib": "3.10.7", "numpy": "2.2.6", "fonttools": "4.60.1"}
+REQUIRED = {"matplotlib": "3.10.9", "numpy": "2.2.6", "fonttools": "4.60.1"}
 
 
 def verify_environment(root: Path) -> dict:

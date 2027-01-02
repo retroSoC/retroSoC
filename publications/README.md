@@ -453,7 +453,7 @@ Git and **Typst 0.15.1**. Install the isolated, hash-pinned
     python -m pip install --require-hashes -r requirements/publication.txt
 
 Activate that environment (or call its Python directly). The default build uses
-Matplotlib 3.10.7 and the locked numerical/font libraries for curves; PDF checks
+Matplotlib 3.10.9 and the locked numerical/font libraries for curves; PDF checks
 use the same environment's pypdf, pdfplumber and FontTools. Firmware/EDA/CI
 requirements remain separate. Python 3.10 also uses the tomli backport from the
 existing build requirements when required by a setup command.
