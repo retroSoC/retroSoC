@@ -2931,7 +2931,7 @@ The detailed case matrix and documentation-check record are maintained in the
 | PIOLITE-P3 / pad and lifecycle ownership | `USER_SELECT` reach to all GPIO0-31; unchanged ALT0/ALT1 and dedicated boot/debug/control pads; conflicts, high-impedance reset, existing GPIO synchronizer plus registered bypass/filter stage with `FILTER_ENABLE=0`, input latency and release; no new PIO synchronizer/raw-pad bypass; reject GPIO gate/reset while PIO owns any pad, including multi-target commands; clock-change and PIO gate/reset drain/restart barriers. | Pending |
 | PIOLITE-P4 / DMA and protocol programs | Approved pin-level acceptance programs in Icarus and Verilator; independently checked data, edge/bit timing, first/last transfer, short frames, FIFO starvation/overflow, bounded recovery and strict Tiny terminal verdict; source-bound throughput and worst observed service gaps. | Pending |
 | PIOLITE-P4 / system contention | TX channel3 only after bulk-owner release, RX channel2 only after complete camera release; no theft of Crypto4/5 or I2S6/7, correct abort/final-response drain and backpressure; CPU/control progress and real FIFO service budgets with actual permitted background traffic. | Pending |
-| PIOLITE-P5 / physical product | PIO-inclusive netlist and source/profile/PDK/corner identity; area/reset load, PCLK STA, GPIO ownership paths, input synchronizers, pad setup/hold/turnaround, simultaneous switching, package/power and CDC/RDC evidence; declared engine rate distinguished from external interface rate. | Pending |
+| PIOLITE-P5 / physical product | PIO-inclusive netlist and source/profile/PDK/corner identity; a renderable GDS and matching PNG. PCLK STA, pad setup/hold/turnaround, simultaneous switching, package/power and CDC/RDC are diagnostic only for IHP130, not acceptance gates. Declared engine rate and external interface rate require separate production evidence. | Pending |
 
 `PIOLITE-P3` depends on the applicable accepted R2-P6/R2-P7 platform behavior.
 `PIOLITE-P5` may share a run with `TINY-R2-P11` only when the same PIO-inclusive
@@ -2968,7 +2968,7 @@ The detailed matrix and documentation checks belong to the
 | SPI-P3 / GPIO and lifecycle | Preserve sole PIO USER ownership and its synchronizer/filter path. Reject GPIO gate/reset while PIO USER_SELECT or latched SPI sessions remain, including prefill, CS-held and closing state and combined masks; no native-ready inference from zero USER_STATUS; guard loss closes admissions, invalidates work and requires explicit recovery. Gate/reset/PCLK changes need inactive CS and complete wire/DMA/MMIO/descriptor drain. | Pending |
 | SPI-P4 - Display and Snapshot Application Qualification | Pin-level display command/data checks, D/C ordering and setup, source/pixel conversion, exact counts/guards/readback, zero early wire completion, deterministic error recovery and explicit board reset/backlight/TE solution. Camera/PSRAM cases require R2-P8/R2-P9 and execute capture, verify, display, then SD save. | Pending |
 | SPI-P4 / shared ownership and throughput | TX3 only after bulk/PIO release and RX2 only after full DVP/PIO release; no theft of Crypto4/5 or I2S6/7. Measure actual wire rate, source conversion/staging, payload throughput and worst admitted service gaps; strict Tiny terminal verdict in Icarus and Verilator. Nominal PCLK/SCK or double-buffer assumptions are insufficient. | Pending |
-| SPI-P5 - IHP130 Timing and Physical Qualification | Same SPI- and PIO-inclusive source/profile/PDK/corner/netlist as applicable final product gates; actual PCLK STA, SCK/MOSI/CS/D-C output and MISO round-trip setup/hold, GPIO guard/handoff, CDC/RDC, local reset, gate behavior, area/power/IO/package and board evidence. | Pending |
+| SPI-P5 - IHP130 Timing and Physical Qualification | Same SPI- and PIO-inclusive source/profile/PDK/corner/netlist; a renderable GDS and matching PNG. PCLK STA, SCK/MOSI/CS/D-C/MISO timing, CDC/RDC, reset, area/power/IO/package and board reports are diagnostic only for IHP130, not acceptance gates. Other functional and source-bound requirements remain unchanged. | Pending |
 
 SPI0 is allocated at `0x1001D000..0x1001DFFF`, IRQ25 and RCU target16;
 `SPI_TX=16` and `SPI_RX=17` are DMA request IDs, not new channels. Keep those
@@ -3053,7 +3053,7 @@ not a prerequisite to the architectural improvements in R2-P3 through R2-P5.
 | TINY-R2-P8 - XPI PSRAM Framebuffer Bring-up | Legacy P11 obligations: real pin-level NSS1 device transport, CPU/DMA mapped-write readback, boundaries/recovery, payload rate and worst backpressure. | ICS55/IHP130 Verilator, focused dual-simulator, synthesis, netlist boot, STA and promoted reports complete; full long Icarus deferred and human P8 acceptance pending |
 | TINY-R2-P9 - DVP Camera Profile and Frame Capture Integration | Legacy P12 obligations: unchanged DVP ABI/FIFO, DMA2/request 11, exact frame length, final-tail drain, snapshots/crops, missing-clock recovery and camera/audio exclusion. | Pending |
 | TINY-R2-P10 - System Performance and Regression Qualification | Complete current-profile functional regression and workload/contention A/B, measured real-time budgets, synthesis/macro mapping, netlist checks and explicit missing coverage. | Pending |
-| TINY-R2-P11 - IHP130 Physical and Product Qualification | Final joint CPU/main-SRAM timing, CTS/reset distribution, extracted PVT/IO/package/power evidence, qualified clock/PLL inputs and device operating points; close remaining legacy P9 obligations. | Pending |
+| TINY-R2-P11 - IHP130 Physical and Product Qualification | IHP130 renderable GDS and matching PNG; CTS/reset distribution, extracted PVT/IO/package/power evidence is diagnostic only. Production operating-point qualification, clock/PLL input qualification and remaining legacy P9 obligations retain separate evidence requirements. | Pending |
 
 ### R2 clock, reset and macro evidence
 
@@ -3147,7 +3147,7 @@ cycle-level performance distinct from physical frequency qualification.
 | Functional | Actual Icarus and Verilator executions, strict terminal markers and result files, focused protocol/reset/error tests, and applicable formal/host tests separately identified | Does not establish performance or qualified clock rate |
 | Performance | Reproducible workload/compiler/placement A/B, cycle and instruction counts, service latency, throughput, contention and worst observed backpressure with stated workload bounds | A simulated clock assumption is not physical frequency evidence; observed maxima alone are not a universal bound |
 | Synthesis and netlist | Current selected-PDK mapping of every main-SRAM/Crypto bank, area/cells, reset fanout, critical paths, netlist boot and applicable full-function checks | Pre-final timing is observational; library area is not die area and compact netlist boot does not replace full firmware or routed timing |
-| Physical | Final combined complete-product campaign: source/profile/tool/PDK/corner/SDC identity; macro checks, CTS/reset distribution, extracted setup/hold/recovery/removal, CDC/RDC, IO/package/power and device timing | Mandatory final closure; behavioral PLL and pre-layout STA do not qualify an operating point or constitute foundry signoff |
+| Physical | Final combined complete-product campaign: source/profile/tool/PDK/corner/SDC identity; IHP130 GDS and matching rendered PNG. DRC/LVS/CTS/extracted timing/CDC/RDC/IO/package/power are diagnostics for IHP130; production operating-point qualification retains its own required evidence | IHP130 render acceptance is not timing or production signoff; behavioral PLL and pre-layout STA do not qualify an operating point or constitute foundry signoff |
 
 Each result must preserve commands, full logs, source revision, configuration
 digest, build variant, dependency/tool identity, library corners, simulator
@@ -3842,3 +3842,12 @@ follow-up; the SDK gates from the implementation record above were not rerun.
 ```text
 Use $retrosoc-feature-review in review mode for feature tiny-soc with Target SoCs: TINY. Review the current worktree diff against docs/ip/tiny-soc.md and docs/ip/tiny-soc-verification.md. Verify Tiny isolation, default Mini compatibility, AXI/APB/error/reset behavior and the SDK ABI. Treat the observed reset-fanout timing deficit and missing APU/NPU/VexiiRiscv inputs as explicit qualification gaps; do not claim timing closure or alter warning/metric baselines.
 ```
+
+
+## IHP130 render acceptance refreeze (2026-12-16)
+
+IHP130 physical acceptance is limited to a source-bound GDS and a matching
+nonempty PNG rendered by KLayout. DRC, LVS, CTS, STA, antenna and other
+signoff stages are diagnostic only and are not acceptance gates. Historical
+failures and configuration gaps remain diagnostic evidence, not passes or
+qualified operating points. Final GDS and PNG: NOT_RUN.

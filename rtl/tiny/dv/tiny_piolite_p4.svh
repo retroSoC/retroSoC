@@ -92,7 +92,7 @@ always @(negedge s_clk) begin
       s_p4_logic_fnv[s_p4_logic_epoch]        = s_p4_logic_current_fnv;
     end else if (s_p4_logic_owned) begin
       s_p4_logic_cycle = s_p4_logic_cycle + 1;
-      if ((u_dut.u_soc.u_piolite.u_ctrl.runtime[0].retired_count != s_p4_logic_retired_q) &&
+      if ((s_piolite_runtime_flat[(0*351)+101 -:32] != s_p4_logic_retired_q) &&
           ((s_p4_logic_pc_q == 5'd4) || (s_p4_logic_pc_q == 5'd6))) begin
         if (s_p4_logic_current_samples >= 32768) $fatal(1, "SIM_TEST_FAIL P4 logic extra sample");
         if (s_p4_logic_current_samples == 0) begin
@@ -115,8 +115,8 @@ always @(negedge s_clk) begin
       if ((s_p4_logic_cycle != 0) && ((s_p4_logic_cycle % 24) == 0))
         s_p4_logic_value_q = s_p4_logic_next(s_p4_logic_value_q, s_p4_logic_epoch);
     end
-    s_p4_logic_pc_q      = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc;
-    s_p4_logic_retired_q = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].retired_count;
+    s_p4_logic_pc_q      = s_piolite_runtime_flat[(0*351)+330-:5];
+    s_p4_logic_retired_q = s_piolite_runtime_flat[(0*351)+101-:32];
     s_p4_logic_owned_q   = s_p4_logic_owned;
   end
 end
@@ -152,7 +152,7 @@ integer s_p4_pulse_high_width;
 integer s_p4_pulse_high[6];
 integer s_p4_pulse_low[6];
 wire s_p4_pulse_owned = s_p4_pulse_active && u_dut.u_soc.s_piolite_gpio_user_status[2];
-wire s_p4_pulse_driven = s_p4_pulse_owned && u_dut.u_soc.u_piolite.u_ctrl.runtime[0].output_oe[2];
+wire s_p4_pulse_driven = s_p4_pulse_owned && s_piolite_runtime_flat[(0*351)+2];
 assign s_gpio_3 = s_p4_pulse_active ? s_gpio_2 : 1'bz;
 
 initial begin
@@ -182,25 +182,25 @@ always @(negedge s_clk) begin
       s_p4_pulse_high_seen  = 1'b0;
       s_p4_pulse_high_valid = 1'b0;
       s_p4_pulse_level_q    = s_gpio_2;
-      s_p4_pulse_pc_q       = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc;
-      s_p4_pulse_retired_q  = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].retired_count;
+      s_p4_pulse_pc_q       = s_piolite_runtime_flat[(0*351)+330-:5];
+      s_p4_pulse_retired_q  = s_piolite_runtime_flat[(0*351)+101-:32];
       s_p4_pulse_high_start = s_p4_pulse_cycle;
       s_p4_pulse_low_start  = s_p4_pulse_cycle;
       s_p4_pulse_high_width = 0;
     end
-    if ($test$plusargs("piolite_p4_diagnose") && (u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc == 8))
+    if ($test$plusargs("piolite_p4_diagnose") && (s_piolite_runtime_flat[(0*351)+330-:5] == 8))
       $display(
           "P4_PULSE_HIGH session=%0d driven=%b oe=%b pin=%b pcq=%0d retired=%0d prev=%0d",
           s_p4_pulse_sessions,
           s_p4_pulse_driven,
-          u_dut.u_soc.u_piolite.u_ctrl.runtime[0].output_oe[2],
+          s_piolite_runtime_flat[(0*351)+2],
           s_gpio_2,
           s_p4_pulse_pc_q,
-          u_dut.u_soc.u_piolite.u_ctrl.runtime[0].retired_count,
+          s_piolite_runtime_flat[(0*351)+101-:32],
           s_p4_pulse_retired_q
       );
     if (s_p4_pulse_driven) begin
-      if ((u_dut.u_soc.u_piolite.u_ctrl.runtime[0].retired_count != s_p4_pulse_retired_q) &&
+      if ((s_piolite_runtime_flat[(0*351)+101 -:32] != s_p4_pulse_retired_q) &&
           ((s_p4_pulse_pc_q == 5'd8) || (s_p4_pulse_pc_q == 5'd12))) begin
         if (s_p4_pulse_high_seen) begin
           if ($test$plusargs("piolite_p4_diagnose"))
@@ -215,10 +215,9 @@ always @(negedge s_clk) begin
             $display(
                 "P4_PULSE_DEBUG sessions=%0d pairs=%0d high=%0d low=%0d pc=%0d state=%0d x=%0d y=%0d",
                 s_p4_pulse_sessions, s_p4_pulse_pairs, s_p4_pulse_high_width,
-                s_p4_pulse_cycle - s_p4_pulse_low_start, u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc,
-                u_dut.u_soc.u_piolite.u_ctrl.runtime[0].state,
-                u_dut.u_soc.u_piolite.u_ctrl.runtime[0].x,
-                u_dut.u_soc.u_piolite.u_ctrl.runtime[0].y);
+                s_p4_pulse_cycle - s_p4_pulse_low_start, s_piolite_runtime_flat[(0*351)+330-:5],
+                s_piolite_runtime_flat[(0*351)+350-:3], s_piolite_runtime_flat[(0*351)+249-:16],
+                s_piolite_runtime_flat[(0*351)+233-:16]);
             $fatal(1, "SIM_TEST_FAIL P4 pulse extra pair");
           end
           s_p4_pulse_high[s_p4_pulse_pairs] = s_p4_pulse_high_width;
@@ -239,8 +238,8 @@ always @(negedge s_clk) begin
       end
       s_p4_pulse_level_q = s_gpio_2;
     end
-    s_p4_pulse_pc_q      = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc;
-    s_p4_pulse_retired_q = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].retired_count;
+    s_p4_pulse_pc_q      = s_piolite_runtime_flat[(0*351)+330-:5];
+    s_p4_pulse_retired_q = s_piolite_runtime_flat[(0*351)+101-:32];
     s_p4_pulse_owned_q   = s_p4_pulse_owned;
   end
 end
@@ -500,9 +499,9 @@ initial begin
     offsets[3] = 13;
     wait (s_p4_uart_rx_owned);
     s_p4_uart_rx_sessions = s_p4_uart_rx_sessions + 1;
-    wait ((u_dut.u_soc.u_piolite.u_ctrl.runtime[rx_sm].state == 1) &&
-          (u_dut.u_soc.u_piolite.u_ctrl.runtime[rx_sm].pc ==
-           u_dut.u_soc.u_piolite.u_ctrl.cfg[rx_sm].entry));
+    wait ((s_piolite_runtime_flat[(rx_sm*351)+350 -:3] == 1) &&
+          (s_piolite_runtime_flat[(rx_sm*351)+330 -:5] ==
+           s_piolite_cfg_flat[(rx_sm*267)+234 -:5]));
     repeat (208) @(negedge s_clk);
     hash = 32'h811c9dc5;
     if (phase_index == 4) begin
@@ -516,8 +515,7 @@ initial begin
       s_p4_uart_rx_drive = 1'b0;
       repeat (208) @(negedge s_clk);
       for (integer index = 0; index < 9; index++) repeat (208) @(negedge s_clk);
-      wait ((u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc == 10) &&
-            (u_dut.u_soc.u_piolite.u_ctrl.runtime[0].stall == 1));
+      wait ((s_piolite_runtime_flat[(0*351)+330 -:5] == 10) && (s_piolite_runtime_flat[(0*351)+347 -:3] == 1));
       repeat (208) @(negedge s_clk);
       s_p4_uart_send_byte(8'h5a);
     end else begin
@@ -566,11 +564,9 @@ always @(negedge s_clk) begin
     end
     if (s_p4_uart_tx_owned) begin
       if (!s_gpio_0 && s_p4_uart_tx_pin_q) s_p4_uart_start_edges = s_p4_uart_start_edges + 1;
-      s_p4_uart_tx_oe_seen = s_p4_uart_tx_oe_seen |
-          u_dut.u_soc.u_piolite.u_ctrl.runtime[0].output_oe;
-      s_p4_uart_tx_pin_q = s_gpio_0;
-      if (!s_p4_uart_tx_frame && !s_gpio_0 &&
-          (u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc == 2)) begin
+      s_p4_uart_tx_oe_seen = s_p4_uart_tx_oe_seen | s_piolite_runtime_flat[(0*351)+31-:32];
+      s_p4_uart_tx_pin_q   = s_gpio_0;
+      if (!s_p4_uart_tx_frame && !s_gpio_0 && (s_piolite_runtime_flat[(0*351)+330-:5] == 2)) begin
         s_p4_uart_tx_frame  = 1'b1;
         s_p4_uart_tx_start  = s_p4_uart_tx_cycle;
         s_p4_uart_tx_target = s_p4_uart_tx_cycle + 104;
@@ -613,9 +609,8 @@ always @(negedge s_clk) begin
           $display(
               "P4_UART_DEBUG session=%0d count=%0d pin=%b oe_seen=%08x starts=%0d value=%08x pc=%0d state=%0d",
               s_p4_uart_tx_sessions, s_p4_uart_tx_count, s_gpio_0, s_p4_uart_tx_oe_seen,
-              s_p4_uart_start_edges, u_dut.u_soc.u_piolite.u_ctrl.runtime[0].output_value,
-              u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc,
-              u_dut.u_soc.u_piolite.u_ctrl.runtime[0].state);
+              s_p4_uart_start_edges, s_piolite_runtime_flat[(0*351)+63-:32],
+              s_piolite_runtime_flat[(0*351)+330-:5], s_piolite_runtime_flat[(0*351)+350-:3]);
           $fatal(1, "SIM_TEST_FAIL P4 UART decoded count %0d", s_p4_uart_tx_count);
         end
         if (s_p4_uart_tx_sessions >= 6) $fatal(1, "SIM_TEST_FAIL P4 UART extra session");
@@ -663,27 +658,27 @@ always @(posedge u_dut.s_test_done) begin
   end
 end
 
-logic s_p4_ir_active = $test$plusargs("piolite_p4_scenario_IR");
-logic s_p4_ir_rx_drive;
-logic s_p4_ir_tx_owned_q;
-logic s_p4_ir_tx_level_q;
-logic [2:0] s_p4_ir_tx_state_q;
-integer s_p4_ir_tx_cycle;
-integer s_p4_ir_last_rising;
-integer s_p4_ir_mark_count;
-integer s_p4_ir_tx_sessions;
-integer s_p4_ir_tx_cases;
-integer s_p4_ir_marks[6];
-integer s_p4_ir_spaces[6];
-integer s_p4_ir_periods[6];
-integer s_p4_ir_period_min;
-integer s_p4_ir_period_max;
-integer s_p4_ir_rx_sessions;
-logic s_p4_ir_timeout_seen;
-logic s_p4_ir_overflow_seen;
-wire s_p4_ir_tx_owned = s_p4_ir_active && u_dut.u_soc.s_piolite_gpio_user_status[12];
-wire s_p4_ir_tx_driven = s_p4_ir_tx_owned && u_dut.u_soc.u_piolite.u_ctrl.runtime[0].output_oe[12];
-wire s_p4_ir_rx_owned = s_p4_ir_active && u_dut.u_soc.s_piolite_gpio_user_status[13];
+logic         s_p4_ir_active = $test$plusargs("piolite_p4_scenario_IR");
+logic         s_p4_ir_rx_drive;
+logic         s_p4_ir_tx_owned_q;
+logic         s_p4_ir_tx_level_q;
+logic   [2:0] s_p4_ir_tx_state_q;
+integer       s_p4_ir_tx_cycle;
+integer       s_p4_ir_last_rising;
+integer       s_p4_ir_mark_count;
+integer       s_p4_ir_tx_sessions;
+integer       s_p4_ir_tx_cases;
+integer       s_p4_ir_marks                                                                   [6];
+integer       s_p4_ir_spaces                                                                  [6];
+integer       s_p4_ir_periods                                                                 [6];
+integer       s_p4_ir_period_min;
+integer       s_p4_ir_period_max;
+integer       s_p4_ir_rx_sessions;
+logic         s_p4_ir_timeout_seen;
+logic         s_p4_ir_overflow_seen;
+wire          s_p4_ir_tx_owned = s_p4_ir_active && u_dut.u_soc.s_piolite_gpio_user_status[12];
+wire          s_p4_ir_tx_driven = s_p4_ir_tx_owned && s_piolite_runtime_flat[(0*351)+12];
+wire          s_p4_ir_rx_owned = s_p4_ir_active && u_dut.u_soc.s_piolite_gpio_user_status[13];
 assign s_gpio_13 = s_p4_ir_active ? s_p4_ir_rx_drive : 1'bz;
 
 function automatic integer s_p4_ir_expected_space(input integer session);
@@ -716,8 +711,7 @@ initial begin
   for (integer index = 0; index < 6; index++) begin
     wait (s_p4_ir_rx_owned);
     s_p4_ir_rx_sessions = s_p4_ir_rx_sessions + 1;
-    wait ((u_dut.u_soc.u_piolite.u_ctrl.runtime[1].state == 1) &&
-          (u_dut.u_soc.u_piolite.u_ctrl.runtime[1].pc == u_dut.u_soc.u_piolite.u_ctrl.cfg[1].entry));
+    wait ((s_piolite_runtime_flat[(1*351)+350 -:3] == 1) && (s_piolite_runtime_flat[(1*351)+330 -:5] == s_piolite_cfg_flat[(1*267)+234 -:5]));
     repeat (211) @(negedge s_clk);
     if (index == 3) begin
       s_p4_ir_rx_drive = 1'b0;
@@ -779,9 +773,9 @@ always @(negedge s_clk) begin
                 period,
                 s_p4_ir_tx_sessions - 1,
                 s_p4_ir_mark_count,
-                u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc,
-                u_dut.u_soc.u_piolite.u_ctrl.runtime[0].state,
-                u_dut.u_soc.u_piolite.u_ctrl.runtime[0].stall
+                s_piolite_runtime_flat[(0*351)+330-:5],
+                s_piolite_runtime_flat[(0*351)+350-:3],
+                s_piolite_runtime_flat[(0*351)+347-:3]
             );
           if (period < s_p4_ir_period_min) s_p4_ir_period_min = period;
           if (period > s_p4_ir_period_max) s_p4_ir_period_max = period;
@@ -789,7 +783,7 @@ always @(negedge s_clk) begin
         s_p4_ir_last_rising = s_p4_ir_tx_cycle;
         s_p4_ir_mark_count  = s_p4_ir_mark_count + 1;
       end
-      if ((u_dut.u_soc.u_piolite.u_ctrl.runtime[0].state == 3) && (s_p4_ir_tx_state_q != 3)) begin
+      if ((s_piolite_runtime_flat[(0*351)+350-:3] == 3) && (s_p4_ir_tx_state_q != 3)) begin
         integer session;
         session = s_p4_ir_tx_sessions - 1;
         if ((session < 0) || (session > 5)) $fatal(1, "SIM_TEST_FAIL P4 IR invalid TX session");
@@ -807,7 +801,7 @@ always @(negedge s_clk) begin
         s_p4_ir_tx_cases = s_p4_ir_tx_cases + 1;
       end
       s_p4_ir_tx_level_q = s_gpio_12;
-      s_p4_ir_tx_state_q = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].state;
+      s_p4_ir_tx_state_q = s_piolite_runtime_flat[(0*351)+350-:3];
     end
     s_p4_ir_tx_owned_q = s_p4_ir_tx_owned;
   end
@@ -815,24 +809,24 @@ end
 
 always @(negedge s_clk) begin
   if (s_p4_uart_active && s_p4_uart_rx_owned) begin
-    if ((s_p4_uart_rx_sessions == 5) && (u_dut.u_soc.u_piolite.u_ctrl.runtime[0].events[4]))
+    if ((s_p4_uart_rx_sessions == 5) && (s_piolite_runtime_flat[(0*351)+68]))
       s_p4_uart_rx_starved = 1'b1;
     if ((s_p4_uart_rx_sessions == 6) &&
-        (u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc == 10) &&
-        (u_dut.u_soc.u_piolite.u_ctrl.runtime[0].stall == 1))
+        (s_piolite_runtime_flat[(0*351)+330 -:5] == 10) &&
+        (s_piolite_runtime_flat[(0*351)+347 -:3] == 1))
       s_p4_uart_break_seen = 1'b1;
     if ((s_p4_uart_rx_sessions == 7) &&
-        (u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc == 10) &&
-        (u_dut.u_soc.u_piolite.u_ctrl.runtime[0].stall == 1))
+        (s_piolite_runtime_flat[(0*351)+330 -:5] == 10) &&
+        (s_piolite_runtime_flat[(0*351)+347 -:3] == 1))
       s_p4_uart_framing_seen = 1'b1;
   end
   if (s_p4_ir_active && s_p4_ir_rx_owned) begin
     if ((s_p4_ir_rx_sessions == 4) &&
-        (u_dut.u_soc.u_piolite.u_ctrl.runtime[1].pc ==
-         u_dut.u_soc.u_piolite.u_ctrl.cfg[1].entry) &&
-        (u_dut.u_soc.u_piolite.u_ctrl.runtime[1].stall == 1))
+        (s_piolite_runtime_flat[(1*351)+330 -:5] ==
+         s_piolite_cfg_flat[(1*267)+234 -:5]) &&
+        (s_piolite_runtime_flat[(1*351)+347 -:3] == 1))
       s_p4_ir_timeout_seen = 1'b1;
-    if ((s_p4_ir_rx_sessions == 5) && u_dut.u_soc.u_piolite.u_ctrl.runtime[1].events[4])
+    if ((s_p4_ir_rx_sessions == 5) && s_piolite_runtime_flat[(1*351)+68])
       s_p4_ir_overflow_seen = 1'b1;
   end
 end
@@ -903,7 +897,7 @@ always @(negedge s_clk) begin
   if (s_p4_led_active) begin
     s_p4_led_cycle = s_p4_led_cycle + 1;
     if (s_p4_led_owned && !s_p4_led_owned_q) s_p4_led_sessions = s_p4_led_sessions + 1;
-    if (s_p4_led_owned && u_dut.u_soc.u_piolite.u_ctrl.runtime[0].output_oe[16]) begin
+    if (s_p4_led_owned && s_piolite_runtime_flat[(0*351)+16]) begin
       if (s_gpio_16 && !s_p4_led_clock_q && !s_gpio_17) begin
         if (s_p4_led_bits >= 16) $fatal(1, "SIM_TEST_FAIL P4 LED extra shift bit");
         s_p4_led_shift[s_p4_led_bits] = s_gpio_19;
@@ -935,8 +929,7 @@ always @(negedge s_clk) begin
         s_p4_led_bits = 0;
       end
     end
-    if ((u_dut.u_soc.u_piolite.u_ctrl.runtime[0].stall == 3) && s_gpio_18)
-      s_p4_led_stall_blank = 1'b1;
+    if ((s_piolite_runtime_flat[(0*351)+347-:3] == 3) && s_gpio_18) s_p4_led_stall_blank = 1'b1;
     if (!s_p4_led_owned && s_p4_led_owned_q && (s_p4_led_sessions == 2) &&
         s_p4_led_stall_blank && (s_p4_led_rows == 16))
       s_p4_led_abort_blank = 1'b1;
@@ -1026,17 +1019,17 @@ always @(negedge s_clk) begin
       s_p4_gamepad_fnv       = 32'h811c9dc5;
       s_p4_gamepad_bit       = 0;
       s_p4_gamepad_data      = 1'b1;
-      s_p4_gamepad_pc_q      = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc;
-      s_p4_gamepad_retired_q = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].retired_count;
+      s_p4_gamepad_pc_q      = s_piolite_runtime_flat[(0*351)+330-:5];
+      s_p4_gamepad_retired_q = s_piolite_runtime_flat[(0*351)+101-:32];
     end
     if (s_p4_gamepad_owned) begin
-      if ((u_dut.u_soc.u_piolite.u_ctrl.runtime[0].retired_count != s_p4_gamepad_retired_q) &&
+      if ((s_piolite_runtime_flat[(0*351)+101 -:32] != s_p4_gamepad_retired_q) &&
           (s_p4_gamepad_pc_q == 5'd6) && (s_p4_gamepad_bit == 7)) begin
         s_p4_gamepad_fnv   = s_p4_uart_fnv_step(s_p4_gamepad_fnv, s_p4_gamepad_byte);
         s_p4_gamepad_scans = s_p4_gamepad_scans + 1;
       end
-      s_p4_gamepad_pc_q      = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].pc;
-      s_p4_gamepad_retired_q = u_dut.u_soc.u_piolite.u_ctrl.runtime[0].retired_count;
+      s_p4_gamepad_pc_q      = s_piolite_runtime_flat[(0*351)+330-:5];
+      s_p4_gamepad_retired_q = s_piolite_runtime_flat[(0*351)+101-:32];
       if (!s_gpio_21 && s_p4_gamepad_latch_q) begin
         s_p4_gamepad_byte = s_p4_gamepad_pattern(s_p4_gamepad_sessions, s_p4_gamepad_scans);
         s_p4_gamepad_bit  = 0;

@@ -106,13 +106,16 @@ performance-only scope; unrelated SoCs and PDK rollouts remain excluded.
   STA attempts, exact inputs, reports and failure attribution. Missing timing
   views remain `NOT_RUN`/unsupported evidence; script errors, unconstrained
   paths and failed timing must never be relabeled as passing analysis.
-- TINY-054: timing closure remains mandatory in the final complete-product
-  campaign on the same SPI/PIO-lite/PPALite-inclusive source, configuration,
-  PDK and netlist. Qualify each advertised point with characterized libraries,
-  CTS/reset distribution, extracted PVT/MMMC, CDC/RDC, IO/board/package and
-  power evidence. An unsupported point is a delivery gap, not a waiver or
-  completion of the full target. Earlier functional high-rate simulations
-  are permitted but are not physical operating-frequency claims.
+- TINY-054: for production operating-point qualification, timing closure
+  remains mandatory in the final complete-product campaign on the same
+  SPI/PIO-lite/PPALite-inclusive source, configuration, PDK and netlist.
+  Qualify each advertised point with characterized libraries, CTS/reset
+  distribution, extracted PVT/MMMC, CDC/RDC, IO/board/package and power
+  evidence. An unsupported point is a delivery gap, not a waiver or completion
+  of the full target. Earlier functional high-rate simulations are permitted
+  but are not physical operating-frequency claims. The IHP130 render acceptance
+  in R2-P11 instead requires a source-bound GDS and matching PNG, with DRC/LVS,
+  CTS, STA and other signoff results retained only as diagnostics.
 - TINY-055: acquire the single-output integration of the locked OpenECOS
   `PLL_TOP` described below. `HAVE_PLL=YES` means macro presence, not selection
   at reset, qualified lock or qualified timing. Missing macro views must not
@@ -2171,14 +2174,24 @@ refreeze this is the final default-ICS55 complete-product campaign, jointly
 closing SPI-P5, PIOLITE-P5 and PPALITE-P5 on the identical inclusive netlist.
 Explicit IHP130 compatibility qualification uses its own inputs and evidence.
 
-Complete final CTS/reset distribution, extracted timing, actual SRAM/PLL/input
-macro checks, PVT/MMMC, CDC/RDC, IO/board timing, power/activity and package
-binding for each supported point. CPU and main SRAM qualify together; XPI
-MEM and PCLK retain their separate ceilings. Verify 32 main-SRAM and six
-private Crypto macro bindings, source hierarchy and intended clock pins.
+The 2026-12-16 IHP130 physical acceptance refreeze limits this compatibility
+deliverable to a source-bound GDS that KLayout can open and render to a
+nonempty PNG. DRC, LVS, CTS, STA, CDC/RDC, antenna and other signoff stages
+are diagnostic only for this IHP130 deliverable, not acceptance gates. These
+results and any missing operating-point evidence must not be described as a
+qualified frequency or production signoff. Other final-campaign requirements,
+including identical source, configuration and PDK attribution, remain unchanged.
 
-Acceptance requires current-revision physical evidence and closure or explicit
-unsupported status for each operating point, device and product requirement.
+For production operating-point qualification outside the IHP130 render-only
+deliverable, complete final CTS/reset distribution, extracted timing, actual
+SRAM/PLL/input macro checks, PVT/MMMC, CDC/RDC, IO/board timing, power/activity
+and package binding for each supported point. CPU and main SRAM qualify
+together; XPI MEM and PCLK retain their separate ceilings. Verify 32 main-SRAM
+and six private Crypto macro bindings, source hierarchy and intended clock pins.
+
+Acceptance of an operating point requires current-revision physical evidence
+and closure or explicit unsupported status for each device and product
+requirement. The IHP130 render acceptance above does not establish one.
 Legacy pad-ring runs, behavioral clocks and historical reset-fanout results
 are not QFN64/192/240 MHz signoff. Do not reduce the fixed pad budget, waive
 macro period failures through wait states, promote warning/metric policy, or

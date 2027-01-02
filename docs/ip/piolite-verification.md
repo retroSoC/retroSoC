@@ -163,8 +163,10 @@ waveform/rate qualification or physical closure; those remain P2-P5 work.
 - All pre-final post-synthesis timing is observational. Retain failed/unrun
   measurements and functional/protocol, synthesis/mapping and netlist-function
   gates. PIOLITE-P5 joins R2-P11/SPI-P5/PPALITE-P5 only after all functional
-  stages, with mandatory final timing closure on one complete-product netlist.
-  Existing phase names and historical evidence retain their original identity.
+  stages on one complete-product netlist. For IHP130, a renderable GDS and
+  matching PNG are required; final timing signoff is diagnostic only.
+  Production operating-point qualification remains separate. Existing phase
+  names and historical evidence retain their original identity.
 
 - Starting profile: `configs/ci/ihp130-tiny.mk`, TINY, IHP130, 24 MHz/no PLL,
   current four-channel DMA and no PIO-lite.
@@ -626,3 +628,12 @@ No MISRA deviation, warning-baseline change, metrics promotion, new PDK support,
 maximum Pad rate or security/safety claim is approved here. Record missing
 tools, vendor models, PDK/macro/Pad timing views and hardware access in later
 phase evidence. Freeze completion does not close any of those gaps.
+
+
+## IHP130 render acceptance refreeze (2026-12-16)
+
+IHP130 physical acceptance is limited to a source-bound GDS and a matching
+nonempty PNG rendered by KLayout. DRC, LVS, CTS, STA, antenna and other
+signoff stages are diagnostic only and are not PIOLITE-P5 acceptance gates.
+Historical failures and configuration gaps remain diagnostic evidence, not
+passes or qualified operating points. Final GDS and PNG: NOT_RUN.

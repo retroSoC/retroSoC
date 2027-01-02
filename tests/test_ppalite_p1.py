@@ -104,3 +104,12 @@ def test_deleted_assertion_changes_identity(tmp_path: Path):
     model.write_text("; no assertions\n")
     with pytest.raises(ValueError):
         driver.assertion_digest(model)
+
+
+def test_bfm_allows_recover_but_rejects_withdraw_valid_in_closing(tmp_path: Path) -> None:
+    from test_tiny_r2_p7 import run_rtl
+
+    log = run_rtl(tmp_path, "iverilog", "ppalite_bfm_selftest_tb", [ROOT / "tests/rtl/ppalite_stream_bfm.sv"], plusargs=["+BFM_RECOVER"])
+    assert "PPALITE_P1_PASS ppalite_bfm_selftest_tb" in log
+    with pytest.raises(AssertionError, match="PPALITE output changed under backpressure"):
+        run_rtl(tmp_path, "iverilog", "ppalite_bfm_selftest_tb", [ROOT / "tests/rtl/ppalite_stream_bfm.sv"], plusargs=["+BFM_ABORT_VIOLATION"])

@@ -49,7 +49,8 @@ LOGIC_FIRMWARE = re.compile(
 )
 LOGIC_BFM = re.compile(
     r"^PIOLITE_P4_BFM_LOGIC pattern=([0-9]+) samples=([0-9]+) "
-    r"first=([0-9a-fA-F]{2}) last=([0-9a-fA-F]{2}) fnv=([0-9a-fA-F]{8}) "
+    r"first=((?:[0-9a-fA-F]{2}|[0-9a-fA-F]{8})) "
+    r"last=((?:[0-9a-fA-F]{2}|[0-9a-fA-F]{8})) fnv=([0-9a-fA-F]{8}) "
     r"min_period=([0-9]+) max_period=([0-9]+)$",
     re.MULTILINE,
 )
@@ -80,8 +81,10 @@ def check_logic(log: str) -> list[str]:
         pattern, samples, first, last, fnv, minimum, maximum = row
         if (int(samples), int(minimum), int(maximum)) != (32768, 24, 24):
             problems.append(f"incorrect BFM logic counts or cadence for pattern {pattern}")
-    firmware_by_pattern = {int(row[0]): row[3:6] for row in firmware}
-    bfm_by_pattern = {int(row[0]): row[2:5] for row in bfm}
+        if int(first, 16) > 0xFF or int(last, 16) > 0xFF:
+            problems.append(f"BFM logic endpoint exceeds eight bits for pattern {pattern}")
+    firmware_by_pattern = {int(row[0]): tuple(int(value, 16) for value in row[3:6]) for row in firmware}
+    bfm_by_pattern = {int(row[0]): tuple(int(value, 16) for value in row[2:5]) for row in bfm}
     for pattern in range(3):
         if firmware_by_pattern.get(pattern) != bfm_by_pattern.get(pattern):
             problems.append(f"firmware/BFM logic digest mismatch for pattern {pattern}")
@@ -539,7 +542,7 @@ def main() -> int:
     parser.add_argument("stage", choices=("check",))
     parser.add_argument("--variant-root", type=Path, required=True)
     parser.add_argument("--pdk", choices=("ICS55", "IHP130"), required=True)
-    parser.add_argument("--simulator", choices=("verilator",), required=True)
+    parser.add_argument("--simulator", choices=("verilator", "iverilog"), required=True)
     parser.add_argument("--log", type=Path, required=True)
     args = parser.parse_args()
     variant = args.variant_root.resolve()

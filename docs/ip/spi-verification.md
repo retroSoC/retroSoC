@@ -772,7 +772,9 @@ readiness status stays `prototype` and `phase_accepted` stays false.
   synthesis/mapping/netlist-function gates remain mandatory. SPI-P5 joins
   R2-P11/PIOLITE-P5/PPALITE-P5 after all functional phases on the identical
   complete-product source/config/PDK/netlist. No intermediate timing closure
-  is required to proceed; final timing closure remains mandatory.
+  is required to proceed. For IHP130, a renderable GDS and matching PNG are
+  required; final timing signoff is diagnostic only. Production timing closure
+  remains outside that artifact and is not granted by it.
 
 - Starting profile: `configs/ci/ihp130-tiny.mk`, TINY, IHP130, 24 MHz/no PLL,
   current four-channel DMA and no SPI.
@@ -909,3 +911,12 @@ No implementation, full regression, EDA or silicon result is implied by P0.
 No MISRA deviation, warning-baseline update, metrics promotion, new dependency,
 PDK or security/safety claim is approved. Later records must retain missing
 tool/model/Pad/macro/board evidence and the exact claim it prevents.
+
+
+## IHP130 render acceptance refreeze (2026-12-16)
+
+IHP130 physical acceptance is limited to a source-bound GDS and a matching
+nonempty PNG rendered by KLayout. DRC, LVS, CTS, STA, antenna and other
+signoff stages are diagnostic only and are not SPI-P5 acceptance gates.
+Historical failures and configuration gaps remain diagnostic evidence, not
+passes or qualified operating points. Final GDS and PNG: NOT_RUN.

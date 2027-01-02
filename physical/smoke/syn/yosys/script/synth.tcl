@@ -139,7 +139,7 @@ close $constr_file
 
 puts "Using SYNTH_RECIPE=$synth_recipe ABC script $abc_script_src (period_ps=$period_ps)"
 yosys dfflibmap {*}$tech_cells_args
-yosys abc {*}$tech_cells_args -D $period_ps -script $abc_script -constr $abc_constr
+yosys abc -exe yosys-abc {*}$tech_cells_args -D $period_ps -script $abc_script -constr $abc_constr
 
 
 yosys clean -purge

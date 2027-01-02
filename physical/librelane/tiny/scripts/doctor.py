@@ -15,11 +15,12 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from librelane.flows import Flow  # noqa: E402
 from scripts.rtl.generate_pin_map import read_power_pad_counts  # noqa: E402
-from scripts.setup_helpers import atomic_write  # noqa: E402
+from scripts.setup_helpers import atomic_write, sha256  # noqa: E402
 
 
 EXPECTED_LIBRELANE_VERSION = "LibreLane v3.0.5"
 EXPECTED_OPENSTA_VERSION = "3.0.0"
+EXPECTED_NETGEN_VERSION = "1.5.325"
 EXPECTED_SIGNAL_PADS = 52
 
 
@@ -35,6 +36,7 @@ def main() -> int:
     parser.add_argument("--pin-map", type=Path, required=True)
     parser.add_argument("--pdk-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--netgen-home", type=Path)
     args = parser.parse_args()
     errors: list[str] = []
     details: dict[str, object] = {}
@@ -65,6 +67,46 @@ def main() -> int:
     lock = json.loads(args.lock.read_text(encoding="utf-8"))
     expected_pdk_revision = lock["sources"]["pdk_ihp130"]["revision"]
     details["locked_pdk_revision"] = expected_pdk_revision
+    details["locked_netgen_revision"] = lock["sources"]["netgen_json_escape"]["revision"]
+
+    if args.netgen_home is not None:
+        home = args.netgen_home.resolve()
+        executable = home / "bin/netgen"
+        tcl_dir = home / "lib/netgen/tcl"
+        tcl_script = tcl_dir / "netgen.tcl"
+        details["netgen_home"] = str(home)
+        details["netgen_artifact_sha256"] = {}
+        for path in (executable, tcl_script, tcl_dir / "netgenexec", tcl_dir / "tclnetgen.so"):
+            if not path.is_file():
+                errors.append(f"selected Netgen installation is incomplete: {path}")
+            else:
+                details["netgen_artifact_sha256"][str(path.relative_to(home))] = sha256(path)
+        actual = shutil.which("netgen")
+        details["netgen_path"] = actual
+        if actual is None or Path(actual).resolve() != executable:
+            errors.append(f"selected Netgen is not first on PATH: {executable}")
+        if executable.is_file():
+            version = command_output([str(executable), "-batch", "exit"]).splitlines()[0]
+            details["netgen_version"] = version
+            if not version.startswith(f"Netgen {EXPECTED_NETGEN_VERSION} "):
+                errors.append(f"expected Netgen {EXPECTED_NETGEN_VERSION}, found {version}")
+        if executable.is_file() and tcl_script.is_file():
+            launcher_text = executable.read_text(encoding="utf-8")
+            tcl_text = tcl_script.read_text(encoding="utf-8")
+            library_checks = {
+                "launcher": str(tcl_dir / "netgenexec") in launcher_text,
+                "shared library": str(tcl_dir / "tclnetgen.so") in tcl_text,
+                "JSON device escaping": (
+                    r'set devname [string map {"\\" "\\\\"} [lindex $dev 0]]' in tcl_text
+                ),
+                "JSON pin escaping": (
+                    r'set pinname [string map {"\\" "\\\\"} [lindex $fanout 1]]' in tcl_text
+                ),
+            }
+            details["netgen_library_checks"] = library_checks
+            for name, passed in library_checks.items():
+                if not passed:
+                    errors.append(f"selected Netgen has a mismatched {name}")
 
     pdk_checkout = args.pdk_root.resolve()
     if not (pdk_checkout / ".git").exists():
