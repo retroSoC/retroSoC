@@ -92,7 +92,7 @@ marked cells. Move, wrap or reroute crowded labels rather than shrinking them.
 Use consistent units, reference edges, axes, legends, conditions and captions.
 Architecture wire labels remain transparent and clear of wires.
 
-CeTZ owns package/connection vectors. Matplotlib 3.10.7 owns numerical curves,
+CeTZ owns package/connection vectors. Matplotlib 3.10.9 owns numerical curves,
 exporting SVG/PDF and CSV. Fix managed Inter font instances, SVG identifiers,
 timestamps, physical size and plotting parameters. Each chart needs a technical
 purpose. Distinguish payload, wire-rate ceilings and end-to-end throughput.
